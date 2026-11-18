@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACE MAX 610–625 Wp | High-Power Bifacial TOPCon Module</title>
+  <meta name="description" content="A 132 half-cut cell bifacial N-Type TOPCon module with up to 23.14% efficiency and zero LID. 12-year product warranty and 30-year linear performance warranty. Download the datasheet.">
+  <meta name="theme-color" content="#0a3fa8">
+  <meta property="og:title" content="ACE MAX 610–625 Wp | High-Power Bifacial TOPCon Module">
+  <meta property="og:description" content="A 132 half-cut cell bifacial N-Type TOPCon module with up to 23.14% efficiency and zero LID. 12-year product warranty and 30-year linear performance warranty. Download the datasheet.">
+  <meta property="og:type" content="website">
+  <!-- DEPLOY STEP: replace the two placeholders below with the absolute live URL -->
+  <meta property="og:url" content="https://YOUR_LIVE_DOMAIN/products/ace-max-610-625">
+  <meta property="og:image" content="https://YOUR_LIVE_DOMAIN/assets/ace-max-hero-bg.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/product-page.css">
+</head>
+<body>
+<!-- lpb-header:start — edit partials/header.html, not this block -->
+<nav id="nav">
+  <style>
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 9000;
+      background: var(--brand-bg, #ffffff);
+      border-bottom: 1px solid rgba(10, 63, 168, 0.10);
+      font-family: var(--font-body, 'inter', system-ui, sans-serif);
+      transition: box-shadow 0.3s ease, background 0.3s ease;
+    }
+    #nav.scrolled {
+      box-shadow: 0 2px 24px rgba(10, 63, 168, 0.10);
+      background: var(--brand-bg, #ffffff);
+    }
+    #nav .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    #nav .nav-logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+      margin-right: auto;
+    }
+    #nav .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 0;
+    }
+    #nav .nav-links > li {
+      position: relative;
+    }
+    #nav .nav-links > li > a,
+    #nav .nav-links > li > button {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0 1.05rem;
+      height: 68px;
+      font-family: var(--font-body, 'inter', system-ui, sans-serif);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+      letter-spacing: 0.01em;
+    }
+    #nav .nav-links > li > a:hover,
+    #nav .nav-links > li > button:hover {
+      color: var(--brand-accent, #0a3fa8);
+    }
+    #nav .nav-links > li > a.nav-active,
+    #nav .nav-links > li > button.nav-active {
+      color: var(--brand-accent, #0a3fa8);
+    }
+    #nav .nav-links > li > a.nav-active::after,
+    #nav .nav-links > li > button.nav-active::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 1.05rem; right: 1.05rem;
+      height: 2px;
+      background: var(--brand-accent, #0a3fa8);
+      border-radius: 2px 2px 0 0;
+    }
+    /* Chevron */
+    #nav .nav-chevron {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    #nav .nav-links > li.open > button .nav-chevron {
+      transform: rotate(-135deg) translateY(-2px);
+    }
+    /* Dropdown */
+    #nav .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 2px);
+      left: 0;
+      min-width: 200px;
+      background: var(--brand-bg, #ffffff);
+      border: 1px solid rgba(10, 63, 168, 0.10);
+      border-radius: 8px;
+      box-shadow: 0 8px 32px rgba(10, 63, 168, 0.10), 0 2px 8px rgba(0,0,0,0.06);
+      padding: 0.4rem 0;
+      list-style: none;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 9100;
+    }
+    #nav .nav-links > li.open > .nav-dropdown {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(0);
+    }
+    #nav .nav-dropdown li a {
+      display: block;
+      padding: 0.6rem 1.2rem;
+      font-family: var(--font-body, 'inter', system-ui, sans-serif);
+      font-size: 0.84rem;
+      font-weight: 450;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      transition: color 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+    #nav .nav-dropdown li a:hover {
+      color: var(--brand-accent, #0a3fa8);
+      background: rgba(10, 63, 168, 0.05);
+    }
+    #nav .nav-dropdown li a.nav-active {
+      color: var(--brand-accent, #0a3fa8);
+      font-weight: 600;
+    }
+    /* CTA */
+    #nav .nav-cta {
+      margin-left: 1.2rem;
+      padding: 0.55rem 1.3rem;
+      background: var(--brand-accent, #0a3fa8);
+      color: #fff !important;
+      font-family: var(--font-body, 'inter', system-ui, sans-serif);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-radius: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.15s ease;
+      letter-spacing: 0.02em;
+    }
+    #nav .nav-cta:hover {
+      background: var(--brand-accent-2, #ff7a00);
+      transform: translateY(-1px);
+    }
+    /* Mobile toggle */
+    #nav .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      margin-left: auto;
+      flex-direction: column;
+      gap: 5px;
+      align-items: center;
+      justify-content: center;
+    }
+    #nav .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--brand-fg, #111111);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+    #nav .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    #nav .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    #nav .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    /* Mobile drawer */
+    @media (max-width: 900px) {
+      #nav .nav-toggle { display: flex; }
+      #nav .nav-links {
+        display: none;
+        position: fixed;
+        top: 68px; left: 0; right: 0;
+        background: var(--brand-bg, #ffffff);
+        border-top: 1px solid rgba(10, 63, 168, 0.10);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.5rem 0 1.5rem;
+        gap: 0;
+        box-shadow: 0 8px 32px rgba(10,63,168,0.08);
+        max-height: calc(100vh - 68px);
+        overflow-y: auto;
+      }
+      #nav .nav-links.mobile-open { display: flex; }
+      #nav .nav-links > li > a,
+      #nav .nav-links > li > button {
+        height: auto;
+        padding: 0.85rem 1.5rem;
+        width: 100%;
+        justify-content: space-between;
+        font-size: 1rem;
+      }
+      #nav .nav-links > li > a.nav-active::after,
+      #nav .nav-links > li > button.nav-active::after { display: none; }
+      #nav .nav-dropdown {
+        position: static;
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        border-top: 1px solid rgba(10,63,168,0.07);
+        border-bottom: 1px solid rgba(10,63,168,0.07);
+        background: rgba(10, 63, 168, 0.03);
+        padding: 0;
+        transform: none;
+        opacity: 1;
+        pointer-events: none;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.25s ease;
+      }
+      #nav .nav-links > li.open > .nav-dropdown {
+        pointer-events: all;
+        max-height: 400px;
+      }
+      #nav .nav-dropdown li a {
+        padding: 0.7rem 2.2rem;
+        font-size: 0.93rem;
+      }
+      #nav .nav-cta {
+        margin: 1rem 1.5rem 0;
+        text-align: center;
+        padding: 0.75rem 1.3rem;
+        border-radius: 6px;
+      }
+    }
+  </style>
+
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" aria-label="SKKYTOP home">
+      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/skkytop.webp" alt="Skkytop logo" style="max-height:40px;width:auto;object-fit:contain;display:block" loading="lazy">
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks" role="list">
+      <!-- Products dropdown -->
+      <li>
+        <button aria-haspopup="true" aria-expanded="false" data-dropdown>
+          Products <span class="nav-chevron" aria-hidden="true"></span>
+        </button>
+        <ul class="nav-dropdown" role="list">
+          <li><a href="/products">All Products</a></li>
+          <li><a href="/products/ace-540-555">ACE 540&ndash;555 Wp</a></li>
+          <li><a href="/products/ace-580-600">ACE 580&ndash;600 Wp</a></li>
+          <li><a href="/products/ace-pro-580-605">ACE Pro 580&ndash;605 Wp</a></li>
+          <li><a href="/products/ace-max-610-625">ACE MAX 610&ndash;625 Wp</a></li>
+          <li><a href="/products/ace-max-615-650">ACE MAX 615&ndash;650 Wp</a></li>
+        </ul>
+      </li>
+
+      <li><a href="/epc-solutions">EPC Solutions</a></li>
+
+      <!-- Sectors dropdown -->
+      <li>
+        <button aria-haspopup="true" aria-expanded="false" data-dropdown>
+          Sectors <span class="nav-chevron" aria-hidden="true"></span>
+        </button>
+        <ul class="nav-dropdown" role="list">
+          <li><a href="/sectors">All Sectors</a></li>
+          <li><a href="/sectors-industries-msme">Industries &amp; MSME</a></li>
+          <li><a href="/sectors-epc-developers">EPC &amp; Developers</a></li>
+          <li><a href="/sectors-government">Government</a></li>
+          <li><a href="/sectors#export-markets">Export Markets</a></li>
+        </ul>
+      </li>
+
+      <li><a href="/manufacturing">Manufacturing</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/insights">Insights</a></li>
+
+      <li>
+        <a href="/contact" class="nav-cta">Get a Quote</a>
+      </li>
+    </ul>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        const nav = document.getElementById('nav');
+        const toggle = document.getElementById('navToggle');
+        const links = document.getElementById('navLinks');
+        const dropdownTriggers = nav ? nav.querySelectorAll('[data-dropdown]') : [];
+
+        // Scroll shadow
+        function onScroll() {
+          if (!nav) return;
+          if (window.scrollY > 10) nav.classList.add('scrolled');
+          else nav.classList.remove('scrolled');
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Mobile toggle
+        if (toggle && links) {
+          toggle.addEventListener('click', function () {
+            const open = links.classList.toggle('mobile-open');
+            toggle.classList.toggle('open', open);
+            toggle.setAttribute('aria-expanded', String(open));
+          });
+        }
+
+        // Dropdown logic
+        dropdownTriggers.forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const li = btn.closest('li');
+            const isOpen = li.classList.contains('open');
+            // Close all
+            dropdownTriggers.forEach(function (b) {
+              const p = b.closest('li');
+              p.classList.remove('open');
+              b.setAttribute('aria-expanded', 'false');
+            });
+            if (!isOpen) {
+              li.classList.add('open');
+              btn.setAttribute('aria-expanded', 'true');
+            }
+          });
+        });
+
+        // Close dropdowns on outside click
+        document.addEventListener('click', function () {
+          dropdownTriggers.forEach(function (b) {
+            b.closest('li').classList.remove('open');
+            b.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        // Active link detection
+        var path = window.location.pathname.replace(/\/$/, '') || '/';
+        nav && nav.querySelectorAll('a[href]').forEach(function (a) {
+          var href = a.getAttribute('href').replace(/\/$/, '') || '/';
+          if (href === path) a.classList.add('nav-active');
+        });
+        // Also mark parent button active if child is active
+        nav && nav.querySelectorAll('.nav-dropdown').forEach(function (dd) {
+          if (dd.querySelector('.nav-active')) {
+            var parentBtn = dd.closest('li') && dd.closest('li').querySelector('[data-dropdown]');
+            if (parentBtn) parentBtn.classList.add('nav-active');
+          }
+        });
+      } catch (e) {}
+    })();
+  </script>
+</nav>
+<!-- lpb-header:end -->
+
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div class="env-bg" aria-hidden="true"></div>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero" id="product-hero" aria-label="ACE MAX 610–625 Wp">
+      <div class="page-hero-bg" aria-hidden="true" style="background-image:url('/assets/ace-max-hero-bg.jpg');"></div>
+      <div class="page-hero-scrim" aria-hidden="true"></div>
+      <div class="page-hero-content">
+        <div class="page-hero-inner">
+          <p class="page-hero-kicker">N-Type TOPCon · Made in India</p>
+          <h1>ACE MAX <span class="accent-word">610–625 Wp</span></h1>
+          <div class="hero-stats-row" role="list">
+            <div class="hero-stat" role="listitem"><span class="hero-stat-num">610–625 Wp</span><span class="hero-stat-label">Power Range</span></div>
+            <div class="hero-stat-divider" aria-hidden="true"></div>
+            <div class="hero-stat" role="listitem"><span class="hero-stat-num">23.14%</span><span class="hero-stat-label">Max Efficiency</span></div>
+            <div class="hero-stat-divider" aria-hidden="true"></div>
+            <div class="hero-stat" role="listitem"><span class="hero-stat-num">30 Yr</span><span class="hero-stat-label">Linear Warranty</span></div>
+          </div>
+          <p class="hero-body">A 132 half-cut cell bifacial N-Type TOPCon module with up to 23.14% efficiency and zero LID.</p>
+          <div class="page-hero-actions">
+            <a href="/datasheets/ace-max-610-625.pdf" class="btn btn-primary-white" download>Download Datasheet</a>
+            <a href="/contact#contact-form-section" class="btn btn-ghost-white">Request a Quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="specs-section" id="product-specs" aria-labelledby="specs-heading">
+      <div class="specs-inner">
+        <div class="section-header reveal">
+          <span class="section-kicker">Key Specifications</span>
+          <h2 class="section-heading" id="specs-heading">ACE MAX 610–625 Wp at a Glance</h2>
+        </div>
+        <div class="specs-layout">
+          <div class="specs-image-col reveal reveal-delay-1">
+            <img src="/assets/ace-max.jpg" alt="ACE MAX 610–625 Wp N-Type TOPCon solar module" width="1200" height="900" loading="lazy">
+          </div>
+          <div class="specs-table-col reveal reveal-delay-2">
+            <table class="specs-table">
+              <thead><tr><th scope="col">Parameter</th><th scope="col">Value</th></tr></thead>
+              <tbody>
+                <tr><td>Power Range</td><td>610–625 Wp</td></tr>
+                <tr><td>Technology</td><td>N-Type TOPCon</td></tr>
+                <tr><td>Cell Count</td><td>132 half-cut cells</td></tr>
+                <tr><td>Max Module Efficiency</td><td>Up to 23.14%</td></tr>
+                <tr><td>Dimensions</td><td>2382 × 1133 × 30 mm</td></tr>
+                <tr><td>Weight</td><td>33 kg</td></tr>
+                <tr><td>Product Warranty</td><td>12-year product warranty</td></tr>
+                <tr><td>Performance Warranty</td><td>30-year linear performance warranty</td></tr>
+                <tr><td>Light Induced Degradation</td><td>Zero LID</td></tr>
+                <tr><td>First-Year Degradation</td><td>1.00%</td></tr>
+                <tr><td>Annual Degradation (Year 2 onwards)</td><td>0.40%</td></tr>
+              </tbody>
+            </table>
+            <p style="margin-top:1.25rem;"><a href="/datasheets/ace-max-610-625.pdf" class="btn btn-primary" download>Download Datasheet (PDF)</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="warranty-section" id="product-features" aria-labelledby="features-heading">
+      <div class="warranty-inner">
+        <div class="section-header reveal">
+          <span class="section-kicker">Key Features</span>
+          <h2 class="section-heading" id="features-heading">What You Get With ACE MAX</h2>
+        </div>
+        <div class="warranty-cards reveal">
+          <div class="warranty-card"><h3>Bifacial N-Type TOPCon, 132 half-cut cells</h3></div>
+          <div class="warranty-card"><h3>Zero LID</h3></div>
+          <div class="warranty-card"><h3>1.00% first-year and 0.40% annual degradation</h3></div>
+          <div class="warranty-card"><h3>Positive power tolerance with current binning</h3></div>
+          <div class="warranty-card"><h3>Rated for 5400 Pa snow and 2400 Pa wind load</h3></div>
+          <div class="warranty-card"><h3>EL tested pre and post lamination, flash tested before dispatch</h3></div>
+        </div>
+        <div class="section-header reveal" style="margin-top:3rem;">
+          <span class="section-kicker">Certifications</span>
+          <h3 style="margin:0.75rem 0;">Product</h3>
+          <div><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">IS 14286</span><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">IEC 61215</span><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">IEC 61730</span><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">IEC 62804</span><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">IEC 61853</span><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">IEC 61701</span><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">IEC 62716</span></div>
+          <h3 style="margin:0.75rem 0;">Management</h3>
+          <div><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">ISO 9001:2015</span><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">ISO 14001:2015</span><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">ISO 45001:2018</span></div>
+          <h3 style="margin:0.75rem 0;">Compliance</h3>
+          <div><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">ALMM</span><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">BIS</span><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">PID</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" id="product-cta" aria-labelledby="cta-heading">
+      <div class="cta-band-bg" aria-hidden="true"></div>
+      <div class="cta-band-scrim" aria-hidden="true"></div>
+      <div class="cta-band-inner reveal">
+        <span class="section-kicker">Ready to Ship</span>
+        <h2 id="cta-heading">Specify ACE MAX 610–625 Wp for Your Project</h2>
+        <p class="cta-band-body">Every module is flash tested against rated power and EL tested pre and post lamination at our facility near western-India seaports, then shipped at 720 modules per 40 ft container.</p>
+        <p class="cta-band-body">23.14% module efficiency, zero LID and 0.40% annual degradation after year one, backed by a 12-year product and 30-year linear performance warranty.</p>
+        <div class="cta-band-actions">
+          <a href="/datasheets/ace-max-610-625.pdf" class="btn btn-primary-white" download>Download Datasheet</a>
+          <a href="/contact#contact-form-section" class="btn btn-ghost-white">Request a Quote</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!('IntersectionObserver' in window) || reduce) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      els.forEach(function (el) { obs.observe(el); });
+    })();
+  </script>
+
+<!-- lpb-footer:start — edit partials/footer.html, not this block -->
+<footer id="footer">
+  <style>
+    #footer {
+      background: #0d1a36;
+      color: rgba(255,255,255,0.78);
+      font-family: var(--font-body, 'inter', system-ui, sans-serif);
+      padding: 4rem 2rem 1.5rem;
+      margin-top: 0;
+    }
+    #footer .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    #footer .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr repeat(3, 1fr);
+      gap: 3rem 2rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.10);
+    }
+    #footer .footer-brand-col {}
+    #footer .footer-logo-slot {
+      margin-bottom: 1rem;
+      display: block;
+    }
+    #footer .footer-tagline {
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.60);
+      max-width: 280px;
+      margin: 0 0 1.4rem;
+    }
+    #footer .footer-contact-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    #footer .footer-contact-item {
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.65);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    #footer .footer-contact-item a {
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    #footer .footer-contact-item a:hover {
+      color: var(--brand-accent-2, #ff7a00);
+    }
+    #footer .footer-contact-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      opacity: 0.55;
+      fill: currentColor;
+    }
+    #footer .footer-col-heading {
+      font-family: var(--font-display, 'sora', system-ui, sans-serif);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.40);
+      margin: 0 0 1.1rem;
+    }
+    #footer .footer-col-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    #footer .footer-col-links li a {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.68);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      line-height: 1.4;
+    }
+    #footer .footer-col-links li a:hover {
+      color: #fff;
+    }
+    #footer .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 1.5rem;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.35);
+    }
+    #footer .footer-bottom-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    #footer .footer-accent-rule {
+      display: block;
+      width: 32px;
+      height: 2px;
+      background: var(--brand-accent, #0a3fa8);
+      border-radius: 2px;
+      margin-bottom: 1.2rem;
+    }
+    @media (max-width: 900px) {
+      #footer .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem 1.5rem;
+      }
+    }
+    @media (max-width: 560px) {
+      #footer .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      #footer .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+
+  <div class="footer-inner">
+    <div class="footer-top">
+      <!-- Brand col -->
+      <div class="footer-brand-col">
+        <span class="footer-logo-slot"><img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/skkytop.webp" alt="Skkytop logo" style="max-height:32px;width:auto;object-fit:contain;display:block" loading="lazy"></span>
+        <p class="footer-tagline">Premium solar AC products engineered for Indian industry. Reliable, efficient, and built for the demands of EPC and commercial scale.</p>
+        <div class="footer-contact-block">
+          <span class="footer-contact-item">
+            <svg class="footer-contact-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm6 5.72L3.37 4h9.26L8 7.72zM3 6.41V12h10V6.41L8.55 9.8a1 1 0 0 1-1.1 0L3 6.41z"/></svg>
+            <a href="mailto:rahul@skkytop.com">rahul@skkytop.com</a>
+          </span>
+          <span class="footer-contact-item">
+            <svg class="footer-contact-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a5 5 0 1 1 0 10A5 5 0 0 1 8 1zM1.5 15c0-2.485 2.91-4.5 6.5-4.5s6.5 2.015 6.5 4.5H1.5z"/></svg>
+            Western India, near major seaports
+          </span>
+        </div>
+      </div>
+
+      <!-- Products col -->
+      <div>
+        <span class="footer-accent-rule" aria-hidden="true"></span>
+        <p class="footer-col-heading">Products</p>
+        <ul class="footer-col-links" role="list">
+          <li><a href="/products">All Products</a></li>
+          <li><a href="/products/ace-540-555">ACE 540&ndash;555 Wp</a></li>
+          <li><a href="/products/ace-580-600">ACE 580&ndash;600 Wp</a></li>
+          <li><a href="/products/ace-pro-580-605">ACE Pro 580&ndash;605 Wp</a></li>
+          <li><a href="/products/ace-max-610-625">ACE MAX 610&ndash;625 Wp</a></li>
+          <li><a href="/products/ace-max-615-650">ACE MAX 615&ndash;650 Wp</a></li>
+          <li><a href="/epc-solutions">EPC Solutions</a></li>
+        </ul>
+      </div>
+
+      <!-- Sectors col -->
+      <div>
+        <span class="footer-accent-rule" aria-hidden="true"></span>
+        <p class="footer-col-heading">Sectors</p>
+        <ul class="footer-col-links" role="list">
+          <li><a href="/sectors-industries-msme">Industries &amp; MSME</a></li>
+          <li><a href="/sectors-epc-developers">EPC &amp; Developers</a></li>
+          <li><a href="/sectors-government">Government</a></li>
+          <li><a href="/sectors#export-markets">Export Markets</a></li>
+        </ul>
+      </div>
+
+      <!-- Company col -->
+      <div>
+        <span class="footer-accent-rule" aria-hidden="true"></span>
+        <p class="footer-col-heading">Company</p>
+        <ul class="footer-col-links" role="list">
+          <li><a href="/manufacturing">Manufacturing</a></li>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/insights">Insights</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">
+        <span>&copy; <span id="footerYear"></span> SKKYTOP. All rights reserved.</span>
+        <span style="color:rgba(255,255,255,0.18)">|</span>
+        <span>Imagery on this site may include AI-generated visuals for illustrative purposes.</span>
+      </div>
+      <span>Made in India</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var el = document.getElementById('footerYear');
+        if (el) el.textContent = new Date().getFullYear();
+      } catch (e) {}
+    })();
+  </script>
+</footer>
+<!-- lpb-footer:end -->
+</body>
+</html>

@@ -1,0 +1,144 @@
+{
+  "common": {
+    "productWarranty": "12-year product warranty",
+    "performanceWarranty": "30-year linear performance warranty",
+    "productCertifications": ["IS 14286", "IEC 61215", "IEC 61730", "IEC 62804", "IEC 61853", "IEC 61701", "IEC 62716"],
+    "managementCertifications": ["ISO 9001:2015", "ISO 14001:2015", "ISO 45001:2018"],
+    "compliance": ["ALMM", "BIS", "PID"]
+  },
+  "products": [
+    {
+      "slug": "ace-540-555",
+      "name": "ACE",
+      "range": "540–555 Wp",
+      "technology": "Mono PERC",
+      "cells": "144 half-cut cells",
+      "efficiency": "Up to 21.56%",
+      "dimensions": "2278 × 1134 × 30 mm",
+      "weight": "31.5 kg",
+      "image": "/assets/ace-pro.jpg",
+      "heroImage": "/assets/hero-bg.jpg",
+      "title": "ACE 540–555 Wp | Mono PERC Half-Cut Module",
+      "summary": "A 144 half-cut cell Mono PERC module with up to 21.56% efficiency, in the compact 2278 × 1134 mm format.",
+      "extraSpecs": [],
+      "features": [
+        "144 half-cut Mono PERC cells",
+        "Positive power tolerance with current binning",
+        "Rated for 5400 Pa snow and 2400 Pa wind load",
+        "PID tested to IEC 62804",
+        "EL tested pre and post lamination, flash tested before dispatch",
+        "ALMM-listed and BIS compliant"
+      ],
+      "ctaBody": "Up to 21.56% module efficiency from 144 half-cut Mono PERC cells, a 5400 Pa / 2400 Pa load rating, and a 12-year product plus 30-year linear performance warranty."
+    },
+    {
+      "slug": "ace-580-600",
+      "name": "ACE",
+      "range": "580–600 Wp",
+      "technology": "Mono PERC",
+      "cells": "156 half-cut cells",
+      "efficiency": "Up to 21.48%",
+      "dimensions": "2463 × 1134 × 30 mm",
+      "weight": "32.5 kg",
+      "image": "/assets/ace-pro.jpg",
+      "heroImage": "/assets/hero-bg.jpg",
+      "title": "ACE 580–600 Wp | Mono PERC Half-Cut Module",
+      "summary": "A 156 half-cut cell Mono PERC module with up to 21.48% efficiency and up to 600 Wp per panel.",
+      "extraSpecs": [],
+      "features": [
+        "156 half-cut Mono PERC cells",
+        "Positive power tolerance with current binning",
+        "Rated for 5400 Pa snow and 2400 Pa wind load",
+        "PID tested to IEC 62804",
+        "EL tested pre and post lamination, flash tested before dispatch",
+        "ALMM-listed and BIS compliant"
+      ],
+      "ctaBody": "Up to 21.48% module efficiency and up to 600 Wp from 156 half-cut Mono PERC cells, a 5400 Pa / 2400 Pa load rating, and a 12-year product plus 30-year linear performance warranty."
+    },
+    {
+      "slug": "ace-pro-580-605",
+      "name": "ACE Pro",
+      "range": "580–605 Wp",
+      "technology": "N-Type TOPCon",
+      "cells": "144 half-cut cells",
+      "efficiency": null,
+      "dimensions": "2278 × 1134 × 30 mm",
+      "weight": "32.5 kg",
+      "image": "/assets/ace-pro.jpg",
+      "heroImage": "/assets/hero-bg.jpg",
+      "title": "ACE Pro 580–605 Wp | N-Type TOPCon Module",
+      "summary": "A 144 half-cut cell N-Type TOPCon module rated up to 605 Wp, with 80 ± 5% bifaciality and a 1500 VDC system voltage rating.",
+      "extraSpecs": [
+        ["Bifaciality", "80 ± 5%"],
+        ["Temperature Coefficient of Pmax", "-0.29%/°C"],
+        ["Maximum System Voltage", "1500 VDC"]
+      ],
+      "features": [
+        "N-Type TOPCon with 80 ± 5% bifaciality",
+        "Temperature coefficient of Pmax at -0.29%/°C",
+        "Maximum system voltage of 1500 VDC",
+        "Rated for 5400 Pa snow and 2400 Pa wind load",
+        "EL tested pre and post lamination, flash tested before dispatch",
+        "ALMM-listed and BIS compliant"
+      ],
+      "ctaBody": "Up to 605 Wp from 144 half-cut N-Type TOPCon cells, 80 ± 5% bifaciality, a -0.29%/°C temperature coefficient and a 1500 VDC system voltage rating."
+    },
+    {
+      "slug": "ace-max-610-625",
+      "name": "ACE MAX",
+      "range": "610–625 Wp",
+      "technology": "N-Type TOPCon",
+      "cells": "132 half-cut cells",
+      "efficiency": "Up to 23.14%",
+      "dimensions": "2382 × 1133 × 30 mm",
+      "weight": "33 kg",
+      "image": "/assets/ace-max.jpg",
+      "heroImage": "/assets/ace-max-hero-bg.jpg",
+      "title": "ACE MAX 610–625 Wp | High-Power Bifacial TOPCon Module",
+      "summary": "A 132 half-cut cell bifacial N-Type TOPCon module with up to 23.14% efficiency and zero LID.",
+      "extraSpecs": [
+        ["Light Induced Degradation", "Zero LID"],
+        ["First-Year Degradation", "1.00%"],
+        ["Annual Degradation (Year 2 onwards)", "0.40%"]
+      ],
+      "features": [
+        "Bifacial N-Type TOPCon, 132 half-cut cells",
+        "Zero LID",
+        "1.00% first-year and 0.40% annual degradation",
+        "Positive power tolerance with current binning",
+        "Rated for 5400 Pa snow and 2400 Pa wind load",
+        "EL tested pre and post lamination, flash tested before dispatch"
+      ],
+      "ctaBody": "23.14% module efficiency, zero LID and 0.40% annual degradation after year one, backed by a 12-year product and 30-year linear performance warranty."
+    },
+    {
+      "slug": "ace-max-615-650",
+      "name": "ACE MAX",
+      "range": "615–650 Wp",
+      "technology": "N-Type TOPCon",
+      "cells": "132 half-cut cells",
+      "efficiency": "Up to 24.06%",
+      "dimensions": "2382 × 1133 × 30 mm",
+      "weight": "33 kg",
+      "image": "/assets/ace-max.jpg",
+      "heroImage": "/assets/ace-max-hero-bg.jpg",
+      "title": "ACE MAX 615–650 Wp | High-Power Bifacial TOPCon Module",
+      "summary": "Skkytop's highest-output module: 132 half-cut bifacial N-Type TOPCon cells, up to 650 Wp and 24.06% efficiency.",
+      "extraSpecs": [
+        ["Bifacial Gain", "Up to 27.67% effective efficiency with rear-side irradiance"],
+        ["Light Induced Degradation", "Zero LID"],
+        ["First-Year Degradation", "1.00%"],
+        ["Annual Degradation (Year 2 onwards)", "0.40%"]
+      ],
+      "features": [
+        "Up to 27.67% effective efficiency with bifacial gain",
+        "Zero LID",
+        "1.00% first-year and 0.40% annual degradation",
+        "Positive power tolerance with current binning",
+        "Rated for 5400 Pa snow and 2400 Pa wind load",
+        "EL tested pre and post lamination, flash tested before dispatch"
+      ],
+      "ctaBody": "24.06% module efficiency, up to 27.67% with bifacial gain, zero LID and 0.40% annual degradation after year one, backed by a 12-year product and 30-year linear performance warranty."
+    }
+  ]
+}
