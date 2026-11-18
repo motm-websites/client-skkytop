@@ -1,2224 +1,353 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<style id="hero-lock">
-@media (prefers-reduced-motion: reduce) {
-
-      .page-hero-bg { animation: none; }
-}
-
-@media (max-width: 600px) {
-
-      .page-hero-actions { flex-direction: column; align-items: flex-start; }
-}
-
-
-
-    /* ============================================================
-       HERO
-    ============================================================ */
-    .page-hero {
-      position: relative;
-      min-height: 100svh;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      padding-top: 90px; /* clear fixed header */
-    }
-
-
-    .page-hero-bg {
-      position: absolute; inset: 0;
-      background-image: url('assets/hero-bg.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      animation: heroScale 22s ease-in-out infinite alternate;
-    }
-
-
-    .page-hero-scrim {
-      position: absolute; inset: 0;
-      background:
-        linear-gradient(105deg, rgba(5,15,50,0.82) 0%, rgba(5,15,50,0.55) 55%, rgba(5,15,50,0.3) 100%),
-        linear-gradient(to top, rgba(5,15,50,0.65) 0%, transparent 50%);
-    }
-
-
-    .page-hero-content {
-      position: relative; z-index: 2;
-      width: 100%;
-      padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 5vw, 5rem);
-      display: flex;
-      align-items: center;
-    }
-
-
-    .page-hero-inner {
-      max-width: 740px;
-    }
-
-
-    .page-hero-inner h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.1rem, 5vw, 3.75rem);
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.025em;
-      color: #fff;
-      margin-bottom: 1.5rem;
-      text-shadow: 0 2px 24px rgba(5,15,50,0.5);
-    }
-
-
-    .page-hero-inner h1 .accent-word {
-      color: #6fa3ff;
-    }
-
-
-    .page-hero-kicker {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.72);
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.22);
-      padding: 0.32em 1em;
-      border-radius: 100px;
-      margin-bottom: 1.4rem;
-      backdrop-filter: blur(8px);
-    }
-
-
-    .page-hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      align-items: center;
-    }
-
-@keyframes heroScale {
-      0% { transform: scale(1); }
-      100% { transform: scale(1.05); }
-    }
-</style>
-
-<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
-
   <meta charset="UTF-8">
+<!-- lpb-head:start — edit partials/head.html, not this block -->
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/css/main.css">
+<!-- lpb-head:end -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Manufacturing &amp; Quality | Skkytop Rise Pvt. Ltd.</title>
   <meta name="description" content="Skkytop's vertically integrated module line: automated framing, lamination, EL and flash testing, an on-site NABL-accredited lab and a logistics hub near western-India seaports. 1.8 GW capacity by 2026.">
-  <meta name="theme-color" content="#0a3fa8">
+  <meta name="theme-color" content="#071F5C">
   <meta property="og:title" content="Manufacturing &amp; Quality | Skkytop Rise Pvt. Ltd.">
-  <meta property="og:description" content="Skkytop's vertically integrated module line: automated framing, lamination, EL and flash testing, an on-site NABL-accredited lab and a logistics hub near western-India seaports. 1.8 GW capacity by 2026.">
+  <meta property="og:description" content="Lamination, automated framing, EL and flash testing, NABL lab and port-adjacent dispatch under one roof.">
   <meta property="og:type" content="website">
   <!-- DEPLOY STEP: replace the two placeholders below with the absolute live URL -->
   <meta property="og:url" content="https://YOUR_LIVE_DOMAIN/manufacturing">
   <meta property="og:image" content="https://YOUR_LIVE_DOMAIN/assets/mfg-hero-precision.jpg">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    /* ─── TOKENS ─────────────────────────────────────────────────── */
-    :root {
-      --brand-bg: #ffffff;
-      --brand-fg: #111111;
-      --brand-accent: #0a3fa8;
-      --brand-accent-2: #ff7a00;
-      --brand-accent-muted: rgba(10, 63, 168, 0.10);
-      --brand-accent-glow: rgba(10, 63, 168, 0.18);
-      --canvas: #f5f7fb;
-      --panel: #ffffff;
-      --panel-alt: #edf0f7;
-      --text-primary: #111111;
-      --text-secondary: #4a5568;
-      --text-muted: #6b7280;
-      --border: rgba(10, 63, 168, 0.13);
-      --border-soft: rgba(0,0,0,0.07);
-      --font-display: 'Sora', system-ui, sans-serif;
-      --font-body: 'Inter', system-ui, sans-serif;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
-      --radius: 12px;
-      --radius-sm: 7px;
-      --shadow-card: 0 2px 16px rgba(10,63,168,0.07), 0 1px 4px rgba(0,0,0,0.05);
-      --shadow-lift: 0 8px 32px rgba(10,63,168,0.13), 0 2px 8px rgba(0,0,0,0.07);
-    }
-
-    /* ─── RESET & BASE ───────────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { font-size: 16px; scroll-behavior: smooth; overflow-x: clip; }
-    body {
-      overflow-x: clip;
-      background: var(--brand-bg);
-      color: var(--text-primary);
-      font-family: var(--font-body);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-    img, svg, video { max-width: 100%; height: auto; display: block; }
-    a { color: inherit; text-decoration: none; }
-    ul { list-style: none; }
-    button { font: inherit; cursor: pointer; border: none; background: none; }
-
-    /* ─── SKIP LINK ──────────────────────────────────────────────── */
-    .skip-link {
-      position: absolute; top: -100%; left: 1rem;
-      background: var(--brand-accent); color: #fff;
-      padding: 0.5rem 1rem; border-radius: var(--radius-sm);
-      font-size: 0.875rem; z-index: 9999;
-      transition: top 0.2s;
-    }
-    .skip-link:focus { top: 1rem; }
-
-    /* ─── SHARED HEADER PLACEHOLDER AREA ────────────────────────── */
-    /* The shared header/footer are injected automatically - we give space for a fixed header */
-    main { padding-top: 0; }
-
-    /* ─── BUTTONS ────────────────────────────────────────────────── */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.75rem;
-      border-radius: var(--radius-sm);
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      font-weight: 600;
-      line-height: 1;
-      transition: background 0.22s var(--ease-out), color 0.22s, transform 0.18s var(--ease-out), box-shadow 0.22s;
-      text-shadow: none;
-      cursor: pointer;
-      border: 2px solid transparent;
-    }
-    @media (pointer: coarse) { .btn { min-height: 44px; } }
-    .btn:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 3px; }
-
-    .btn-primary {
-      background: var(--brand-accent);
-      color: #fff;
-      border-color: var(--brand-accent);
-    }
-    .btn-primary:hover {
-      background: #0831821;
-      background: #082d8c;
-      box-shadow: 0 4px 18px rgba(10,63,168,0.28);
-      transform: translateY(-1px);
-    }
-    .btn-ghost {
-      background: transparent;
-      color: var(--brand-accent);
-      border-color: var(--brand-accent);
-    }
-    .btn-ghost:hover {
-      background: var(--brand-accent);
-      color: #fff;
-      transform: translateY(-1px);
-    }
-    .btn-secondary {
-      background: transparent;
-      color: var(--brand-accent);
-      border-color: var(--brand-accent);
-    }
-    .btn-secondary:hover {
-      background: var(--brand-accent);
-      color: #fff;
-    }
-
-    /* ─── SECTION WRAPPERS ───────────────────────────────────────── */
-    .section-wrap {
-      max-width: 1200px;
-      margin-inline: auto;
-      padding-inline: clamp(1.25rem, 4vw, 3rem);
-    }
-    .section-wrap-wide {
-      max-width: 1400px;
-      margin-inline: auto;
-      padding-inline: clamp(1.25rem, 4vw, 3rem);
-    }
-
-    /* ─── SECTION LABEL / KICKER ─────────────────────────────────── */
-    .section-kicker {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--brand-accent);
-      background: var(--brand-accent-muted);
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      margin-bottom: 1.1rem;
-    }
-
-    /* ─── HEADINGS ───────────────────────────────────────────────── */
-    .section-heading {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-      font-weight: 700;
-      line-height: 1.18;
-      color: var(--text-primary);
-      margin-bottom: 1rem;
-    }
-    .section-body {
-      font-family: var(--font-body);
-      font-size: 1.0625rem;
-      line-height: 1.72;
-      color: var(--text-secondary);
-      max-width: 68ch;
-    }
-    .accent-word { color: var(--brand-accent); }
-
-    /* ─── ENTRANCE ANIMATIONS ────────────────────────────────────── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.72s var(--ease-out), transform 0.72s var(--ease-out);
-    }
-    .reveal.in {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.3s; }
-    .reveal-delay-4 { transition-delay: 0.4s; }
-    .reveal-delay-5 { transition-delay: 0.5s; }
-    .reveal-delay-6 { transition-delay: 0.6s; }
-    .reveal.in.reveal-delay-1,
-    .reveal.in.reveal-delay-2,
-    .reveal.in.reveal-delay-3,
-    .reveal.in.reveal-delay-4,
-    .reveal.in.reveal-delay-5,
-    .reveal.in.reveal-delay-6 { transition-delay: 0s; }
-
-    /* ─── PAGE ENVIRONMENT LAYER ─────────────────────────────────── */
-    .env-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background:
-        radial-gradient(ellipse 60% 40% at 90% 10%, rgba(10,63,168,0.045) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 35% at 5% 85%, rgba(10,63,168,0.035) 0%, transparent 65%);
-      animation: envDrift 60s ease-in-out infinite alternate;
-    }
-    @keyframes envDrift {
-      0%   { opacity: 0.7; }
-      50%  { opacity: 1; }
-      100% { opacity: 0.7; }
-    }
-    @media (prefers-reduced-motion: reduce) { .env-layer { animation: none; opacity: 0.8; } }
-
-    /* ════════════════════════════════════════════════════════════════
-       HERO
-    ════════════════════════════════════════════════════════════════ */
-    .page-hero {
-      position: relative;
-      min-height: 92vh;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-      padding-bottom: 5rem;
-    }
-    .page-hero-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('assets/mfg-hero-precision.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      transform: scale(1.03);
-      animation: heroZoom 18s ease-in-out infinite alternate;
-    }
-    @keyframes heroZoom {
-      0%   { transform: scale(1.03); background-position: center 40%; }
-      100% { transform: scale(1.08); background-position: center 44%; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .page-hero-bg { animation: none; transform: scale(1); }
-    }
-    .page-hero-scrim {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(to top, rgba(5,10,30,0.88) 0%, rgba(5,10,30,0.55) 45%, rgba(5,10,30,0.22) 100%),
-        radial-gradient(ellipse 100% 80% at 50% 100%, rgba(10,63,168,0.18) 0%, transparent 70%);
-    }
-    .page-hero-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 1200px;
-      margin-inline: auto;
-      padding-inline: clamp(1.25rem, 4vw, 3rem);
-      padding-top: clamp(6rem, 14vh, 10rem);
-    }
-    .page-hero-inner {
-      max-width: 760px;
-    }
-    .page-hero-kicker {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.75);
-      background: rgba(10,63,168,0.45);
-      border: 1px solid rgba(10,63,168,0.6);
-      padding: 0.38rem 1rem;
-      border-radius: 999px;
-      margin-bottom: 1.4rem;
-      backdrop-filter: blur(8px);
-    }
-    .page-hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.25rem, 5.5vw, 4rem);
-      font-weight: 700;
-      line-height: 1.1;
-      color: #fff;
-      text-shadow: 0 2px 24px rgba(5,10,30,0.7);
-      margin-bottom: 1.5rem;
-    }
-    .page-hero h1 .accent-word { color: #6fa3ff; }
-    .hero-body-mfg {
-      font-family: var(--font-body);
-      font-size: clamp(1rem, 1.5vw, 1.125rem);
-      line-height: 1.72;
-      color: rgba(255,255,255,0.82);
-      max-width: 62ch;
-      text-shadow: 0 1px 8px rgba(5,10,30,0.6);
-      margin-bottom: 1rem;
-    }
-    .hero-note-mfg {
-      font-family: var(--font-body);
-      font-size: 0.875rem;
-      color: rgba(255,255,255,0.56);
-      margin-bottom: 2rem;
-      font-style: italic;
-    }
-    .page-hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.875rem;
-      align-items: center;
-    }
-    .hero-scroll-cue {
-      position: absolute;
-      bottom: 2rem;
-      right: clamp(1.25rem, 4vw, 3rem);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      opacity: 0.5;
-      z-index: 2;
-    }
-    .hero-scroll-cue span {
-      font-size: 0.65rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: #fff;
-      writing-mode: vertical-rl;
-    }
-    .hero-scroll-arrow {
-      width: 1px;
-      height: 36px;
-      background: linear-gradient(to bottom, rgba(255,255,255,0.7), transparent);
-      animation: scrollArrow 2s ease-in-out infinite;
-    }
-    @keyframes scrollArrow {
-      0%, 100% { transform: scaleY(1); opacity: 0.5; }
-      50%       { transform: scaleY(1.3); opacity: 1; }
-    }
-    @media (prefers-reduced-motion: reduce) { .hero-scroll-arrow { animation: none; } }
-
-    /* ─── PAGE NAV STRIP ─────────────────────────────────────────── */
-    .page-nav-strip {
-      position: sticky;
-      top: 64px;
-      z-index: 80;
-      background: rgba(255,255,255,0.96);
-      border-bottom: 1px solid var(--border-soft);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-    .page-nav-inner {
-      display: flex;
-      align-items: center;
-      gap: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-      max-width: 1200px;
-      margin-inline: auto;
-      padding-inline: clamp(1.25rem, 4vw, 3rem);
-    }
-    .page-nav-inner::-webkit-scrollbar { display: none; }
-    .page-nav-link {
-      flex-shrink: 0;
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      padding: 0.9rem 1.1rem;
-      border-bottom: 2px solid transparent;
-      transition: color 0.2s, border-color 0.2s;
-      white-space: nowrap;
-    }
-    .page-nav-link:hover, .page-nav-link.active {
-      color: var(--brand-accent);
-      border-bottom-color: var(--brand-accent);
-    }
-
-    /* ════════════════════════════════════════════════════════════════
-       VERTICAL INTEGRATION SECTION
-    ════════════════════════════════════════════════════════════════ */
-    #mfg-vertical-integration {
-      padding: clamp(5rem, 9vw, 7.5rem) 0;
-      background: var(--brand-bg);
-    }
-    .vi-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-    }
-    .vi-image-col img {
-      width: 100%;
-      height: 480px;
-      object-fit: cover;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-lift);
-    }
-    .vi-content-col { }
-    .vi-body p {
-      font-family: var(--font-body);
-      font-size: 1.0625rem;
-      line-height: 1.75;
-      color: var(--text-secondary);
-      margin-bottom: 1.25rem;
-    }
-    .vi-body p:last-child { margin-bottom: 0; }
-    .vi-callout {
-      margin-top: 2rem;
-      padding: 1.5rem;
-      background: var(--brand-accent-muted);
-      border-left: 3px solid var(--brand-accent);
-      border-radius: var(--radius-sm);
-    }
-    .vi-callout p {
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--brand-accent);
-      line-height: 1.55;
-      margin: 0;
-    }
-
-    @media (max-width: 860px) {
-      .vi-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-      .vi-image-col img { height: 300px; }
-    }
-
-    /* ════════════════════════════════════════════════════════════════
-       QUALITY & TESTING
-    ════════════════════════════════════════════════════════════════ */
-    #mfg-quality-testing {
-      padding: clamp(5rem, 9vw, 7.5rem) 0;
-      background: var(--canvas);
-    }
-    .qt-intro {
-      max-width: 820px;
-      margin-bottom: 3.5rem;
-    }
-    .qt-intro .section-body { max-width: 72ch; }
-    .qt-two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2.5rem;
-      margin-bottom: 3rem;
-    }
-    .qt-featured-img {
-      width: 100%;
-      height: 320px;
-      object-fit: cover;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-card);
-    }
-    .qt-featured-img-wide {
-      width: 100%;
-      height: 300px;
-      object-fit: cover;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-card);
-    }
-    .qt-cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-    }
-    .qt-card {
-      background: var(--panel);
-      border-radius: var(--radius);
-      padding: 1.75rem 1.5rem;
-      border: 1px solid var(--border-soft);
-      box-shadow: var(--shadow-card);
-      transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
-      position: relative;
-      overflow: hidden;
-    }
-    .qt-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--brand-accent);
-      opacity: 0;
-      transition: opacity 0.25s;
-    }
-    .qt-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
-    .qt-card:hover::before { opacity: 1; }
-    .qt-card-icon {
-      width: 40px;
-      height: 40px;
-      background: var(--brand-accent-muted);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1rem;
-    }
-    .qt-card-icon svg { width: 20px; height: 20px; color: var(--brand-accent); }
-    .qt-card h3 {
-      font-family: var(--font-display);
-      font-size: 0.9375rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 0.5rem;
-      line-height: 1.3;
-    }
-    .qt-card p {
-      font-family: var(--font-body);
-      font-size: 0.875rem;
-      line-height: 1.65;
-      color: var(--text-secondary);
-    }
-
-    @media (max-width: 1000px) { .qt-cards { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 700px) {
-      .qt-two-col { grid-template-columns: 1fr; }
-      .qt-cards { grid-template-columns: 1fr; }
-      .qt-featured-img, .qt-featured-img-wide { height: 220px; }
-    }
-
-    /* ════════════════════════════════════════════════════════════════
-       CAPACITY STATS
-    ════════════════════════════════════════════════════════════════ */
-    #mfg-capacity {
-      padding: clamp(5rem, 9vw, 7.5rem) 0;
-      background: var(--brand-bg);
-    }
-    .cap-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-    }
-    .cap-content { }
-    .cap-body {
-      font-family: var(--font-body);
-      font-size: 1.0625rem;
-      line-height: 1.75;
-      color: var(--text-secondary);
-      margin-bottom: 2.5rem;
-    }
-    .cap-body p { margin-bottom: 1.1rem; }
-    .cap-body p:last-child { margin-bottom: 0; }
-    .cap-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-    .cap-stat-card {
-      background: var(--canvas);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      border: 1px solid var(--border-soft);
-      transition: transform 0.22s var(--ease-out), box-shadow 0.22s;
-    }
-    .cap-stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-card); }
-    .cap-stat-num {
-      font-family: var(--font-display);
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      font-weight: 700;
-      color: var(--brand-accent);
-      line-height: 1;
-      margin-bottom: 0.4rem;
-    }
-    .cap-stat-label {
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      line-height: 1.4;
-    }
-    .cap-image-col img {
-      width: 100%;
-      height: 480px;
-      object-fit: cover;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-lift);
-    }
-
-    @media (max-width: 860px) {
-      .cap-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-      .cap-image-col img { height: 260px; }
-    }
-    @media (max-width: 480px) { .cap-stats { grid-template-columns: 1fr; } }
-
-    /* ════════════════════════════════════════════════════════════════
-       SUSTAINABILITY
-    ════════════════════════════════════════════════════════════════ */
-    #mfg-sustainability {
-      padding: clamp(5rem, 9vw, 7.5rem) 0;
-      background: var(--canvas);
-    }
-    .sus-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-    }
-    .sus-image-col img {
-      width: 100%;
-      height: 420px;
-      object-fit: cover;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-lift);
-    }
-    .sus-content { }
-    .sus-body p {
-      font-family: var(--font-body);
-      font-size: 1.0625rem;
-      line-height: 1.75;
-      color: var(--text-secondary);
-      margin-bottom: 1.2rem;
-    }
-    .sus-body p:last-child { margin-bottom: 0; }
-    .sus-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 2rem;
-    }
-    .sus-badge {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--panel);
-      border: 1px solid var(--border-soft);
-      border-radius: 999px;
-      padding: 0.45rem 1rem;
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      box-shadow: var(--shadow-card);
-    }
-    .sus-badge svg { width: 16px; height: 16px; color: var(--brand-accent); flex-shrink: 0; }
-
-    @media (max-width: 860px) {
-      .sus-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-      .sus-image-col img { height: 260px; }
-    }
-
-    /* ════════════════════════════════════════════════════════════════
-       CERTIFICATIONS STRIP
-    ════════════════════════════════════════════════════════════════ */
-    #mfg-certifications {
-      padding: clamp(5rem, 9vw, 7.5rem) 0;
-      background: var(--brand-fg);
-    }
-    .cert-intro {
-      text-align: center;
-      max-width: 680px;
-      margin-inline: auto;
-      margin-bottom: 3.5rem;
-    }
-    .cert-intro .section-kicker {
-      background: rgba(10,63,168,0.35);
-      color: #6fa3ff;
-    }
-    .cert-intro .section-heading { color: #fff; }
-    .cert-intro .section-body {
-      color: rgba(255,255,255,0.68);
-      max-width: 60ch;
-      margin-inline: auto;
-    }
-    .cert-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.25rem;
-    }
-    .cert-card {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.09);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      transition: background 0.25s, border-color 0.25s, transform 0.22s var(--ease-out);
-    }
-    .cert-card:hover {
-      background: rgba(10,63,168,0.18);
-      border-color: rgba(10,63,168,0.5);
-      transform: translateY(-3px);
-    }
-    .cert-card-label {
-      font-family: var(--font-display);
-      font-size: 0.8125rem;
-      font-weight: 700;
-      color: #6fa3ff;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 0.5rem;
-    }
-    .cert-card-name {
-      font-family: var(--font-display);
-      font-size: 1.0625rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 0.4rem;
-      line-height: 1.25;
-    }
-    .cert-card-desc {
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      line-height: 1.6;
-      color: rgba(255,255,255,0.58);
-    }
-
-    @media (max-width: 1000px) { .cert-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 700px)  { .cert-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 440px)  { .cert-grid { grid-template-columns: 1fr; } }
-
-    /* ════════════════════════════════════════════════════════════════
-       CTA BAND
-    ════════════════════════════════════════════════════════════════ */
-    #mfg-cta {
-      padding: clamp(5rem, 9vw, 7rem) 0;
-      background: var(--brand-bg);
-      position: relative;
-      overflow: hidden;
-    }
-    #mfg-cta::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 70% 60% at 20% 50%, rgba(10,63,168,0.07) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 50% at 80% 50%, rgba(10,63,168,0.05) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .cta-inner {
-      position: relative;
-      z-index: 1;
-      max-width: 820px;
-      margin-inline: auto;
-      text-align: center;
-    }
-    .cta-inner .section-heading { margin-bottom: 1.5rem; }
-    .cta-body {
-      font-family: var(--font-body);
-      font-size: 1.0625rem;
-      line-height: 1.72;
-      color: var(--text-secondary);
-      max-width: 68ch;
-      margin-inline: auto;
-      margin-bottom: 2.5rem;
-    }
-    .cta-warranty-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      justify-content: center;
-      margin-bottom: 2.5rem;
-    }
-    .cta-warrant-chip {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--canvas);
-      border: 1px solid var(--border-soft);
-      border-radius: 999px;
-      padding: 0.45rem 1.1rem;
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-    .cta-warrant-chip svg { width: 14px; height: 14px; color: var(--brand-accent); }
-    .cta-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      justify-content: center;
-    }
-
-    /* ─── CONTACT FORM SECTION ───────────────────────────────────── */
-    #contact-section {
-      padding: clamp(5rem, 9vw, 7.5rem) 0;
-      background: var(--canvas);
-    }
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: start;
-    }
-    .contact-info { }
-    .contact-info .section-heading { margin-bottom: 1rem; }
-    .contact-info .section-body { margin-bottom: 2rem; }
-    .contact-details-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-    .contact-detail-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.875rem;
-    }
-    .contact-detail-icon {
-      width: 36px;
-      height: 36px;
-      background: var(--brand-accent-muted);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 0.1rem;
-    }
-    .contact-detail-icon svg { width: 16px; height: 16px; color: var(--brand-accent); }
-    .contact-detail-text {
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-    .contact-detail-text strong {
-      display: block;
-      font-weight: 600;
-      color: var(--text-primary);
-      font-size: 0.8125rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 0.2rem;
-    }
-    .contact-form-wrap {
-      background: var(--panel);
-      border-radius: var(--radius);
-      padding: clamp(1.75rem, 3vw, 2.5rem);
-      box-shadow: var(--shadow-lift);
-      border: 1px solid var(--border-soft);
-    }
-    .contact-form-title {
-      font-family: var(--font-display);
-      font-size: 1.1875rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 1.5rem;
-    }
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      margin-bottom: 1rem;
-    }
-    .form-group label {
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      letter-spacing: 0.03em;
-    }
-    .form-group input,
-    .form-group textarea,
-    .form-group select {
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      color: var(--text-primary);
-      background: var(--canvas);
-      border: 1.5px solid var(--border-soft);
-      border-radius: var(--radius-sm);
-      padding: 0.7rem 0.9rem;
-      transition: border-color 0.2s, box-shadow 0.2s;
-      outline: none;
-      width: 100%;
-    }
-    .form-group input:focus,
-    .form-group textarea:focus {
-      border-color: var(--brand-accent);
-      box-shadow: 0 0 0 3px rgba(10,63,168,0.11);
-    }
-    .form-group input:focus-visible,
-    .form-group textarea:focus-visible {
-      outline: 2px solid var(--brand-accent);
-      outline-offset: 1px;
-    }
-    .form-group textarea { resize: vertical; min-height: 110px; }
-    .form-submit { width: 100%; margin-top: 0.5rem; padding: 0.875rem; font-size: 1rem; }
-    .form-message {
-      margin-top: 1rem;
-      padding: 0.75rem 1rem;
-      border-radius: var(--radius-sm);
-      font-size: 0.9rem;
-      display: none;
-    }
-    .form-message.success { background: rgba(10,63,168,0.09); color: var(--brand-accent); display: block; }
-    .form-message.error   { background: rgba(220,38,38,0.09);  color: #b91c1c;             display: block; }
-
-    @media (max-width: 860px) {
-      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-      .form-row { grid-template-columns: 1fr; }
-    }
-
-    /* ─── SPLIT BAND UTILITY ─────────────────────────────────────── */
-    .split-band {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: stretch;
-    }
-    .split-image-col {
-      display: flex;
-      flex-direction: column;
-    }
-    .split-image-col img {
-      width: 100%;
-      flex: 1;
-      object-fit: cover;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-lift);
-    }
-    .split-content-col {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    @media (max-width: 860px) {
-      .split-band { grid-template-columns: 1fr; gap: 2rem; }
-      .split-image-col img { height: 260px; flex: none; }
-    }
-
-    /* ─── MARQUEE ────────────────────────────────────────────────── */
-    .marquee-strip {
-      border-top: 1px solid var(--border-soft);
-      border-bottom: 1px solid var(--border-soft);
-      background: var(--canvas);
-      padding: 0.85rem 0;
-      overflow: hidden;
-      position: relative;
-    }
-    .marquee-track {
-      display: flex;
-      gap: 0;
-      animation: marqueeScroll 32s linear infinite;
-      width: max-content;
-    }
-    @keyframes marqueeScroll {
-      0%   { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
-    .marquee-item {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0 2rem;
-      white-space: nowrap;
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      letter-spacing: 0.04em;
-    }
-    .marquee-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--brand-accent);
-      flex-shrink: 0;
-    }
-
-    /* ─── REDUCED MOTION ─────────────────────────────────────────── */
-    @media (prefers-reduced-motion: reduce) {
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-
-    /* ─── RESPONSIVE HELPERS ─────────────────────────────────────── */
-    @media (max-width: 600px) {
-      .cta-actions { flex-direction: column; align-items: stretch; }
-      .cta-actions .btn { text-align: center; justify-content: center; }
-      .page-hero-actions { flex-direction: column; align-items: flex-start; }
-    }
-  </style>
-<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
 </head>
-<body>
+<body class="ds">
+<a href="#main" class="skip-link">Skip to main content</a>
 <!-- lpb-header:start — edit partials/header.html, not this block -->
-<nav id="nav">
-  <style>
-    #nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 9000;
-      background: var(--brand-bg, #ffffff);
-      border-bottom: 1px solid rgba(10, 63, 168, 0.10);
-      font-family: var(--font-body, 'inter', system-ui, sans-serif);
-      transition: box-shadow 0.3s ease, background 0.3s ease;
-    }
-    #nav.scrolled {
-      box-shadow: 0 2px 24px rgba(10, 63, 168, 0.10);
-      background: var(--brand-bg, #ffffff);
-    }
-    #nav .nav-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 2rem;
-      height: 68px;
-      display: flex;
-      align-items: center;
-      gap: 0;
-    }
-    #nav .nav-logo {
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-      text-decoration: none;
-      margin-right: auto;
-    }
-    #nav .nav-links {
-      display: flex;
-      align-items: center;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      gap: 0;
-    }
-    #nav .nav-links > li {
-      position: relative;
-    }
-    #nav .nav-links > li > a,
-    #nav .nav-links > li > button {
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0 1.05rem;
-      height: 68px;
-      font-family: var(--font-body, 'inter', system-ui, sans-serif);
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: color 0.2s ease;
-      letter-spacing: 0.01em;
-    }
-    #nav .nav-links > li > a:hover,
-    #nav .nav-links > li > button:hover {
-      color: var(--brand-accent, #0a3fa8);
-    }
-    #nav .nav-links > li > a.nav-active,
-    #nav .nav-links > li > button.nav-active {
-      color: var(--brand-accent, #0a3fa8);
-    }
-    #nav .nav-links > li > a.nav-active::after,
-    #nav .nav-links > li > button.nav-active::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 1.05rem; right: 1.05rem;
-      height: 2px;
-      background: var(--brand-accent, #0a3fa8);
-      border-radius: 2px 2px 0 0;
-    }
-    /* Chevron */
-    #nav .nav-chevron {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-right: 1.5px solid currentColor;
-      border-bottom: 1.5px solid currentColor;
-      transform: rotate(45deg) translateY(-2px);
-      transition: transform 0.2s ease;
-      flex-shrink: 0;
-    }
-    #nav .nav-links > li.open > button .nav-chevron {
-      transform: rotate(-135deg) translateY(-2px);
-    }
-    /* Dropdown */
-    #nav .nav-dropdown {
-      position: absolute;
-      top: calc(100% + 2px);
-      left: 0;
-      min-width: 200px;
-      background: var(--brand-bg, #ffffff);
-      border: 1px solid rgba(10, 63, 168, 0.10);
-      border-radius: 8px;
-      box-shadow: 0 8px 32px rgba(10, 63, 168, 0.10), 0 2px 8px rgba(0,0,0,0.06);
-      padding: 0.4rem 0;
-      list-style: none;
-      margin: 0;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(6px);
-      transition: opacity 0.18s ease, transform 0.18s ease;
-      z-index: 9100;
-    }
-    #nav .nav-links > li.open > .nav-dropdown {
-      opacity: 1;
-      pointer-events: all;
-      transform: translateY(0);
-    }
-    #nav .nav-dropdown li a {
-      display: block;
-      padding: 0.6rem 1.2rem;
-      font-family: var(--font-body, 'inter', system-ui, sans-serif);
-      font-size: 0.84rem;
-      font-weight: 450;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      transition: color 0.15s ease, background 0.15s ease;
-      white-space: nowrap;
-    }
-    #nav .nav-dropdown li a:hover {
-      color: var(--brand-accent, #0a3fa8);
-      background: rgba(10, 63, 168, 0.05);
-    }
-    #nav .nav-dropdown li a.nav-active {
-      color: var(--brand-accent, #0a3fa8);
-      font-weight: 600;
-    }
-    /* CTA */
-    #nav .nav-cta {
-      margin-left: 1.2rem;
-      padding: 0.55rem 1.3rem;
-      background: var(--brand-accent, #0a3fa8);
-      color: #fff !important;
-      font-family: var(--font-body, 'inter', system-ui, sans-serif);
-      font-size: 0.84rem;
-      font-weight: 600;
-      border-radius: 6px;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background 0.2s ease, transform 0.15s ease;
-      letter-spacing: 0.02em;
-    }
-    #nav .nav-cta:hover {
-      background: var(--brand-accent-2, #ff7a00);
-      transform: translateY(-1px);
-    }
-    /* Mobile toggle */
-    #nav .nav-toggle {
-      display: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0.5rem;
-      margin-left: auto;
-      flex-direction: column;
-      gap: 5px;
-      align-items: center;
-      justify-content: center;
-    }
-    #nav .nav-toggle span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: var(--brand-fg, #111111);
-      border-radius: 2px;
-      transition: transform 0.25s ease, opacity 0.2s ease;
-    }
-    #nav .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    #nav .nav-toggle.open span:nth-child(2) { opacity: 0; }
-    #nav .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-    /* Mobile drawer */
-    @media (max-width: 900px) {
-      #nav .nav-toggle { display: flex; }
-      #nav .nav-links {
-        display: none;
-        position: fixed;
-        top: 68px; left: 0; right: 0;
-        background: var(--brand-bg, #ffffff);
-        border-top: 1px solid rgba(10, 63, 168, 0.10);
-        flex-direction: column;
-        align-items: stretch;
-        padding: 0.5rem 0 1.5rem;
-        gap: 0;
-        box-shadow: 0 8px 32px rgba(10,63,168,0.08);
-        max-height: calc(100vh - 68px);
-        overflow-y: auto;
-      }
-      #nav .nav-links.mobile-open { display: flex; }
-      #nav .nav-links > li > a,
-      #nav .nav-links > li > button {
-        height: auto;
-        padding: 0.85rem 1.5rem;
-        width: 100%;
-        justify-content: space-between;
-        font-size: 1rem;
-      }
-      #nav .nav-links > li > a.nav-active::after,
-      #nav .nav-links > li > button.nav-active::after { display: none; }
-      #nav .nav-dropdown {
-        position: static;
-        box-shadow: none;
-        border: none;
-        border-radius: 0;
-        border-top: 1px solid rgba(10,63,168,0.07);
-        border-bottom: 1px solid rgba(10,63,168,0.07);
-        background: rgba(10, 63, 168, 0.03);
-        padding: 0;
-        transform: none;
-        opacity: 1;
-        pointer-events: none;
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.25s ease;
-      }
-      #nav .nav-links > li.open > .nav-dropdown {
-        pointer-events: all;
-        max-height: 400px;
-      }
-      #nav .nav-dropdown li a {
-        padding: 0.7rem 2.2rem;
-        font-size: 0.93rem;
-      }
-      #nav .nav-cta {
-        margin: 1rem 1.5rem 0;
-        text-align: center;
-        padding: 0.75rem 1.3rem;
-        border-radius: 6px;
-      }
-    }
-  </style>
-
-  <div class="nav-inner">
-    <a href="/" class="nav-logo" aria-label="SKKYTOP home">
-      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/skkytop.webp" alt="Skkytop logo" style="max-height:40px;width:auto;object-fit:contain;display:block" loading="lazy">
+<header class="site-header" id="siteHeader">
+  <div class="sh-inner">
+    <a href="/" class="sh-logo" aria-label="Skkytop home">
+      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/skkytop.webp" alt="Skkytop" width="160" height="40">
     </a>
-
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span><span></span>
-    </button>
-
-    <ul class="nav-links" id="navLinks" role="list">
-      <!-- Products dropdown -->
-      <li>
-        <button aria-haspopup="true" aria-expanded="false" data-dropdown>
-          Products <span class="nav-chevron" aria-hidden="true"></span>
-        </button>
-        <ul class="nav-dropdown" role="list">
-          <li><a href="/products">All Products</a></li>
-          <li><a href="/products/ace-540-555">ACE 540&ndash;555 Wp</a></li>
-          <li><a href="/products/ace-580-600">ACE 580&ndash;600 Wp</a></li>
-          <li><a href="/products/ace-pro-580-605">ACE Pro 580&ndash;605 Wp</a></li>
-          <li><a href="/products/ace-max-610-625">ACE MAX 610&ndash;625 Wp</a></li>
-          <li><a href="/products/ace-max-615-650">ACE MAX 615&ndash;650 Wp</a></li>
-        </ul>
-      </li>
-
-      <li><a href="/epc-solutions">EPC Solutions</a></li>
-
-      <!-- Sectors dropdown -->
-      <li>
-        <button aria-haspopup="true" aria-expanded="false" data-dropdown>
-          Sectors <span class="nav-chevron" aria-hidden="true"></span>
-        </button>
-        <ul class="nav-dropdown" role="list">
-          <li><a href="/sectors">All Sectors</a></li>
-          <li><a href="/sectors-industries-msme">Industries &amp; MSME</a></li>
-          <li><a href="/sectors-epc-developers">EPC &amp; Developers</a></li>
-          <li><a href="/sectors-government">Government</a></li>
-          <li><a href="/sectors#export-markets">Export Markets</a></li>
-        </ul>
-      </li>
-
-      <li><a href="/manufacturing">Manufacturing</a></li>
-      <li><a href="/about">About</a></li>
-      <li><a href="/insights">Insights</a></li>
-
-      <li>
-        <a href="/contact" class="nav-cta">Get a Quote</a>
-      </li>
-    </ul>
-  </div>
-
-  <script>
-    (function () {
-      try {
-        const nav = document.getElementById('nav');
-        const toggle = document.getElementById('navToggle');
-        const links = document.getElementById('navLinks');
-        const dropdownTriggers = nav ? nav.querySelectorAll('[data-dropdown]') : [];
-
-        // Scroll shadow
-        function onScroll() {
-          if (!nav) return;
-          if (window.scrollY > 10) nav.classList.add('scrolled');
-          else nav.classList.remove('scrolled');
-        }
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
-
-        // Mobile toggle
-        if (toggle && links) {
-          toggle.addEventListener('click', function () {
-            const open = links.classList.toggle('mobile-open');
-            toggle.classList.toggle('open', open);
-            toggle.setAttribute('aria-expanded', String(open));
-          });
-        }
-
-        // Dropdown logic
-        dropdownTriggers.forEach(function (btn) {
-          btn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            const li = btn.closest('li');
-            const isOpen = li.classList.contains('open');
-            // Close all
-            dropdownTriggers.forEach(function (b) {
-              const p = b.closest('li');
-              p.classList.remove('open');
-              b.setAttribute('aria-expanded', 'false');
-            });
-            if (!isOpen) {
-              li.classList.add('open');
-              btn.setAttribute('aria-expanded', 'true');
-            }
-          });
-        });
-
-        // Close dropdowns on outside click
-        document.addEventListener('click', function () {
-          dropdownTriggers.forEach(function (b) {
-            b.closest('li').classList.remove('open');
-            b.setAttribute('aria-expanded', 'false');
-          });
-        });
-
-        // Active link detection
-        var path = window.location.pathname.replace(/\/$/, '') || '/';
-        nav && nav.querySelectorAll('a[href]').forEach(function (a) {
-          var href = a.getAttribute('href').replace(/\/$/, '') || '/';
-          if (href === path) a.classList.add('nav-active');
-        });
-        // Also mark parent button active if child is active
-        nav && nav.querySelectorAll('.nav-dropdown').forEach(function (dd) {
-          if (dd.querySelector('.nav-active')) {
-            var parentBtn = dd.closest('li') && dd.closest('li').querySelector('[data-dropdown]');
-            if (parentBtn) parentBtn.classList.add('nav-active');
-          }
-        });
-      } catch (e) {}
-    })();
-  </script>
-</nav>
-<!-- lpb-header:end -->
-
-  <a class="skip-link" href="#main">Skip to main content</a>
-  <div class="env-layer" aria-hidden="true"></div>
-
-  <main id="main" tabindex="-1">
-
-    <!-- ════════════════ HERO ════════════════ -->
-    <section class="page-hero" id="mfg-hero" aria-label="Manufacturing overview">
-      <div class="page-hero-bg" aria-hidden="true"></div>
-      <div class="page-hero-scrim" aria-hidden="true"></div>
-      <div class="page-hero-content">
-        <div class="page-hero-inner">
-          <p class="page-hero-kicker">Vertically Integrated · NABL Tested · 1.8 GW by 2026</p>
-          <h1>Precision at <span class="accent-word">Every Stage</span></h1>
-          <p class="hero-body-mfg">Making a solar module that performs at 24.06% efficiency, survives extreme weather, and ships reliably at scale takes a different kind of operation. At Skkytop, that operation is fully vertical, independently tested, and engineered to grow. From lamination and automated framing through EL and flash testing to packaging and dispatch, every stage runs in our own facility.</p>
-          <p class="hero-note-mfg">This page details exactly how we build, test, and certify every ACE Series module that leaves our facility.</p>
-          <div class="page-hero-actions">
-            <a href="#contact-section" class="btn btn-primary">Request a Technical Pack</a>
-            <a href="#mfg-quality-testing" class="btn btn-ghost">See Testing Protocol</a>
-          </div>
-        </div>
-      </div>
-      <div class="hero-scroll-cue" aria-hidden="true">
-        <span>Scroll</span>
-        <div class="hero-scroll-arrow"></div>
-      </div>
-    </section>
-
-    <!-- ════════════════ MARQUEE ════════════════ -->
-    <div class="marquee-strip" role="list" aria-label="Manufacturing capabilities">
-      <div class="marquee-track" aria-hidden="true">
-        <!-- first copy -->
-        <div class="marquee-item"><span class="marquee-dot"></span>Vertically Integrated Production</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>NABL-Accredited On-Site Lab</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Pre &amp; Post EL Testing</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Flash Testing Every Module</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Current Binning</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>1.8 GW Planned Capacity</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>ALMM Certified</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Solar-Powered Facility</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>IEC 61215 / IEC 61730</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>ISO 9001 / 14001 / 45001</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Western India Export Hub</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Positive Power Tolerance</div>
-        <!-- second copy for seamless loop -->
-        <div class="marquee-item"><span class="marquee-dot"></span>Vertically Integrated Production</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>NABL-Accredited On-Site Lab</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Pre &amp; Post EL Testing</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Flash Testing Every Module</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Current Binning</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>1.8 GW Planned Capacity</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>ALMM Certified</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Solar-Powered Facility</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>IEC 61215 / IEC 61730</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>ISO 9001 / 14001 / 45001</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Western India Export Hub</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Positive Power Tolerance</div>
-      </div>
-    </div>
-
-    <!-- PAGE NAV STRIP -->
-    <nav class="page-nav-strip" aria-label="Manufacturing page sections">
-      <div class="page-nav-inner">
-        <a class="page-nav-link" href="#mfg-vertical-integration">Vertical Integration</a>
-        <a class="page-nav-link" href="#mfg-quality-testing">Quality &amp; Testing</a>
-        <a class="page-nav-link" href="#mfg-capacity">Capacity</a>
-        <a class="page-nav-link" href="#mfg-sustainability">Sustainability</a>
-        <a class="page-nav-link" href="#mfg-certifications">Certifications</a>
-        <a class="page-nav-link" href="#contact-section">Get a Quote</a>
+    <nav class="sh-nav" id="shNav" aria-label="Main">
+      <ul class="sh-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li class="sh-has-sub">
+          <a href="/products">Products</a>
+          <button class="sh-sub-toggle" type="button" aria-expanded="false" aria-controls="shSubProducts">
+            <span class="sr-only">Show products</span>
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-chevron"/></svg>
+          </button>
+          <ul class="sh-sub" id="shSubProducts">
+            <!-- nav-products:start (generated by scripts/build.js from data/products.json) -->
+            <li><a href="/products/ace-540-555">ACE 540–555 Wp</a></li>
+            <li><a href="/products/ace-580-600">ACE 580–600 Wp</a></li>
+            <li><a href="/products/ace-pro-580-605">ACE Pro 580–605 Wp</a></li>
+            <li><a href="/products/ace-max-610-625">ACE MAX 610–625 Wp</a></li>
+            <li><a href="/products/ace-max-615-650">ACE MAX 615–650 Wp</a></li>
+            <!-- nav-products:end -->
+          </ul>
+        </li>
+        <li><a href="/manufacturing">Manufacturing &amp; Quality</a></li>
+        <li><a href="/epc-solutions">EPC Solutions</a></li>
+        <li><a href="/sectors">Sectors</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+      <div class="sh-mobile-extra">
+        <!-- TODO: replace placeholder phone number -->
+        <a class="sh-phone" href="tel:+910000000000"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg>+91 00000 00000</a>
+        <button class="btn-primary" type="button" data-quote>Get a Quote</button>
       </div>
     </nav>
+    <div class="sh-actions">
+      <a class="sh-phone" href="tel:+910000000000"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg>+91 00000 00000</a>
+      <button class="btn-primary" type="button" data-quote>Get a Quote</button>
+    </div>
+    <button class="sh-toggle" type="button" aria-expanded="false" aria-controls="shNav">
+      <span class="sh-bars" aria-hidden="true"></span><span class="sr-only">Open menu</span>
+    </button>
+  </div>
+</header>
+<!-- lpb-header:end -->
 
-    <!-- ════════════════ VERTICAL INTEGRATION ════════════════ -->
-    <section id="mfg-vertical-integration" aria-labelledby="vi-heading">
-      <div class="section-wrap">
-        <div class="vi-grid">
-          <div class="vi-image-col reveal">
-            <img
-              src="assets/mfg-vertical-integration.jpg"
-              alt="Multiple solar module production stages running simultaneously under one roof at Skkytop"
-              width="600" height="480"
-              loading="lazy"
-            >
-          </div>
-          <div class="vi-content-col">
-            <span class="section-kicker reveal">Fully Vertical</span>
-            <h2 class="section-heading reveal reveal-delay-1" id="vi-heading">
-              Fully Vertically Integrated: <span class="accent-word">Why It Matters</span> to You
-            </h2>
-            <div class="vi-body reveal reveal-delay-2">
-              <p>Every ACE Series module passes through the same sequence inside one facility:</p>
-              <p><strong>1. Lamination</strong>, with EL imaging before and after to catch micro-cracks.<br><strong>2. Automated framing</strong> of each laminate.<br><strong>3. Flash testing</strong> to confirm power output against the nameplate rating.<br><strong>4. On-site NABL-accredited lab</strong> testing of production batches.<br><strong>5. Final packaging</strong> in recyclable materials.<br><strong>6. Storage and logistics hub</strong> near western-India seaports, loading 720 modules per 40 ft container.</p>
-              <p>Because no stage is outsourced, the EL images and flash test reports for your order come from the same line that built it, and bulk schedules across the ACE Series wattage range are set by our own capacity, scaling to 1.8 GW by 2026.</p>
-            </div>
-            <div class="vi-callout reveal reveal-delay-3">
-              <p>One manufacturer. One accountability chain. One point of contact, from lamination to dispatch.</p>
-            </div>
-          </div>
+<main id="main" tabindex="-1">
+
+  <section class="page-hero dark" aria-labelledby="pageTitle">
+    <div class="page-hero__media" aria-hidden="true"><img src="/assets/mfg-hero-precision.jpg" alt=""></div>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Manufacturing &amp; Quality</li></ol></nav>
+      <span class="eyebrow">Manufacturing &amp; Quality</span>
+      <h1 id="pageTitle">Precision at Every Stage</h1>
+      <p class="page-hero__intro">Lamination, automated framing, EL and flash testing, packaging and dispatch all run in our own facility in western India, scaling to 1.8 GW by 2026.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" type="button" data-quote>Get a Quote</button>
+        <a class="btn-secondary" href="#mfg-quality-testing">See Testing Protocol</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vertical integration -->
+  <section class="section" id="mfg-vertical-integration" aria-labelledby="viTitle">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Vertical Integration</span>
+        <h2 id="viTitle">One Facility. Six Controlled Steps.</h2>
+        <p>No stage is outsourced, so the EL images and flash reports for your order come from the line that built it.</p>
+      </div>
+      <div class="feature-icon-grid feature-icon-grid--3">
+        <article class="feature card" data-reveal>
+          <span class="feature__icon"><span class="feature__num">01</span></span>
+          <h3>Lamination</h3>
+          <p>EL imaging before and after lamination catches micro-cracks invisible to the eye.</p>
+        </article>
+        <article class="feature card" data-reveal="1">
+          <span class="feature__icon"><span class="feature__num">02</span></span>
+          <h3>Automated Framing</h3>
+          <p>Each laminate is framed on an automated line for consistent mechanical build.</p>
+        </article>
+        <article class="feature card" data-reveal="2">
+          <span class="feature__icon"><span class="feature__num">03</span></span>
+          <h3>Flash Testing</h3>
+          <p>Power output is confirmed against the nameplate under standard test conditions.</p>
+        </article>
+        <article class="feature card" data-reveal>
+          <span class="feature__icon"><span class="feature__num">04</span></span>
+          <h3>On-Site NABL Lab</h3>
+          <p>Production batches are verified in our accredited lab, tied directly to each batch.</p>
+        </article>
+        <article class="feature card" data-reveal="1">
+          <span class="feature__icon"><span class="feature__num">05</span></span>
+          <h3>Final Packaging</h3>
+          <p>Modules are packed in fully recyclable materials, with no disposal cost passed on.</p>
+        </article>
+        <article class="feature card" data-reveal="2">
+          <span class="feature__icon"><span class="feature__num">06</span></span>
+          <h3>Storage &amp; Logistics Hub</h3>
+          <p>Near western-India seaports, loading 720 modules per 40 ft container.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quality & testing -->
+  <section class="section section--soft" id="mfg-quality-testing" aria-labelledby="qtTitle">
+    <div class="container split">
+      <div class="split__media" data-reveal>
+        <img src="/assets/mfg-el-testing.jpg" alt="Electroluminescence image of a solar module in Skkytop's NABL lab" width="600" height="750" loading="lazy">
+      </div>
+      <div data-reveal="2">
+        <span class="eyebrow">Testing Infrastructure</span>
+        <h2 id="qtTitle">Quality Built Into Every Step</h2>
+        <ul class="check-list">
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-scan"/></svg>
+            <div><h3>Pre and post EL testing</h3><p>Only crack-free modules advance through the line.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-bolt"/></svg>
+            <div><h3>Flash testing and positive tolerance</h3><p>Every module meets or exceeds its rated wattage.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-cells"/></svg>
+            <div><h3>Current binning</h3><p>Modules matched by current to minimise string mismatch losses.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-wind"/></svg>
+            <div><h3>Extreme condition certification</h3><p>5400 Pa snow and 2400 Pa wind load, PID, ammonia and salt mist resistance. ACE Pro is rated for 1500 VDC.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-sun"/></svg>
+            <div><h3>Zero LID on ACE MAX</h3><p>1% first-year and 0.40% annual degradation behind the 30-year linear warranty.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capacity -->
+  <section class="section section--dark dark" id="mfg-capacity" aria-labelledby="capTitle">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Scale &amp; Location</span>
+        <h2 id="capTitle">Capacity Built for Large-Volume Buyers</h2>
+        <p>Our location near major western-India seaports shortens export transit to Africa, Southeast Asia, the Middle East and Europe, and our Make in India base keeps every module ALMM eligible.</p>
+      </div>
+      <div class="glass-stats" role="list" data-reveal>
+        <div class="stat" role="listitem"><span class="stat__num" data-count="1.8" data-decimals="1" data-suffix=" GW">1.8 GW</span><span class="stat__label">Planned capacity by 2026</span></div>
+        <div class="stat" role="listitem"><span class="stat__num" data-count="720">720</span><span class="stat__label">Modules per 40 ft container</span></div>
+        <div class="stat" role="listitem"><span class="stat__num" data-count="650" data-suffix=" Wp">650 Wp</span><span class="stat__label">Max power across the ACE Series</span></div>
+        <div class="stat" role="listitem"><span class="stat__num">ALMM</span><span class="stat__label">Eligible for government schemes</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sustainability -->
+  <section class="section" id="mfg-sustainability" aria-labelledby="susTitle">
+    <div class="container split">
+      <div class="split__media" data-reveal>
+        <img src="/assets/mfg-sustainability.jpg" alt="Rooftop solar panels powering Skkytop's own manufacturing facility" width="600" height="750" loading="lazy">
+      </div>
+      <div data-reveal="2">
+        <span class="eyebrow">Responsible Manufacturing</span>
+        <h2 id="susTitle">Manufacturing Responsibly, Not Just Efficiently</h2>
+        <div class="stack">
+          <p>Our facility runs on solar power, the same technology we produce, which keeps production energy cost stable and reduces grid dependence.</p>
+          <p>Every ACE module ships in fully recyclable packaging, relevant for export markets with producer responsibility rules and for buyers with ESG procurement criteria.</p>
+          <p>Environmental practice is certified under ISO 14001:2015, and specifics are available in our technical documentation on request.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ════════════════ QUALITY & TESTING ════════════════ -->
-    <section id="mfg-quality-testing" aria-labelledby="qt-heading">
-      <div class="section-wrap">
-        <div class="qt-intro">
-          <span class="section-kicker reveal">Testing Infrastructure</span>
-          <h2 class="section-heading reveal reveal-delay-1" id="qt-heading">
-            Quality &amp; <span class="accent-word">Testing</span> Infrastructure
-          </h2>
-          <p class="section-body reveal reveal-delay-2">Quality at Skkytop is not a final-stage check. It is built into every production step, with an on-site NABL-accredited testing laboratory providing the independent verification that engineering buyers and institutional procurement teams require.</p>
-        </div>
+  <!-- Certifications -->
+  <section class="section section--soft" id="mfg-certifications" aria-labelledby="certTitle">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Verified Compliance</span>
+        <h2 id="certTitle">Certified to Every Standard That Governs Solar Supply</h2>
+        <p>Held certifications that apply to every shipment.</p>
+      </div>
+    </div>
+    <!-- cert-strip:start (generated by scripts/build.js) -->
+    <div class="logo-strip" role="region" aria-label="Certifications: IEC 61215, IEC 61730, IEC 62804, IEC 61701, IEC 62716, IEC 61853, IS 14286 / BIS, ALMM, ISO 9001:2015, ISO 14001:2015, ISO 45001:2018, NABL">
+      <div class="logo-strip__track">
+        <span class="logo-strip__item">IEC 61215 <small>Design qualification</small></span>
+        <span class="logo-strip__item">IEC 61730 <small>Electrical safety</small></span>
+        <span class="logo-strip__item">IEC 62804 <small>PID resistance</small></span>
+        <span class="logo-strip__item">IEC 61701 <small>Salt mist</small></span>
+        <span class="logo-strip__item">IEC 62716 <small>Ammonia</small></span>
+        <span class="logo-strip__item">IEC 61853 <small>Energy rating</small></span>
+        <span class="logo-strip__item">IS 14286 / BIS <small>Indian standard</small></span>
+        <span class="logo-strip__item">ALMM <small>Govt. listed</small></span>
+        <span class="logo-strip__item">ISO 9001:2015 <small>Quality</small></span>
+        <span class="logo-strip__item">ISO 14001:2015 <small>Environment</small></span>
+        <span class="logo-strip__item">ISO 45001:2018 <small>Health &amp; safety</small></span>
+        <span class="logo-strip__item">NABL <small>Accredited lab</small></span>
+        <span class="logo-strip__item" aria-hidden="true">IEC 61215 <small>Design qualification</small></span>
+        <span class="logo-strip__item" aria-hidden="true">IEC 61730 <small>Electrical safety</small></span>
+        <span class="logo-strip__item" aria-hidden="true">IEC 62804 <small>PID resistance</small></span>
+        <span class="logo-strip__item" aria-hidden="true">IEC 61701 <small>Salt mist</small></span>
+        <span class="logo-strip__item" aria-hidden="true">IEC 62716 <small>Ammonia</small></span>
+        <span class="logo-strip__item" aria-hidden="true">IEC 61853 <small>Energy rating</small></span>
+        <span class="logo-strip__item" aria-hidden="true">IS 14286 / BIS <small>Indian standard</small></span>
+        <span class="logo-strip__item" aria-hidden="true">ALMM <small>Govt. listed</small></span>
+        <span class="logo-strip__item" aria-hidden="true">ISO 9001:2015 <small>Quality</small></span>
+        <span class="logo-strip__item" aria-hidden="true">ISO 14001:2015 <small>Environment</small></span>
+        <span class="logo-strip__item" aria-hidden="true">ISO 45001:2018 <small>Health &amp; safety</small></span>
+        <span class="logo-strip__item" aria-hidden="true">NABL <small>Accredited lab</small></span>
+      </div>
+    </div>
+    <!-- cert-strip:end -->
+  </section>
 
-        <div class="qt-two-col reveal reveal-delay-2">
-          <img
-            src="assets/mfg-el-testing.jpg"
-            alt="Electroluminescence imaging revealing internal cell structure of a solar module in Skkytop's NABL lab"
-            class="qt-featured-img"
-            width="600" height="320"
-            loading="lazy"
-          >
-          <img
-            src="assets/mfg-flash-testing.jpg"
-            alt="Flash testing station for power output verification of ACE Series solar modules under standard test conditions"
-            class="qt-featured-img-wide"
-            width="800" height="300"
-            loading="lazy"
-          >
-        </div>
-
-        <div class="qt-cards">
-          <div class="qt-card reveal">
-            <div class="qt-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6m-3-3h6"/></svg>
-            </div>
-            <h3>Pre and Post EL Testing</h3>
-            <p>Electroluminescence imaging is applied both before and after lamination to identify micro-cracks and cell-level defects invisible to the naked eye. Only crack-free modules advance through the production line.</p>
-          </div>
-          <div class="qt-card reveal reveal-delay-1">
-            <div class="qt-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            </div>
-            <h3>Flash Testing for Power Verification</h3>
-            <p>Every module is flash-tested under standard test conditions to confirm actual power output matches rated specifications. Positive power tolerance is guaranteed, so buyers receive modules that meet or exceed the rated wattage on the datasheet.</p>
-          </div>
-          <div class="qt-card reveal reveal-delay-2">
-            <div class="qt-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-            </div>
-            <h3>Current Binning</h3>
-            <p>Modules are sorted and matched by current output to minimise mismatch losses in string configurations. This directly protects system-level energy yield in large installations.</p>
-          </div>
-          <div class="qt-card reveal reveal-delay-1">
-            <div class="qt-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <h3>NABL-Accredited On-Site Lab</h3>
-            <p>Our on-site laboratory carries NABL accreditation, the standard recognised across Indian and international quality frameworks. Testing is conducted in-house, not at remote third-party facilities, so results are tied directly to production batches.</p>
-          </div>
-          <div class="qt-card reveal reveal-delay-2">
-            <div class="qt-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3L14.5 4z"/><circle cx="12" cy="13" r="3"/></svg>
-            </div>
-            <h3>Extreme Condition Certification</h3>
-            <p>ACE Series modules are certified for snow loads up to 5400 Pa and wind loads up to 2400 Pa, PID resistance, and ammonia and salt mist resistance under IEC standards. ACE Pro modules are rated for a maximum system voltage of 1500 VDC.</p>
-          </div>
-          <div class="qt-card reveal reveal-delay-3">
-            <div class="qt-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <h3>Zero LID on ACE MAX</h3>
-            <p>The ACE MAX range is engineered for zero Light Induced Degradation. First-year degradation is held to 1%, with 0.40% annual degradation thereafter, supporting the 30-year linear performance warranty with figures that hold under real operating conditions.</p>
-          </div>
+  <!-- cta-band:start (generated by scripts/build.js from partials/cta-band.html) -->
+  <section class="cta-band" aria-labelledby="ctaBandTitle">
+    <div class="container">
+      <div class="cta-band__inner dark" data-reveal>
+        <span class="eyebrow">Start Your Project</span>
+        <h2 id="ctaBandTitle">Let's Build the Solar Standard. Together.</h2>
+        <p>Share your capacity, location and timeline. We reply with the right ACE module, datasheets and a quote.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" type="button" data-quote>Get a Quote</button>
+          <a class="btn-secondary" href="/contact">Contact Us</a>
         </div>
       </div>
-    </section>
-
-    <!-- ════════════════ CAPACITY ════════════════ -->
-    <section id="mfg-capacity" aria-labelledby="cap-heading">
-      <div class="section-wrap">
-        <div class="cap-grid">
-          <div class="cap-content">
-            <span class="section-kicker reveal">Scale &amp; Location</span>
-            <h2 class="section-heading reveal reveal-delay-1" id="cap-heading">
-              Capacity Built for <span class="accent-word">Large-Volume</span> Buyers
-            </h2>
-            <div class="cap-body reveal reveal-delay-2">
-              <p>Skkytop's facility is designed for scale from the ground up, with a planned manufacturing capacity of 1.8 GW by 2026. For utility-scale developers, government procurement programmes, and export order buyers managing multi-megawatt pipelines, that trajectory matters as much as today's output figure.</p>
-              <p>Our location in western India, within close range of major seaports, is a deliberate infrastructure choice. It shortens the logistics chain for export shipments to Africa, Southeast Asia, the Middle East, and Europe, reducing transit time and the port-side handling risks that affect module condition during long-haul freight.</p>
-              <p>For domestic buyers operating under ALMM requirements or supplying to PM-KUSUM projects, our Make in India manufacturing base means every module qualifies without workarounds or import-dependency concerns.</p>
-            </div>
-            <div class="cap-stats reveal reveal-delay-3">
-              <div class="cap-stat-card">
-                <div class="cap-stat-num">1.8 GW</div>
-                <div class="cap-stat-label">Planned manufacturing capacity by 2026</div>
-              </div>
-              <div class="cap-stat-card">
-                <div class="cap-stat-num">Western India</div>
-                <div class="cap-stat-label">Strategic proximity to major seaports for fast international dispatch</div>
-              </div>
-              <div class="cap-stat-card">
-                <div class="cap-stat-num">ALMM</div>
-                <div class="cap-stat-label">Fully eligible for government schemes and domestic procurement mandates</div>
-              </div>
-              <div class="cap-stat-card">
-                <div class="cap-stat-num">650 Wp</div>
-                <div class="cap-stat-label">Maximum power output across the ACE Series product range</div>
-              </div>
-            </div>
-          </div>
-          <div class="cap-image-col reveal reveal-delay-2">
-            <img
-              src="assets/mfg-capacity-facility.jpg"
-              alt="Aerial view of Skkytop's large-scale solar module manufacturing facility in western India near seaport access"
-              width="600" height="480"
-              loading="lazy"
-            >
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ════════════════ SUSTAINABILITY ════════════════ -->
-    <section id="mfg-sustainability" aria-labelledby="sus-heading">
-      <div class="section-wrap">
-        <div class="sus-grid">
-          <div class="sus-image-col reveal">
-            <img
-              src="assets/mfg-sustainability.jpg"
-              alt="Rooftop solar panels powering Skkytop's own manufacturing facility, illustrating solar-powered production operations"
-              width="600" height="420"
-              loading="lazy"
-            >
-          </div>
-          <div class="sus-content">
-            <span class="section-kicker reveal">Responsible Manufacturing</span>
-            <h2 class="section-heading reveal reveal-delay-1" id="sus-heading">
-              Manufacturing Responsibly, <span class="accent-word">Not Just Efficiently</span>
-            </h2>
-            <div class="sus-body reveal reveal-delay-2">
-              <p>Skkytop's facility operates on solar power. A manufacturer of photovoltaic modules that runs on grid fossil energy carries an obvious contradiction, and we chose to resolve it at the facility level rather than offset it on paper. Our operations are powered by the same technology we produce, which keeps our production energy cost stable and reduces grid dependence.</p>
-              <p>On packaging, we use fully recyclable materials across the ACE Series dispatch chain. This is relevant for export buyers in markets with extended producer responsibility regulations, and for institutional and government buyers with ESG procurement criteria that extend to supply chain packaging practices. No special handling or disposal costs are passed down to the receiver.</p>
-              <p>These are operational decisions embedded in how the facility was built, not sustainability claims added retrospectively. For buyers whose project approvals, investor reporting, or government mandates require documented environmental practice from their module supplier, we can provide specifics on request as part of our technical documentation pack.</p>
-            </div>
-            <div class="sus-badges reveal reveal-delay-3">
-              <div class="sus-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                Solar-Powered Operations
-              </div>
-              <div class="sus-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                Fully Recyclable Packaging
-              </div>
-              <div class="sus-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                ISO 14001:2015 Certified
-              </div>
-              <div class="sus-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                ESG-Aligned Supply Chain
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ════════════════ CERTIFICATIONS ════════════════ -->
-    <section id="mfg-certifications" aria-labelledby="cert-heading">
-      <div class="section-wrap-wide">
-        <div class="cert-intro reveal">
-          <span class="section-kicker">Verified Compliance</span>
-          <h2 class="section-heading" id="cert-heading">Certified Across Every Standard That <span style="color:#6fa3ff;">Governs Serious Solar Supply</span></h2>
-          <p class="section-body">Every ACE Series module is manufactured and verified against the full set of standards required for Indian government schemes, international project finance, and export market compliance. These are held certifications that apply to every shipment.</p>
-        </div>
-        <div class="cert-grid">
-          <div class="cert-card reveal">
-            <div class="cert-card-label">BIS</div>
-            <div class="cert-card-name">IS 14286</div>
-            <div class="cert-card-desc">Bureau of Indian Standards photovoltaic module specification</div>
-          </div>
-          <div class="cert-card reveal reveal-delay-1">
-            <div class="cert-card-label">IEC</div>
-            <div class="cert-card-name">IEC 61215</div>
-            <div class="cert-card-desc">Design qualification and type approval for crystalline silicon modules</div>
-          </div>
-          <div class="cert-card reveal reveal-delay-2">
-            <div class="cert-card-label">IEC</div>
-            <div class="cert-card-name">IEC 61730</div>
-            <div class="cert-card-desc">Photovoltaic module safety qualification</div>
-          </div>
-          <div class="cert-card reveal reveal-delay-3">
-            <div class="cert-card-label">IEC</div>
-            <div class="cert-card-name">IEC 62804</div>
-            <div class="cert-card-desc">PID (Potential Induced Degradation) test methods and compliance</div>
-          </div>
-          <div class="cert-card reveal">
-            <div class="cert-card-label">IEC</div>
-            <div class="cert-card-name">IEC 61853</div>
-            <div class="cert-card-desc">Module performance testing and energy rating</div>
-          </div>
-          <div class="cert-card reveal reveal-delay-1">
-            <div class="cert-card-label">IEC</div>
-            <div class="cert-card-name">IEC 61701</div>
-            <div class="cert-card-desc">Salt mist corrosion testing for coastal and marine deployments</div>
-          </div>
-          <div class="cert-card reveal reveal-delay-2">
-            <div class="cert-card-label">IEC</div>
-            <div class="cert-card-name">IEC 62716</div>
-            <div class="cert-card-desc">Ammonia resistance testing for agricultural and rural sites</div>
-          </div>
-          <div class="cert-card reveal reveal-delay-3">
-            <div class="cert-card-label">ISO</div>
-            <div class="cert-card-name">ISO 9001:2015</div>
-            <div class="cert-card-desc">Quality management systems</div>
-          </div>
-          <div class="cert-card reveal">
-            <div class="cert-card-label">ISO</div>
-            <div class="cert-card-name">ISO 14001:2015</div>
-            <div class="cert-card-desc">Environmental management systems</div>
-          </div>
-          <div class="cert-card reveal reveal-delay-1">
-            <div class="cert-card-label">ISO</div>
-            <div class="cert-card-name">ISO 45001:2018</div>
-            <div class="cert-card-desc">Occupational health and safety management</div>
-          </div>
-          <div class="cert-card reveal reveal-delay-2">
-            <div class="cert-card-label">GOI</div>
-            <div class="cert-card-name">ALMM</div>
-            <div class="cert-card-desc">Approved List of Models and Manufacturers, required for government scheme eligibility</div>
-          </div>
-          <div class="cert-card reveal reveal-delay-3">
-            <div class="cert-card-label">BIS / IEC</div>
-            <div class="cert-card-name">BIS &amp; PID Compliance</div>
-            <div class="cert-card-desc">Bureau of Indian Standards and Potential Induced Degradation compliance across the ACE range</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ════════════════ CTA BAND ════════════════ -->
-    <section id="mfg-cta" aria-labelledby="cta-heading">
-      <div class="section-wrap">
-        <div class="cta-inner">
-          <span class="section-kicker reveal">Next Steps</span>
-          <h2 class="section-heading reveal reveal-delay-1" id="cta-heading">
-            Get the Technical Detail Behind <span class="accent-word">Every Claim</span> on This Page
-          </h2>
-          <p class="cta-body reveal reveal-delay-2">If you are evaluating Skkytop for a bulk order, an EPC project specification, or an export procurement programme, the next step is documentation. Request a Factory Overview and Technical Pack to receive full production process detail, test protocol documentation, and certification copies in one file.</p>
-          <div class="cta-warranty-row reveal reveal-delay-3">
-            <div class="cta-warrant-chip">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              &lt;0.07% warranty claim rate
-            </div>
-            <div class="cta-warrant-chip">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              Positive power tolerance guaranteed
-            </div>
-            <div class="cta-warrant-chip">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              30-year linear performance warranty
-            </div>
-          </div>
-          <div class="cta-actions reveal reveal-delay-4">
-            <a href="#contact-section" class="btn btn-primary">Request a Factory Overview / Technical Pack</a>
-            <a href="#contact-section" class="btn btn-secondary">Get a Bulk Quote</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ════════════════ CONTACT FORM ════════════════ -->
-    <section id="contact-section" aria-labelledby="contact-heading">
-      <div class="section-wrap">
-        <div class="contact-grid">
-          <div class="contact-info">
-            <span class="section-kicker reveal">Get in Touch</span>
-            <h2 class="section-heading reveal reveal-delay-1" id="contact-heading">
-              Request a Technical Pack or <span class="accent-word">Bulk Quote</span>
-            </h2>
-            <p class="section-body reveal reveal-delay-2">Our team responds to procurement and technical enquiries directly. Share your project details and we will come back with the documentation, specifications, or commercial terms you need.</p>
-            <div class="contact-details-list reveal reveal-delay-3">
-              <div class="contact-detail-item">
-                <div class="contact-detail-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                </div>
-                <div class="contact-detail-text">
-                  <strong>Email</strong>
-                  <a href="mailto:rahul@skkytop.com">rahul@skkytop.com</a>
-                </div>
-              </div>
-              <div class="contact-detail-item">
-                <div class="contact-detail-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                </div>
-                <div class="contact-detail-text">
-                  <strong>Location</strong>
-                  Western India, near major seaports
-                </div>
-              </div>
-              <div class="contact-detail-item">
-                <div class="contact-detail-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                </div>
-                <div class="contact-detail-text">
-                  <strong>Products</strong>
-                  ACE Series: 540 Wp to 650 Wp, Mono PERC and N-Type TOPCon
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="contact-form-wrap reveal reveal-delay-2">
-            <div class="contact-form-title">Request a Technical Pack or Quote</div>
-            <form id="mfg-contact-form" novalidate>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="mfg-name">Name</label>
-                  <input type="text" id="mfg-name" name="name" placeholder="Your name" autocomplete="name" required>
-                </div>
-                <div class="form-group">
-                  <label for="mfg-email">Email</label>
-                  <input type="email" id="mfg-email" name="email" placeholder="you@company.com" autocomplete="email" required>
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="mfg-phone">Phone</label>
-                  <input type="tel" id="mfg-phone" name="phone" placeholder="+91 00000 00000" autocomplete="tel">
-                </div>
-                <div class="form-group">
-                  <label for="mfg-company">Company</label>
-                  <input type="text" id="mfg-company" name="company" placeholder="Organisation name" autocomplete="organization">
-                </div>
-              </div>
-              <div class="form-group">
-                <label for="mfg-message">Message</label>
-                <textarea id="mfg-message" name="message" placeholder="Tell us about your project: volume, timeline, delivery location, or any technical questions." required></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary form-submit">Send Enquiry</button>
-              <div class="form-message" id="mfg-form-message" role="alert" aria-live="polite"></div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ─── SCROLL REVEAL ────────────────────────────────────────────── -->
-  <script>
-    try {
-      const revealEls = document.querySelectorAll('.reveal');
-      if (revealEls.length && 'IntersectionObserver' in window) {
-        const delays = [0, 100, 200, 300, 400, 500, 600];
-        const obs = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            const el = entry.target;
-            let delay = 0;
-            for (let i = 1; i <= 6; i++) {
-              if (el.classList.contains('reveal-delay-' + i)) { delay = delays[i]; break; }
-            }
-            setTimeout(() => { el.classList.add('in'); }, delay);
-            obs.unobserve(el);
-          });
-        }, { threshold: 0.12 });
-        revealEls.forEach(el => obs.observe(el));
-      } else {
-        revealEls.forEach(el => el.classList.add('in'));
-      }
-    } catch(e) {}
-
-    /* ─── PAGE NAV ACTIVE HIGHLIGHT ─────────────────────────────── */
-    try {
-      const navLinks = document.querySelectorAll('.page-nav-link');
-      const sections = Array.from(navLinks).map(link => {
-        const id = link.getAttribute('href').replace('#', '');
-        return document.getElementById(id);
-      }).filter(Boolean);
-
-      if (sections.length && 'IntersectionObserver' in window) {
-        const navObs = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              const id = entry.target.id;
-              navLinks.forEach(link => {
-                link.classList.toggle('active', link.getAttribute('href') === '#' + id);
-              });
-            }
-          });
-        }, { rootMargin: '-20% 0px -70% 0px' });
-        sections.forEach(s => navObs.observe(s));
-      }
-    } catch(e) {}
-
-    /* ─── ENV LAYER PAUSE ON HIDDEN ─────────────────────────────── */
-    try {
-      const envLayer = document.querySelector('.env-layer');
-      if (envLayer) {
-        document.addEventListener('visibilitychange', () => {
-          document.body.classList.toggle('paused', document.hidden);
-        });
-      }
-    } catch(e) {}
-  </script>
-  <style>
-    body.paused *, body.paused *::before, body.paused *::after {
-      animation-play-state: paused !important;
-    }
-  </style>
-
-  <!-- ─── CONTACT FORM SCRIPT (isolated per OPERATING MODE) ───────── -->
-  <script>
-    const PROJECT_ID = "skkytop";
-    try {
-      const form = document.getElementById('mfg-contact-form');
-      const msgEl = document.getElementById('mfg-form-message');
-      if (form && msgEl) {
-        form.addEventListener('submit', async function(e) {
-          e.preventDefault();
-          const btn = form.querySelector('button[type="submit"]');
-          if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
-          msgEl.className = 'form-message';
-          msgEl.textContent = '';
-
-          const nameEl    = document.getElementById('mfg-name');
-          const emailEl   = document.getElementById('mfg-email');
-          const phoneEl   = document.getElementById('mfg-phone');
-          const companyEl = document.getElementById('mfg-company');
-          const msgField  = document.getElementById('mfg-message');
-
-          const payload = {
-            projectId: PROJECT_ID,
-            name:    nameEl    ? nameEl.value.trim()    : '',
-            email:   emailEl   ? emailEl.value.trim()   : '',
-            phone:   phoneEl   ? phoneEl.value.trim()   : '',
-            company: companyEl ? companyEl.value.trim() : '',
-            message: msgField  ? msgField.value.trim()  : ''
-          };
-
-          try {
-            const res = await fetch('https://studio.b2botix.ai/api/leads', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload)
-            });
-            if (res.ok) {
-              msgEl.className = 'form-message success';
-              msgEl.textContent = 'Thank you. We have received your enquiry and will respond shortly.';
-              form.reset();
-            } else {
-              let errText = 'Something went wrong. Please email us directly at rahul@skkytop.com.';
-              try { const data = await res.json(); if (data && data.error) errText = data.error; } catch(_) {}
-              msgEl.className = 'form-message error';
-              msgEl.textContent = errText;
-            }
-          } catch(err) {
-            msgEl.className = 'form-message error';
-            msgEl.textContent = 'Could not send your message. Please email us directly at rahul@skkytop.com.';
-          } finally {
-            if (btn) { btn.disabled = false; btn.textContent = 'Send Enquiry'; }
-          }
-        });
-      }
-    } catch(e) {}
-  </script>
+    </div>
+  </section>
+  <!-- cta-band:end -->
+</main>
 
 <!-- lpb-footer:start — edit partials/footer.html, not this block -->
-<footer id="footer">
-  <style>
-    #footer {
-      background: #0d1a36;
-      color: rgba(255,255,255,0.78);
-      font-family: var(--font-body, 'inter', system-ui, sans-serif);
-      padding: 4rem 2rem 1.5rem;
-      margin-top: 0;
-    }
-    #footer .footer-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-    }
-    #footer .footer-top {
-      display: grid;
-      grid-template-columns: 1.6fr repeat(3, 1fr);
-      gap: 3rem 2rem;
-      padding-bottom: 3rem;
-      border-bottom: 1px solid rgba(255,255,255,0.10);
-    }
-    #footer .footer-brand-col {}
-    #footer .footer-logo-slot {
-      margin-bottom: 1rem;
-      display: block;
-    }
-    #footer .footer-tagline {
-      font-size: 0.875rem;
-      line-height: 1.65;
-      color: rgba(255,255,255,0.60);
-      max-width: 280px;
-      margin: 0 0 1.4rem;
-    }
-    #footer .footer-contact-block {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-    #footer .footer-contact-item {
-      font-size: 0.84rem;
-      color: rgba(255,255,255,0.65);
-      display: flex;
-      align-items: flex-start;
-      gap: 0.5rem;
-    }
-    #footer .footer-contact-item a {
-      color: rgba(255,255,255,0.65);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-    #footer .footer-contact-item a:hover {
-      color: var(--brand-accent-2, #ff7a00);
-    }
-    #footer .footer-contact-icon {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-      margin-top: 2px;
-      opacity: 0.55;
-      fill: currentColor;
-    }
-    #footer .footer-col-heading {
-      font-family: var(--font-display, 'sora', system-ui, sans-serif);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.40);
-      margin: 0 0 1.1rem;
-    }
-    #footer .footer-col-links {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-    #footer .footer-col-links li a {
-      font-size: 0.875rem;
-      color: rgba(255,255,255,0.68);
-      text-decoration: none;
-      transition: color 0.2s ease;
-      line-height: 1.4;
-    }
-    #footer .footer-col-links li a:hover {
-      color: #fff;
-    }
-    #footer .footer-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      padding-top: 1.5rem;
-      font-size: 0.78rem;
-      color: rgba(255,255,255,0.35);
-    }
-    #footer .footer-bottom-left {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    #footer .footer-accent-rule {
-      display: block;
-      width: 32px;
-      height: 2px;
-      background: var(--brand-accent, #0a3fa8);
-      border-radius: 2px;
-      margin-bottom: 1.2rem;
-    }
-    @media (max-width: 900px) {
-      #footer .footer-top {
-        grid-template-columns: 1fr 1fr;
-        gap: 2.5rem 1.5rem;
-      }
-    }
-    @media (max-width: 560px) {
-      #footer .footer-top {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-      #footer .footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-  </style>
-
-  <div class="footer-inner">
-    <div class="footer-top">
-      <!-- Brand col -->
-      <div class="footer-brand-col">
-        <span class="footer-logo-slot"><img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/skkytop.webp" alt="Skkytop logo" style="max-height:32px;width:auto;object-fit:contain;display:block" loading="lazy"></span>
-        <p class="footer-tagline">Premium solar AC products engineered for Indian industry. Reliable, efficient, and built for the demands of EPC and commercial scale.</p>
-        <div class="footer-contact-block">
-          <span class="footer-contact-item">
-            <svg class="footer-contact-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm6 5.72L3.37 4h9.26L8 7.72zM3 6.41V12h10V6.41L8.55 9.8a1 1 0 0 1-1.1 0L3 6.41z"/></svg>
-            <a href="mailto:rahul@skkytop.com">rahul@skkytop.com</a>
-          </span>
-          <span class="footer-contact-item">
-            <svg class="footer-contact-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a5 5 0 1 1 0 10A5 5 0 0 1 8 1zM1.5 15c0-2.485 2.91-4.5 6.5-4.5s6.5 2.015 6.5 4.5H1.5z"/></svg>
-            Western India, near major seaports
-          </span>
+<footer class="site-footer dark">
+  <div class="sf-inner">
+    <div class="sf-grid">
+      <div class="sf-brand">
+        <a href="/" class="sf-logo" aria-label="Skkytop home">
+          <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/skkytop.webp" alt="Skkytop" width="160" height="40" loading="lazy">
+        </a>
+        <p>Solar modules built for tomorrow's energy benchmarks. Made in India, made for the world.</p>
+        <!-- TODO: replace # with the real social profile URLs -->
+        <div class="sf-social">
+          <a href="#" aria-label="Skkytop on LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-linkedin"/></svg></a>
+          <a href="#" aria-label="Skkytop on Instagram"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-instagram"/></svg></a>
+          <a href="#" aria-label="Skkytop on YouTube"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-youtube"/></svg></a>
+          <a href="#" aria-label="Skkytop on X"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-x"/></svg></a>
         </div>
       </div>
-
-      <!-- Products col -->
-      <div>
-        <span class="footer-accent-rule" aria-hidden="true"></span>
-        <p class="footer-col-heading">Products</p>
-        <ul class="footer-col-links" role="list">
-          <li><a href="/products">All Products</a></li>
-          <li><a href="/products/ace-540-555">ACE 540&ndash;555 Wp</a></li>
-          <li><a href="/products/ace-580-600">ACE 580&ndash;600 Wp</a></li>
-          <li><a href="/products/ace-pro-580-605">ACE Pro 580&ndash;605 Wp</a></li>
-          <li><a href="/products/ace-max-610-625">ACE MAX 610&ndash;625 Wp</a></li>
-          <li><a href="/products/ace-max-615-650">ACE MAX 615&ndash;650 Wp</a></li>
+      <nav aria-labelledby="sfQuick">
+        <h2 id="sfQuick">Quick Links</h2>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/manufacturing">Manufacturing &amp; Quality</a></li>
           <li><a href="/epc-solutions">EPC Solutions</a></li>
-        </ul>
-      </div>
-
-      <!-- Sectors col -->
-      <div>
-        <span class="footer-accent-rule" aria-hidden="true"></span>
-        <p class="footer-col-heading">Sectors</p>
-        <ul class="footer-col-links" role="list">
-          <li><a href="/sectors-industries-msme">Industries &amp; MSME</a></li>
-          <li><a href="/sectors-epc-developers">EPC &amp; Developers</a></li>
-          <li><a href="/sectors-government">Government</a></li>
-          <li><a href="/sectors#export-markets">Export Markets</a></li>
-        </ul>
-      </div>
-
-      <!-- Company col -->
-      <div>
-        <span class="footer-accent-rule" aria-hidden="true"></span>
-        <p class="footer-col-heading">Company</p>
-        <ul class="footer-col-links" role="list">
-          <li><a href="/manufacturing">Manufacturing</a></li>
-          <li><a href="/about">About Us</a></li>
+          <li><a href="/sectors">Sectors</a></li>
           <li><a href="/insights">Insights</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="sfProducts">
+        <h2 id="sfProducts">ACE Series</h2>
+        <ul>
+          <!-- footer-products:start (generated by scripts/build.js from data/products.json) -->
+          <li><a href="/products/ace-540-555">ACE 540–555 Wp</a></li>
+          <li><a href="/products/ace-580-600">ACE 580–600 Wp</a></li>
+          <li><a href="/products/ace-pro-580-605">ACE Pro 580–605 Wp</a></li>
+          <li><a href="/products/ace-max-610-625">ACE MAX 610–625 Wp</a></li>
+          <li><a href="/products/ace-max-615-650">ACE MAX 615–650 Wp</a></li>
+          <!-- footer-products:end -->
+          <li><a href="/products#downloads">Download Datasheets</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Contact</h2>
+        <ul class="sf-contact">
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-pin"/></svg><span>Skkytop Rise Pvt. Ltd.<br>Western India, near major seaports</span></li>
+          <!-- TODO: replace placeholder phone number -->
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg><a href="tel:+910000000000">+91 00000 00000</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-mail"/></svg><a href="mailto:rahul@skkytop.com">rahul@skkytop.com</a></li>
         </ul>
       </div>
     </div>
-
-    <div class="footer-bottom">
-      <div class="footer-bottom-left">
-        <span>&copy; <span id="footerYear"></span> SKKYTOP. All rights reserved.</span>
-        <span style="color:rgba(255,255,255,0.18)">|</span>
-        <span>Imagery on this site may include AI-generated visuals for illustrative purposes.</span>
-      </div>
-      <span>Made in India</span>
+    <div class="sf-certs" aria-label="Certifications">
+      <span>IEC 61215</span><span>IEC 61730</span><span>IS 14286 / BIS</span><span>ALMM</span><span>ISO 9001:2015</span><span>ISO 14001:2015</span><span>ISO 45001:2018</span><span>NABL Lab</span>
+    </div>
+    <div class="sf-bottom">
+      <span>&copy; <span data-year>2026</span> Skkytop Rise Pvt. Ltd. All rights reserved.</span>
+      <span>Made in India. Made for the World.</span>
     </div>
   </div>
-
-  <script>
-    (function () {
-      try {
-        var el = document.getElementById('footerYear');
-        if (el) el.textContent = new Date().getFullYear();
-      } catch (e) {}
-    })();
-  </script>
 </footer>
+
+<dialog class="quote-modal" id="quoteModal" aria-labelledby="quoteTitle" aria-describedby="quoteDesc">
+  <div class="qm-scroll">
+    <div class="qm-head">
+      <div>
+        <span class="qm-eyebrow">Get a Quote</span>
+        <h2 id="quoteTitle">Tell us about your project</h2>
+        <p id="quoteDesc">We reply with a module recommendation, datasheets and pricing.</p>
+      </div>
+      <button class="qm-close" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-close"/></svg></button>
+    </div>
+    <form class="form-grid">
+      <div class="field"><label for="q-name">Name *</label><input id="q-name" name="name" required autocomplete="name"></div>
+      <div class="field"><label for="q-company">Company</label><input id="q-company" name="company" autocomplete="organization"></div>
+      <div class="field"><label for="q-email">Email *</label><input id="q-email" name="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="q-product">Product of interest</label>
+        <select id="q-product" name="product">
+          <!-- quote-products:start (generated by scripts/build.js from data/products.json) -->
+          <option value="ace-540-555">ACE 540–555 Wp</option>
+          <option value="ace-580-600">ACE 580–600 Wp</option>
+          <option value="ace-pro-580-605">ACE Pro 580–605 Wp</option>
+          <option value="ace-max-610-625">ACE MAX 610–625 Wp</option>
+          <option value="ace-max-615-650">ACE MAX 615–650 Wp</option>
+          <!-- quote-products:end -->
+          <option value="" selected>Not sure</option>
+        </select>
+      </div>
+      <div class="field"><label for="q-quantity">Quantity / project size</label><input id="q-quantity" name="quantity" placeholder="e.g. 5 MW or 2,000 modules"></div>
+      <div class="field full"><label for="q-location">Delivery location</label><input id="q-location" name="location" placeholder="City, state or country" autocomplete="country-name"></div>
+      <div class="field full"><label for="q-message">Message</label><textarea id="q-message" name="message" placeholder="Application, timeline and any certification requirements"></textarea></div>
+      <div class="form-actions full">
+        <button class="btn-primary" type="submit">Send Request</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<script src="/assets/js/main.js" defer></script>
 <!-- lpb-footer:end -->
 </body>
 </html>

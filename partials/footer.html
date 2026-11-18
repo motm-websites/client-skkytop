@@ -1,205 +1,99 @@
-<footer id="footer">
-  <style>
-    #footer {
-      background: #0d1a36;
-      color: rgba(255,255,255,0.78);
-      font-family: var(--font-body, 'inter', system-ui, sans-serif);
-      padding: 4rem 2rem 1.5rem;
-      margin-top: 0;
-    }
-    #footer .footer-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-    }
-    #footer .footer-top {
-      display: grid;
-      grid-template-columns: 1.6fr repeat(3, 1fr);
-      gap: 3rem 2rem;
-      padding-bottom: 3rem;
-      border-bottom: 1px solid rgba(255,255,255,0.10);
-    }
-    #footer .footer-brand-col {}
-    #footer .footer-logo-slot {
-      margin-bottom: 1rem;
-      display: block;
-    }
-    #footer .footer-tagline {
-      font-size: 0.875rem;
-      line-height: 1.65;
-      color: rgba(255,255,255,0.60);
-      max-width: 280px;
-      margin: 0 0 1.4rem;
-    }
-    #footer .footer-contact-block {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-    #footer .footer-contact-item {
-      font-size: 0.84rem;
-      color: rgba(255,255,255,0.65);
-      display: flex;
-      align-items: flex-start;
-      gap: 0.5rem;
-    }
-    #footer .footer-contact-item a {
-      color: rgba(255,255,255,0.65);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-    #footer .footer-contact-item a:hover {
-      color: var(--brand-accent-2, #ff7a00);
-    }
-    #footer .footer-contact-icon {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-      margin-top: 2px;
-      opacity: 0.55;
-      fill: currentColor;
-    }
-    #footer .footer-col-heading {
-      font-family: var(--font-display, 'sora', system-ui, sans-serif);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.40);
-      margin: 0 0 1.1rem;
-    }
-    #footer .footer-col-links {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-    #footer .footer-col-links li a {
-      font-size: 0.875rem;
-      color: rgba(255,255,255,0.68);
-      text-decoration: none;
-      transition: color 0.2s ease;
-      line-height: 1.4;
-    }
-    #footer .footer-col-links li a:hover {
-      color: #fff;
-    }
-    #footer .footer-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      padding-top: 1.5rem;
-      font-size: 0.78rem;
-      color: rgba(255,255,255,0.35);
-    }
-    #footer .footer-bottom-left {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    #footer .footer-accent-rule {
-      display: block;
-      width: 32px;
-      height: 2px;
-      background: var(--brand-accent, #0a3fa8);
-      border-radius: 2px;
-      margin-bottom: 1.2rem;
-    }
-    @media (max-width: 900px) {
-      #footer .footer-top {
-        grid-template-columns: 1fr 1fr;
-        gap: 2.5rem 1.5rem;
-      }
-    }
-    @media (max-width: 560px) {
-      #footer .footer-top {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-      #footer .footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-  </style>
-
-  <div class="footer-inner">
-    <div class="footer-top">
-      <!-- Brand col -->
-      <div class="footer-brand-col">
-        <span class="footer-logo-slot"><img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/skkytop.webp" alt="Skkytop logo" style="max-height:32px;width:auto;object-fit:contain;display:block" loading="lazy"></span>
-        <p class="footer-tagline">Premium solar AC products engineered for Indian industry. Reliable, efficient, and built for the demands of EPC and commercial scale.</p>
-        <div class="footer-contact-block">
-          <span class="footer-contact-item">
-            <svg class="footer-contact-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm6 5.72L3.37 4h9.26L8 7.72zM3 6.41V12h10V6.41L8.55 9.8a1 1 0 0 1-1.1 0L3 6.41z"/></svg>
-            <a href="mailto:rahul@skkytop.com">rahul@skkytop.com</a>
-          </span>
-          <span class="footer-contact-item">
-            <svg class="footer-contact-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a5 5 0 1 1 0 10A5 5 0 0 1 8 1zM1.5 15c0-2.485 2.91-4.5 6.5-4.5s6.5 2.015 6.5 4.5H1.5z"/></svg>
-            Western India, near major seaports
-          </span>
+<footer class="site-footer dark">
+  <div class="sf-inner">
+    <div class="sf-grid">
+      <div class="sf-brand">
+        <a href="/" class="sf-logo" aria-label="Skkytop home">
+          <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/skkytop.webp" alt="Skkytop" width="160" height="40" loading="lazy">
+        </a>
+        <p>Solar modules built for tomorrow's energy benchmarks. Made in India, made for the world.</p>
+        <!-- TODO: replace # with the real social profile URLs -->
+        <div class="sf-social">
+          <a href="#" aria-label="Skkytop on LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-linkedin"/></svg></a>
+          <a href="#" aria-label="Skkytop on Instagram"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-instagram"/></svg></a>
+          <a href="#" aria-label="Skkytop on YouTube"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-youtube"/></svg></a>
+          <a href="#" aria-label="Skkytop on X"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-x"/></svg></a>
         </div>
       </div>
-
-      <!-- Products col -->
-      <div>
-        <span class="footer-accent-rule" aria-hidden="true"></span>
-        <p class="footer-col-heading">Products</p>
-        <ul class="footer-col-links" role="list">
-          <li><a href="/products">All Products</a></li>
-          <li><a href="/products/ace-540-555">ACE 540&ndash;555 Wp</a></li>
-          <li><a href="/products/ace-580-600">ACE 580&ndash;600 Wp</a></li>
-          <li><a href="/products/ace-pro-580-605">ACE Pro 580&ndash;605 Wp</a></li>
-          <li><a href="/products/ace-max-610-625">ACE MAX 610&ndash;625 Wp</a></li>
-          <li><a href="/products/ace-max-615-650">ACE MAX 615&ndash;650 Wp</a></li>
+      <nav aria-labelledby="sfQuick">
+        <h2 id="sfQuick">Quick Links</h2>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/manufacturing">Manufacturing &amp; Quality</a></li>
           <li><a href="/epc-solutions">EPC Solutions</a></li>
-        </ul>
-      </div>
-
-      <!-- Sectors col -->
-      <div>
-        <span class="footer-accent-rule" aria-hidden="true"></span>
-        <p class="footer-col-heading">Sectors</p>
-        <ul class="footer-col-links" role="list">
-          <li><a href="/sectors-industries-msme">Industries &amp; MSME</a></li>
-          <li><a href="/sectors-epc-developers">EPC &amp; Developers</a></li>
-          <li><a href="/sectors-government">Government</a></li>
-          <li><a href="/sectors#export-markets">Export Markets</a></li>
-        </ul>
-      </div>
-
-      <!-- Company col -->
-      <div>
-        <span class="footer-accent-rule" aria-hidden="true"></span>
-        <p class="footer-col-heading">Company</p>
-        <ul class="footer-col-links" role="list">
-          <li><a href="/manufacturing">Manufacturing</a></li>
-          <li><a href="/about">About Us</a></li>
+          <li><a href="/sectors">Sectors</a></li>
           <li><a href="/insights">Insights</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="sfProducts">
+        <h2 id="sfProducts">ACE Series</h2>
+        <ul>
+          <!-- footer-products:start (generated by scripts/build.js from data/products.json) -->
+          <li><a href="/products/ace-540-555">ACE 540–555 Wp</a></li>
+          <li><a href="/products/ace-580-600">ACE 580–600 Wp</a></li>
+          <li><a href="/products/ace-pro-580-605">ACE Pro 580–605 Wp</a></li>
+          <li><a href="/products/ace-max-610-625">ACE MAX 610–625 Wp</a></li>
+          <li><a href="/products/ace-max-615-650">ACE MAX 615–650 Wp</a></li>
+          <!-- footer-products:end -->
+          <li><a href="/products#downloads">Download Datasheets</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Contact</h2>
+        <ul class="sf-contact">
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-pin"/></svg><span>Skkytop Rise Pvt. Ltd.<br>Western India, near major seaports</span></li>
+          <!-- TODO: replace placeholder phone number -->
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg><a href="tel:+910000000000">+91 00000 00000</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-mail"/></svg><a href="mailto:rahul@skkytop.com">rahul@skkytop.com</a></li>
         </ul>
       </div>
     </div>
-
-    <div class="footer-bottom">
-      <div class="footer-bottom-left">
-        <span>&copy; <span id="footerYear"></span> SKKYTOP. All rights reserved.</span>
-        <span style="color:rgba(255,255,255,0.18)">|</span>
-        <span>Imagery on this site may include AI-generated visuals for illustrative purposes.</span>
-      </div>
-      <span>Made in India</span>
+    <div class="sf-certs" aria-label="Certifications">
+      <span>IEC 61215</span><span>IEC 61730</span><span>IS 14286 / BIS</span><span>ALMM</span><span>ISO 9001:2015</span><span>ISO 14001:2015</span><span>ISO 45001:2018</span><span>NABL Lab</span>
+    </div>
+    <div class="sf-bottom">
+      <span>&copy; <span data-year>2026</span> Skkytop Rise Pvt. Ltd. All rights reserved.</span>
+      <span>Made in India. Made for the World.</span>
     </div>
   </div>
-
-  <script>
-    (function () {
-      try {
-        var el = document.getElementById('footerYear');
-        if (el) el.textContent = new Date().getFullYear();
-      } catch (e) {}
-    })();
-  </script>
 </footer>
+
+<dialog class="quote-modal" id="quoteModal" aria-labelledby="quoteTitle" aria-describedby="quoteDesc">
+  <div class="qm-scroll">
+    <div class="qm-head">
+      <div>
+        <span class="qm-eyebrow">Get a Quote</span>
+        <h2 id="quoteTitle">Tell us about your project</h2>
+        <p id="quoteDesc">We reply with a module recommendation, datasheets and pricing.</p>
+      </div>
+      <button class="qm-close" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-close"/></svg></button>
+    </div>
+    <form class="form-grid">
+      <div class="field"><label for="q-name">Name *</label><input id="q-name" name="name" required autocomplete="name"></div>
+      <div class="field"><label for="q-company">Company</label><input id="q-company" name="company" autocomplete="organization"></div>
+      <div class="field"><label for="q-email">Email *</label><input id="q-email" name="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="q-product">Product of interest</label>
+        <select id="q-product" name="product">
+          <!-- quote-products:start (generated by scripts/build.js from data/products.json) -->
+          <option value="ace-540-555">ACE 540–555 Wp</option>
+          <option value="ace-580-600">ACE 580–600 Wp</option>
+          <option value="ace-pro-580-605">ACE Pro 580–605 Wp</option>
+          <option value="ace-max-610-625">ACE MAX 610–625 Wp</option>
+          <option value="ace-max-615-650">ACE MAX 615–650 Wp</option>
+          <!-- quote-products:end -->
+          <option value="" selected>Not sure</option>
+        </select>
+      </div>
+      <div class="field"><label for="q-quantity">Quantity / project size</label><input id="q-quantity" name="quantity" placeholder="e.g. 5 MW or 2,000 modules"></div>
+      <div class="field full"><label for="q-location">Delivery location</label><input id="q-location" name="location" placeholder="City, state or country" autocomplete="country-name"></div>
+      <div class="field full"><label for="q-message">Message</label><textarea id="q-message" name="message" placeholder="Application, timeline and any certification requirements"></textarea></div>
+      <div class="form-actions full">
+        <button class="btn-primary" type="submit">Send Request</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<script src="/assets/js/main.js" defer></script>

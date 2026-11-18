@@ -2,705 +2,410 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+<!-- lpb-head:start — edit partials/head.html, not this block -->
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/css/main.css">
+<!-- lpb-head:end -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ACE Pro 580–605 Wp | N-Type TOPCon Module</title>
   <meta name="description" content="A 144 half-cut cell N-Type TOPCon module rated up to 605 Wp, with 80 ± 5% bifaciality and a 1500 VDC system voltage rating. 12-year product warranty and 30-year linear performance warranty. Download the datasheet.">
-  <meta name="theme-color" content="#0a3fa8">
+  <meta name="theme-color" content="#071F5C">
   <meta property="og:title" content="ACE Pro 580–605 Wp | N-Type TOPCon Module">
   <meta property="og:description" content="A 144 half-cut cell N-Type TOPCon module rated up to 605 Wp, with 80 ± 5% bifaciality and a 1500 VDC system voltage rating. 12-year product warranty and 30-year linear performance warranty. Download the datasheet.">
   <meta property="og:type" content="website">
   <!-- DEPLOY STEP: replace the two placeholders below with the absolute live URL -->
   <meta property="og:url" content="https://YOUR_LIVE_DOMAIN/products/ace-pro-580-605">
-  <meta property="og:image" content="https://YOUR_LIVE_DOMAIN/assets/hero-bg.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/product-page.css">
+  <meta property="og:image" content="https://YOUR_LIVE_DOMAIN/assets/Panel.webp">
 </head>
-<body>
+<body class="ds">
+<a href="#main" class="skip-link">Skip to main content</a>
 <!-- lpb-header:start — edit partials/header.html, not this block -->
-<nav id="nav">
-  <style>
-    #nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 9000;
-      background: var(--brand-bg, #ffffff);
-      border-bottom: 1px solid rgba(10, 63, 168, 0.10);
-      font-family: var(--font-body, 'inter', system-ui, sans-serif);
-      transition: box-shadow 0.3s ease, background 0.3s ease;
-    }
-    #nav.scrolled {
-      box-shadow: 0 2px 24px rgba(10, 63, 168, 0.10);
-      background: var(--brand-bg, #ffffff);
-    }
-    #nav .nav-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 2rem;
-      height: 68px;
-      display: flex;
-      align-items: center;
-      gap: 0;
-    }
-    #nav .nav-logo {
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-      text-decoration: none;
-      margin-right: auto;
-    }
-    #nav .nav-links {
-      display: flex;
-      align-items: center;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      gap: 0;
-    }
-    #nav .nav-links > li {
-      position: relative;
-    }
-    #nav .nav-links > li > a,
-    #nav .nav-links > li > button {
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0 1.05rem;
-      height: 68px;
-      font-family: var(--font-body, 'inter', system-ui, sans-serif);
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: color 0.2s ease;
-      letter-spacing: 0.01em;
-    }
-    #nav .nav-links > li > a:hover,
-    #nav .nav-links > li > button:hover {
-      color: var(--brand-accent, #0a3fa8);
-    }
-    #nav .nav-links > li > a.nav-active,
-    #nav .nav-links > li > button.nav-active {
-      color: var(--brand-accent, #0a3fa8);
-    }
-    #nav .nav-links > li > a.nav-active::after,
-    #nav .nav-links > li > button.nav-active::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 1.05rem; right: 1.05rem;
-      height: 2px;
-      background: var(--brand-accent, #0a3fa8);
-      border-radius: 2px 2px 0 0;
-    }
-    /* Chevron */
-    #nav .nav-chevron {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-right: 1.5px solid currentColor;
-      border-bottom: 1.5px solid currentColor;
-      transform: rotate(45deg) translateY(-2px);
-      transition: transform 0.2s ease;
-      flex-shrink: 0;
-    }
-    #nav .nav-links > li.open > button .nav-chevron {
-      transform: rotate(-135deg) translateY(-2px);
-    }
-    /* Dropdown */
-    #nav .nav-dropdown {
-      position: absolute;
-      top: calc(100% + 2px);
-      left: 0;
-      min-width: 200px;
-      background: var(--brand-bg, #ffffff);
-      border: 1px solid rgba(10, 63, 168, 0.10);
-      border-radius: 8px;
-      box-shadow: 0 8px 32px rgba(10, 63, 168, 0.10), 0 2px 8px rgba(0,0,0,0.06);
-      padding: 0.4rem 0;
-      list-style: none;
-      margin: 0;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(6px);
-      transition: opacity 0.18s ease, transform 0.18s ease;
-      z-index: 9100;
-    }
-    #nav .nav-links > li.open > .nav-dropdown {
-      opacity: 1;
-      pointer-events: all;
-      transform: translateY(0);
-    }
-    #nav .nav-dropdown li a {
-      display: block;
-      padding: 0.6rem 1.2rem;
-      font-family: var(--font-body, 'inter', system-ui, sans-serif);
-      font-size: 0.84rem;
-      font-weight: 450;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      transition: color 0.15s ease, background 0.15s ease;
-      white-space: nowrap;
-    }
-    #nav .nav-dropdown li a:hover {
-      color: var(--brand-accent, #0a3fa8);
-      background: rgba(10, 63, 168, 0.05);
-    }
-    #nav .nav-dropdown li a.nav-active {
-      color: var(--brand-accent, #0a3fa8);
-      font-weight: 600;
-    }
-    /* CTA */
-    #nav .nav-cta {
-      margin-left: 1.2rem;
-      padding: 0.55rem 1.3rem;
-      background: var(--brand-accent, #0a3fa8);
-      color: #fff !important;
-      font-family: var(--font-body, 'inter', system-ui, sans-serif);
-      font-size: 0.84rem;
-      font-weight: 600;
-      border-radius: 6px;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background 0.2s ease, transform 0.15s ease;
-      letter-spacing: 0.02em;
-    }
-    #nav .nav-cta:hover {
-      background: var(--brand-accent-2, #ff7a00);
-      transform: translateY(-1px);
-    }
-    /* Mobile toggle */
-    #nav .nav-toggle {
-      display: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0.5rem;
-      margin-left: auto;
-      flex-direction: column;
-      gap: 5px;
-      align-items: center;
-      justify-content: center;
-    }
-    #nav .nav-toggle span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: var(--brand-fg, #111111);
-      border-radius: 2px;
-      transition: transform 0.25s ease, opacity 0.2s ease;
-    }
-    #nav .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    #nav .nav-toggle.open span:nth-child(2) { opacity: 0; }
-    #nav .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-    /* Mobile drawer */
-    @media (max-width: 900px) {
-      #nav .nav-toggle { display: flex; }
-      #nav .nav-links {
-        display: none;
-        position: fixed;
-        top: 68px; left: 0; right: 0;
-        background: var(--brand-bg, #ffffff);
-        border-top: 1px solid rgba(10, 63, 168, 0.10);
-        flex-direction: column;
-        align-items: stretch;
-        padding: 0.5rem 0 1.5rem;
-        gap: 0;
-        box-shadow: 0 8px 32px rgba(10,63,168,0.08);
-        max-height: calc(100vh - 68px);
-        overflow-y: auto;
-      }
-      #nav .nav-links.mobile-open { display: flex; }
-      #nav .nav-links > li > a,
-      #nav .nav-links > li > button {
-        height: auto;
-        padding: 0.85rem 1.5rem;
-        width: 100%;
-        justify-content: space-between;
-        font-size: 1rem;
-      }
-      #nav .nav-links > li > a.nav-active::after,
-      #nav .nav-links > li > button.nav-active::after { display: none; }
-      #nav .nav-dropdown {
-        position: static;
-        box-shadow: none;
-        border: none;
-        border-radius: 0;
-        border-top: 1px solid rgba(10,63,168,0.07);
-        border-bottom: 1px solid rgba(10,63,168,0.07);
-        background: rgba(10, 63, 168, 0.03);
-        padding: 0;
-        transform: none;
-        opacity: 1;
-        pointer-events: none;
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.25s ease;
-      }
-      #nav .nav-links > li.open > .nav-dropdown {
-        pointer-events: all;
-        max-height: 400px;
-      }
-      #nav .nav-dropdown li a {
-        padding: 0.7rem 2.2rem;
-        font-size: 0.93rem;
-      }
-      #nav .nav-cta {
-        margin: 1rem 1.5rem 0;
-        text-align: center;
-        padding: 0.75rem 1.3rem;
-        border-radius: 6px;
-      }
-    }
-  </style>
-
-  <div class="nav-inner">
-    <a href="/" class="nav-logo" aria-label="SKKYTOP home">
-      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/skkytop.webp" alt="Skkytop logo" style="max-height:40px;width:auto;object-fit:contain;display:block" loading="lazy">
+<header class="site-header" id="siteHeader">
+  <div class="sh-inner">
+    <a href="/" class="sh-logo" aria-label="Skkytop home">
+      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/skkytop.webp" alt="Skkytop" width="160" height="40">
     </a>
-
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span><span></span>
+    <nav class="sh-nav" id="shNav" aria-label="Main">
+      <ul class="sh-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li class="sh-has-sub">
+          <a href="/products">Products</a>
+          <button class="sh-sub-toggle" type="button" aria-expanded="false" aria-controls="shSubProducts">
+            <span class="sr-only">Show products</span>
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-chevron"/></svg>
+          </button>
+          <ul class="sh-sub" id="shSubProducts">
+            <!-- nav-products:start (generated by scripts/build.js from data/products.json) -->
+            <li><a href="/products/ace-540-555">ACE 540–555 Wp</a></li>
+            <li><a href="/products/ace-580-600">ACE 580–600 Wp</a></li>
+            <li><a href="/products/ace-pro-580-605">ACE Pro 580–605 Wp</a></li>
+            <li><a href="/products/ace-max-610-625">ACE MAX 610–625 Wp</a></li>
+            <li><a href="/products/ace-max-615-650">ACE MAX 615–650 Wp</a></li>
+            <!-- nav-products:end -->
+          </ul>
+        </li>
+        <li><a href="/manufacturing">Manufacturing &amp; Quality</a></li>
+        <li><a href="/epc-solutions">EPC Solutions</a></li>
+        <li><a href="/sectors">Sectors</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+      <div class="sh-mobile-extra">
+        <!-- TODO: replace placeholder phone number -->
+        <a class="sh-phone" href="tel:+910000000000"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg>+91 00000 00000</a>
+        <button class="btn-primary" type="button" data-quote>Get a Quote</button>
+      </div>
+    </nav>
+    <div class="sh-actions">
+      <a class="sh-phone" href="tel:+910000000000"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg>+91 00000 00000</a>
+      <button class="btn-primary" type="button" data-quote>Get a Quote</button>
+    </div>
+    <button class="sh-toggle" type="button" aria-expanded="false" aria-controls="shNav">
+      <span class="sh-bars" aria-hidden="true"></span><span class="sr-only">Open menu</span>
     </button>
-
-    <ul class="nav-links" id="navLinks" role="list">
-      <!-- Products dropdown -->
-      <li>
-        <button aria-haspopup="true" aria-expanded="false" data-dropdown>
-          Products <span class="nav-chevron" aria-hidden="true"></span>
-        </button>
-        <ul class="nav-dropdown" role="list">
-          <li><a href="/products">All Products</a></li>
-          <li><a href="/products/ace-540-555">ACE 540&ndash;555 Wp</a></li>
-          <li><a href="/products/ace-580-600">ACE 580&ndash;600 Wp</a></li>
-          <li><a href="/products/ace-pro-580-605">ACE Pro 580&ndash;605 Wp</a></li>
-          <li><a href="/products/ace-max-610-625">ACE MAX 610&ndash;625 Wp</a></li>
-          <li><a href="/products/ace-max-615-650">ACE MAX 615&ndash;650 Wp</a></li>
-        </ul>
-      </li>
-
-      <li><a href="/epc-solutions">EPC Solutions</a></li>
-
-      <!-- Sectors dropdown -->
-      <li>
-        <button aria-haspopup="true" aria-expanded="false" data-dropdown>
-          Sectors <span class="nav-chevron" aria-hidden="true"></span>
-        </button>
-        <ul class="nav-dropdown" role="list">
-          <li><a href="/sectors">All Sectors</a></li>
-          <li><a href="/sectors-industries-msme">Industries &amp; MSME</a></li>
-          <li><a href="/sectors-epc-developers">EPC &amp; Developers</a></li>
-          <li><a href="/sectors-government">Government</a></li>
-          <li><a href="/sectors#export-markets">Export Markets</a></li>
-        </ul>
-      </li>
-
-      <li><a href="/manufacturing">Manufacturing</a></li>
-      <li><a href="/about">About</a></li>
-      <li><a href="/insights">Insights</a></li>
-
-      <li>
-        <a href="/contact" class="nav-cta">Get a Quote</a>
-      </li>
-    </ul>
   </div>
-
-  <script>
-    (function () {
-      try {
-        const nav = document.getElementById('nav');
-        const toggle = document.getElementById('navToggle');
-        const links = document.getElementById('navLinks');
-        const dropdownTriggers = nav ? nav.querySelectorAll('[data-dropdown]') : [];
-
-        // Scroll shadow
-        function onScroll() {
-          if (!nav) return;
-          if (window.scrollY > 10) nav.classList.add('scrolled');
-          else nav.classList.remove('scrolled');
-        }
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
-
-        // Mobile toggle
-        if (toggle && links) {
-          toggle.addEventListener('click', function () {
-            const open = links.classList.toggle('mobile-open');
-            toggle.classList.toggle('open', open);
-            toggle.setAttribute('aria-expanded', String(open));
-          });
-        }
-
-        // Dropdown logic
-        dropdownTriggers.forEach(function (btn) {
-          btn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            const li = btn.closest('li');
-            const isOpen = li.classList.contains('open');
-            // Close all
-            dropdownTriggers.forEach(function (b) {
-              const p = b.closest('li');
-              p.classList.remove('open');
-              b.setAttribute('aria-expanded', 'false');
-            });
-            if (!isOpen) {
-              li.classList.add('open');
-              btn.setAttribute('aria-expanded', 'true');
-            }
-          });
-        });
-
-        // Close dropdowns on outside click
-        document.addEventListener('click', function () {
-          dropdownTriggers.forEach(function (b) {
-            b.closest('li').classList.remove('open');
-            b.setAttribute('aria-expanded', 'false');
-          });
-        });
-
-        // Active link detection
-        var path = window.location.pathname.replace(/\/$/, '') || '/';
-        nav && nav.querySelectorAll('a[href]').forEach(function (a) {
-          var href = a.getAttribute('href').replace(/\/$/, '') || '/';
-          if (href === path) a.classList.add('nav-active');
-        });
-        // Also mark parent button active if child is active
-        nav && nav.querySelectorAll('.nav-dropdown').forEach(function (dd) {
-          if (dd.querySelector('.nav-active')) {
-            var parentBtn = dd.closest('li') && dd.closest('li').querySelector('[data-dropdown]');
-            if (parentBtn) parentBtn.classList.add('nav-active');
-          }
-        });
-      } catch (e) {}
-    })();
-  </script>
-</nav>
+</header>
 <!-- lpb-header:end -->
 
-  <a href="#main" class="skip-link">Skip to main content</a>
-  <div class="env-bg" aria-hidden="true"></div>
-
-  <main id="main" tabindex="-1">
-    <section class="page-hero" id="product-hero" aria-label="ACE Pro 580–605 Wp">
-      <div class="page-hero-bg" aria-hidden="true" style="background-image:url('/assets/hero-bg.jpg');"></div>
-      <div class="page-hero-scrim" aria-hidden="true"></div>
-      <div class="page-hero-content">
-        <div class="page-hero-inner">
-          <p class="page-hero-kicker">N-Type TOPCon · Made in India</p>
-          <h1>ACE Pro <span class="accent-word">580–605 Wp</span></h1>
-          <div class="hero-stats-row" role="list">
-            <div class="hero-stat" role="listitem"><span class="hero-stat-num">580–605 Wp</span><span class="hero-stat-label">Power Range</span></div>
-            <div class="hero-stat-divider" aria-hidden="true"></div>
-            <div class="hero-stat" role="listitem"><span class="hero-stat-num">144 half-cut</span><span class="hero-stat-label">Cells</span></div>
-            <div class="hero-stat-divider" aria-hidden="true"></div>
-            <div class="hero-stat" role="listitem"><span class="hero-stat-num">30 Yr</span><span class="hero-stat-label">Linear Warranty</span></div>
-          </div>
-          <p class="hero-body">A 144 half-cut cell N-Type TOPCon module rated up to 605 Wp, with 80 ± 5% bifaciality and a 1500 VDC system voltage rating.</p>
-          <div class="page-hero-actions">
-            <a href="/datasheets/ace-pro-580-605.pdf" class="btn btn-primary-white" download>Download Datasheet</a>
-            <a href="/contact#contact-form-section" class="btn btn-ghost-white">Request a Quote</a>
-          </div>
+<main id="main" tabindex="-1">
+  <section class="product-hero dark" aria-labelledby="pageTitle">
+    <div class="container product-hero__grid">
+      <div>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/products">Products</a></li><li aria-current="page">ACE Pro 580–605 Wp</li></ol></nav>
+        <span class="pill pill--topcon">N-Type TOPCon</span>
+        <h1 id="pageTitle">ACE Pro<span class="product-hero__range grad-text">580–605 Wp</span></h1>
+        <p class="product-hero__tagline">A 144 half-cut cell N-Type TOPCon module rated up to 605 Wp, with 80 ± 5% bifaciality and a 1500 VDC system voltage rating.</p>
+        <div class="quick-specs">
+          <div class="quick-spec"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-bolt"/></svg><div><span>Power range</span><strong>580–605 Wp</strong></div></div>
+          <div class="quick-spec"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-cells"/></svg><div><span>Cells</span><strong>144 half-cut cells</strong></div></div>
+          <div class="quick-spec"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-layers"/></svg><div><span>Bifaciality</span><strong>80 ± 5%</strong></div></div>
+          <div class="quick-spec"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-weight"/></svg><div><span>Weight</span><strong>32.5 kg</strong></div></div>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-primary" type="button" data-quote="ace-pro-580-605">Get a Quote</button>
+          <a class="btn-secondary" href="/datasheets/ace-pro-580-605.pdf" download>Download Datasheet</a>
         </div>
       </div>
-    </section>
+      <div class="product-hero__media">
+        <img src="/assets/Panel.webp" alt="ACE Pro 580–605 Wp N-Type TOPCon solar module" width="870" height="1730" fetchpriority="high">
+      </div>
+    </div>
+  </section>
 
-    <section class="specs-section" id="product-specs" aria-labelledby="specs-heading">
-      <div class="specs-inner">
-        <div class="section-header reveal">
-          <span class="section-kicker">Key Specifications</span>
-          <h2 class="section-heading" id="specs-heading">ACE Pro 580–605 Wp at a Glance</h2>
+  <section class="section" aria-labelledby="specsTitle">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Key Specifications</span>
+        <h2 id="specsTitle">ACE Pro 580–605 Wp at a Glance</h2>
+        <p>Full electrical and mechanical parameters are in the datasheet.</p>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-card card" data-reveal="0"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-bolt"/></svg><div><span>Power Range</span><strong>580–605 Wp</strong></div></div>
+        <div class="spec-card card" data-reveal="1"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-sun"/></svg><div><span>Technology</span><strong>N-Type TOPCon</strong></div></div>
+        <div class="spec-card card" data-reveal="2"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-cells"/></svg><div><span>Cell Count</span><strong>144 half-cut cells</strong></div></div>
+        <div class="spec-card card" data-reveal="3"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-gauge"/></svg><div><span>Max Module Efficiency</span><strong>See datasheet</strong></div></div>
+        <div class="spec-card card" data-reveal="0"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-ruler"/></svg><div><span>Dimensions</span><strong>2278 × 1134 × 30 mm</strong></div></div>
+        <div class="spec-card card" data-reveal="1"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-weight"/></svg><div><span>Weight</span><strong>32.5 kg</strong></div></div>
+        <div class="spec-card card" data-reveal="2"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-shield"/></svg><div><span>Product Warranty</span><strong>12-year product warranty</strong></div></div>
+        <div class="spec-card card" data-reveal="3"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-clock"/></svg><div><span>Performance Warranty</span><strong>30-year linear performance warranty</strong></div></div>
+        <div class="spec-card card" data-reveal="0"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-layers"/></svg><div><span>Bifaciality</span><strong>80 ± 5%</strong></div></div>
+        <div class="spec-card card" data-reveal="1"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-thermo"/></svg><div><span>Temperature Coefficient of Pmax</span><strong>-0.29%/°C</strong></div></div>
+        <div class="spec-card card" data-reveal="2"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-bolt"/></svg><div><span>Maximum System Voltage</span><strong>1500 VDC</strong></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="featuresTitle">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Key Features</span>
+        <h2 id="featuresTitle">Built Into Every ACE Pro Module</h2>
+      </div>
+      <div class="feature-icon-grid feature-icon-grid--3">
+        <div class="feature card" data-reveal="0"><span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg></span><h3>N-Type TOPCon with 80 ± 5% bifaciality</h3></div>
+        <div class="feature card" data-reveal="1"><span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg></span><h3>Temperature coefficient of Pmax at -0.29%/°C</h3></div>
+        <div class="feature card" data-reveal="2"><span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg></span><h3>Maximum system voltage of 1500 VDC</h3></div>
+        <div class="feature card" data-reveal="0"><span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg></span><h3>Rated for 5400 Pa snow and 2400 Pa wind load</h3></div>
+        <div class="feature card" data-reveal="1"><span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg></span><h3>EL tested pre and post lamination, flash tested before dispatch</h3></div>
+        <div class="feature card" data-reveal="2"><span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg></span><h3>ALMM-listed and BIS compliant</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="warrantyTitle">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Warranty</span>
+        <h2 id="warrantyTitle">Covered for Three Decades</h2>
+        <p>Backed by a warranty claim rate below 0.07% across the ACE range.</p>
+      </div>
+      <div class="warranty">
+        <div class="warranty__card card" data-reveal>
+          <div class="warranty__years grad-text">12<small>years</small></div>
+          <h3>Product warranty</h3>
+          <p class="muted">Covers materials and workmanship of the module.</p>
+          <div class="warranty__track" role="img" aria-label="12 of 30 years"><div class="warranty__fill warranty__fill--12"></div></div>
+          <div class="warranty__scale"><span>Year 0</span><span>15</span><span>30</span></div>
         </div>
-        <div class="specs-layout">
-          <div class="specs-image-col reveal reveal-delay-1">
-            <img src="/assets/ace-pro.jpg" alt="ACE Pro 580–605 Wp N-Type TOPCon solar module" width="1200" height="900" loading="lazy">
+        <div class="warranty__card card" data-reveal="2">
+          <div class="warranty__years grad-text">30<small>years</small></div>
+          <h3>Linear performance warranty</h3>
+          <p class="muted">Guaranteed output defined for every year of operation.</p>
+          <div class="warranty__track" role="img" aria-label="30 of 30 years"><div class="warranty__fill warranty__fill--sky"></div></div>
+          <div class="warranty__scale"><span>Year 0</span><span>15</span><span>30</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="certsTitle">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Certifications</span>
+        <h2 id="certsTitle">Tested and Listed</h2>
+      </div>
+    </div>
+    <!-- cert-strip:start (generated by scripts/build.js) -->
+    <div class="logo-strip" role="region" aria-label="Certifications: IEC 61215, IEC 61730, IEC 62804, IEC 61701, IEC 62716, IEC 61853, IS 14286 / BIS, ALMM, ISO 9001:2015, ISO 14001:2015, ISO 45001:2018, NABL">
+      <div class="logo-strip__track">
+        <span class="logo-strip__item">IEC 61215 <small>Design qualification</small></span>
+        <span class="logo-strip__item">IEC 61730 <small>Electrical safety</small></span>
+        <span class="logo-strip__item">IEC 62804 <small>PID resistance</small></span>
+        <span class="logo-strip__item">IEC 61701 <small>Salt mist</small></span>
+        <span class="logo-strip__item">IEC 62716 <small>Ammonia</small></span>
+        <span class="logo-strip__item">IEC 61853 <small>Energy rating</small></span>
+        <span class="logo-strip__item">IS 14286 / BIS <small>Indian standard</small></span>
+        <span class="logo-strip__item">ALMM <small>Govt. listed</small></span>
+        <span class="logo-strip__item">ISO 9001:2015 <small>Quality</small></span>
+        <span class="logo-strip__item">ISO 14001:2015 <small>Environment</small></span>
+        <span class="logo-strip__item">ISO 45001:2018 <small>Health &amp; safety</small></span>
+        <span class="logo-strip__item">NABL <small>Accredited lab</small></span>
+        <span class="logo-strip__item" aria-hidden="true">IEC 61215 <small>Design qualification</small></span>
+        <span class="logo-strip__item" aria-hidden="true">IEC 61730 <small>Electrical safety</small></span>
+        <span class="logo-strip__item" aria-hidden="true">IEC 62804 <small>PID resistance</small></span>
+        <span class="logo-strip__item" aria-hidden="true">IEC 61701 <small>Salt mist</small></span>
+        <span class="logo-strip__item" aria-hidden="true">IEC 62716 <small>Ammonia</small></span>
+        <span class="logo-strip__item" aria-hidden="true">IEC 61853 <small>Energy rating</small></span>
+        <span class="logo-strip__item" aria-hidden="true">IS 14286 / BIS <small>Indian standard</small></span>
+        <span class="logo-strip__item" aria-hidden="true">ALMM <small>Govt. listed</small></span>
+        <span class="logo-strip__item" aria-hidden="true">ISO 9001:2015 <small>Quality</small></span>
+        <span class="logo-strip__item" aria-hidden="true">ISO 14001:2015 <small>Environment</small></span>
+        <span class="logo-strip__item" aria-hidden="true">ISO 45001:2018 <small>Health &amp; safety</small></span>
+        <span class="logo-strip__item" aria-hidden="true">NABL <small>Accredited lab</small></span>
+      </div>
+    </div>
+    <!-- cert-strip:end -->
+  </section>
+
+  <section class="section" aria-labelledby="othersTitle">
+    <div class="container">
+      <div class="section-head section-head--split" data-reveal>
+        <div>
+          <span class="eyebrow">ACE Series</span>
+          <h2 id="othersTitle">Other Products in the ACE Series</h2>
+        </div>
+        <div class="slider-nav" data-slider="otherProducts">
+          <button class="icon-btn" type="button" data-prev aria-label="Previous products"><svg class="icon icon-prev" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></button>
+          <button class="icon-btn" type="button" data-next aria-label="Next products"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="slider" id="otherProducts">
+        <article class="product-card card" data-reveal="0">
+          <div class="product-card__media">
+            <span class="pill pill--perc">Mono PERC</span>
+            <img src="/assets/Panel.webp" alt="ACE 540–555 Wp Mono PERC solar module" width="870" height="1730" loading="lazy">
           </div>
-          <div class="specs-table-col reveal reveal-delay-2">
-            <table class="specs-table">
-              <thead><tr><th scope="col">Parameter</th><th scope="col">Value</th></tr></thead>
-              <tbody>
-                <tr><td>Power Range</td><td>580–605 Wp</td></tr>
-                <tr><td>Technology</td><td>N-Type TOPCon</td></tr>
-                <tr><td>Cell Count</td><td>144 half-cut cells</td></tr>
-                <tr><td>Max Module Efficiency</td><td>See datasheet</td></tr>
-                <tr><td>Dimensions</td><td>2278 × 1134 × 30 mm</td></tr>
-                <tr><td>Weight</td><td>32.5 kg</td></tr>
-                <tr><td>Product Warranty</td><td>12-year product warranty</td></tr>
-                <tr><td>Performance Warranty</td><td>30-year linear performance warranty</td></tr>
-                <tr><td>Bifaciality</td><td>80 ± 5%</td></tr>
-                <tr><td>Temperature Coefficient of Pmax</td><td>-0.29%/°C</td></tr>
-                <tr><td>Maximum System Voltage</td><td>1500 VDC</td></tr>
-              </tbody>
-            </table>
-            <p style="margin-top:1.25rem;"><a href="/datasheets/ace-pro-580-605.pdf" class="btn btn-primary" download>Download Datasheet (PDF)</a></p>
+          <div class="product-card__body">
+            <h3 class="product-card__name"><a href="/products/ace-540-555">ACE</a><span class="product-card__range">540–555 Wp</span></h3>
+            <ul class="product-badges" aria-label="Key specifications">
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-cells"/></svg>144 half-cut</li>
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-bolt"/></svg>555 Wp max</li>
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-gauge"/></svg>21.56% eff.</li>
+            </ul>
+            <div class="product-card__actions">
+              <a class="btn-link" href="/products/ace-540-555">View Details<span class="sr-only">: ACE 540–555 Wp</span></a>
+              <a class="icon-btn" href="/datasheets/ace-540-555.pdf" download aria-label="Download ACE 540–555 Wp datasheet (PDF)"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-download"/></svg></a>
+            </div>
           </div>
+        </article>
+        <article class="product-card card" data-reveal="1">
+          <div class="product-card__media">
+            <span class="pill pill--perc">Mono PERC</span>
+            <img src="/assets/Panel.webp" alt="ACE 580–600 Wp Mono PERC solar module" width="870" height="1730" loading="lazy">
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name"><a href="/products/ace-580-600">ACE</a><span class="product-card__range">580–600 Wp</span></h3>
+            <ul class="product-badges" aria-label="Key specifications">
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-cells"/></svg>156 half-cut</li>
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-bolt"/></svg>600 Wp max</li>
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-gauge"/></svg>21.48% eff.</li>
+            </ul>
+            <div class="product-card__actions">
+              <a class="btn-link" href="/products/ace-580-600">View Details<span class="sr-only">: ACE 580–600 Wp</span></a>
+              <a class="icon-btn" href="/datasheets/ace-580-600.pdf" download aria-label="Download ACE 580–600 Wp datasheet (PDF)"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-download"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="product-card card" data-reveal="2">
+          <div class="product-card__media">
+            <span class="pill pill--topcon">N-Type TOPCon</span>
+            <img src="/assets/Panel.webp" alt="ACE MAX 610–625 Wp N-Type TOPCon solar module" width="870" height="1730" loading="lazy">
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name"><a href="/products/ace-max-610-625">ACE MAX</a><span class="product-card__range">610–625 Wp</span></h3>
+            <ul class="product-badges" aria-label="Key specifications">
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-cells"/></svg>132 half-cut</li>
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-bolt"/></svg>625 Wp max</li>
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-gauge"/></svg>23.14% eff.</li>
+            </ul>
+            <div class="product-card__actions">
+              <a class="btn-link" href="/products/ace-max-610-625">View Details<span class="sr-only">: ACE MAX 610–625 Wp</span></a>
+              <a class="icon-btn" href="/datasheets/ace-max-610-625.pdf" download aria-label="Download ACE MAX 610–625 Wp datasheet (PDF)"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-download"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="product-card card" data-reveal="3">
+          <div class="product-card__media">
+            <span class="pill pill--topcon">N-Type TOPCon</span>
+            <img src="/assets/Panel.webp" alt="ACE MAX 615–650 Wp N-Type TOPCon solar module" width="870" height="1730" loading="lazy">
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name"><a href="/products/ace-max-615-650">ACE MAX</a><span class="product-card__range">615–650 Wp</span></h3>
+            <ul class="product-badges" aria-label="Key specifications">
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-cells"/></svg>132 half-cut</li>
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-bolt"/></svg>650 Wp max</li>
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-gauge"/></svg>24.06% eff.</li>
+            </ul>
+            <div class="product-card__actions">
+              <a class="btn-link" href="/products/ace-max-615-650">View Details<span class="sr-only">: ACE MAX 615–650 Wp</span></a>
+              <a class="icon-btn" href="/datasheets/ace-max-615-650.pdf" download aria-label="Download ACE MAX 615–650 Wp datasheet (PDF)"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-download"/></svg></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- cta-band:start (generated by scripts/build.js from partials/cta-band.html) -->
+  <section class="cta-band" aria-labelledby="ctaBandTitle">
+    <div class="container">
+      <div class="cta-band__inner dark" data-reveal>
+        <span class="eyebrow">Start Your Project</span>
+        <h2 id="ctaBandTitle">Let's Build the Solar Standard. Together.</h2>
+        <p>Share your capacity, location and timeline. We reply with the right ACE module, datasheets and a quote.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" type="button" data-quote>Get a Quote</button>
+          <a class="btn-secondary" href="/contact">Contact Us</a>
         </div>
       </div>
-    </section>
-
-    <section class="warranty-section" id="product-features" aria-labelledby="features-heading">
-      <div class="warranty-inner">
-        <div class="section-header reveal">
-          <span class="section-kicker">Key Features</span>
-          <h2 class="section-heading" id="features-heading">What You Get With ACE Pro</h2>
-        </div>
-        <div class="warranty-cards reveal">
-          <div class="warranty-card"><h3>N-Type TOPCon with 80 ± 5% bifaciality</h3></div>
-          <div class="warranty-card"><h3>Temperature coefficient of Pmax at -0.29%/°C</h3></div>
-          <div class="warranty-card"><h3>Maximum system voltage of 1500 VDC</h3></div>
-          <div class="warranty-card"><h3>Rated for 5400 Pa snow and 2400 Pa wind load</h3></div>
-          <div class="warranty-card"><h3>EL tested pre and post lamination, flash tested before dispatch</h3></div>
-          <div class="warranty-card"><h3>ALMM-listed and BIS compliant</h3></div>
-        </div>
-        <div class="section-header reveal" style="margin-top:3rem;">
-          <span class="section-kicker">Certifications</span>
-          <h3 style="margin:0.75rem 0;">Product</h3>
-          <div><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">IS 14286</span><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">IEC 61215</span><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">IEC 61730</span><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">IEC 62804</span><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">IEC 61853</span><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">IEC 61701</span><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">IEC 62716</span></div>
-          <h3 style="margin:0.75rem 0;">Management</h3>
-          <div><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">ISO 9001:2015</span><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">ISO 14001:2015</span><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">ISO 45001:2018</span></div>
-          <h3 style="margin:0.75rem 0;">Compliance</h3>
-          <div><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">ALMM</span><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">BIS</span><span class="product-tag" style="margin:0 0.4rem 0.5rem 0;">PID</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta-band" id="product-cta" aria-labelledby="cta-heading">
-      <div class="cta-band-bg" aria-hidden="true"></div>
-      <div class="cta-band-scrim" aria-hidden="true"></div>
-      <div class="cta-band-inner reveal">
-        <span class="section-kicker">Ready to Ship</span>
-        <h2 id="cta-heading">Specify ACE Pro 580–605 Wp for Your Project</h2>
-        <p class="cta-band-body">Every module is flash tested against rated power and EL tested pre and post lamination at our facility near western-India seaports, then shipped at 720 modules per 40 ft container.</p>
-        <p class="cta-band-body">Up to 605 Wp from 144 half-cut N-Type TOPCon cells, 80 ± 5% bifaciality, a -0.29%/°C temperature coefficient and a 1500 VDC system voltage rating.</p>
-        <div class="cta-band-actions">
-          <a href="/datasheets/ace-pro-580-605.pdf" class="btn btn-primary-white" download>Download Datasheet</a>
-          <a href="/contact#contact-form-section" class="btn btn-ghost-white">Request a Quote</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    (function () {
-      var els = document.querySelectorAll('.reveal');
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!('IntersectionObserver' in window) || reduce) { els.forEach(function (el) { el.classList.add('in'); }); return; }
-      var obs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
-      }, { threshold: 0.12 });
-      els.forEach(function (el) { obs.observe(el); });
-    })();
-  </script>
+    </div>
+  </section>
+  <!-- cta-band:end -->
+</main>
 
 <!-- lpb-footer:start — edit partials/footer.html, not this block -->
-<footer id="footer">
-  <style>
-    #footer {
-      background: #0d1a36;
-      color: rgba(255,255,255,0.78);
-      font-family: var(--font-body, 'inter', system-ui, sans-serif);
-      padding: 4rem 2rem 1.5rem;
-      margin-top: 0;
-    }
-    #footer .footer-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-    }
-    #footer .footer-top {
-      display: grid;
-      grid-template-columns: 1.6fr repeat(3, 1fr);
-      gap: 3rem 2rem;
-      padding-bottom: 3rem;
-      border-bottom: 1px solid rgba(255,255,255,0.10);
-    }
-    #footer .footer-brand-col {}
-    #footer .footer-logo-slot {
-      margin-bottom: 1rem;
-      display: block;
-    }
-    #footer .footer-tagline {
-      font-size: 0.875rem;
-      line-height: 1.65;
-      color: rgba(255,255,255,0.60);
-      max-width: 280px;
-      margin: 0 0 1.4rem;
-    }
-    #footer .footer-contact-block {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-    #footer .footer-contact-item {
-      font-size: 0.84rem;
-      color: rgba(255,255,255,0.65);
-      display: flex;
-      align-items: flex-start;
-      gap: 0.5rem;
-    }
-    #footer .footer-contact-item a {
-      color: rgba(255,255,255,0.65);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-    #footer .footer-contact-item a:hover {
-      color: var(--brand-accent-2, #ff7a00);
-    }
-    #footer .footer-contact-icon {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-      margin-top: 2px;
-      opacity: 0.55;
-      fill: currentColor;
-    }
-    #footer .footer-col-heading {
-      font-family: var(--font-display, 'sora', system-ui, sans-serif);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.40);
-      margin: 0 0 1.1rem;
-    }
-    #footer .footer-col-links {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-    #footer .footer-col-links li a {
-      font-size: 0.875rem;
-      color: rgba(255,255,255,0.68);
-      text-decoration: none;
-      transition: color 0.2s ease;
-      line-height: 1.4;
-    }
-    #footer .footer-col-links li a:hover {
-      color: #fff;
-    }
-    #footer .footer-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      padding-top: 1.5rem;
-      font-size: 0.78rem;
-      color: rgba(255,255,255,0.35);
-    }
-    #footer .footer-bottom-left {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    #footer .footer-accent-rule {
-      display: block;
-      width: 32px;
-      height: 2px;
-      background: var(--brand-accent, #0a3fa8);
-      border-radius: 2px;
-      margin-bottom: 1.2rem;
-    }
-    @media (max-width: 900px) {
-      #footer .footer-top {
-        grid-template-columns: 1fr 1fr;
-        gap: 2.5rem 1.5rem;
-      }
-    }
-    @media (max-width: 560px) {
-      #footer .footer-top {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-      #footer .footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-  </style>
-
-  <div class="footer-inner">
-    <div class="footer-top">
-      <!-- Brand col -->
-      <div class="footer-brand-col">
-        <span class="footer-logo-slot"><img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/skkytop.webp" alt="Skkytop logo" style="max-height:32px;width:auto;object-fit:contain;display:block" loading="lazy"></span>
-        <p class="footer-tagline">Premium solar AC products engineered for Indian industry. Reliable, efficient, and built for the demands of EPC and commercial scale.</p>
-        <div class="footer-contact-block">
-          <span class="footer-contact-item">
-            <svg class="footer-contact-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm6 5.72L3.37 4h9.26L8 7.72zM3 6.41V12h10V6.41L8.55 9.8a1 1 0 0 1-1.1 0L3 6.41z"/></svg>
-            <a href="mailto:rahul@skkytop.com">rahul@skkytop.com</a>
-          </span>
-          <span class="footer-contact-item">
-            <svg class="footer-contact-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a5 5 0 1 1 0 10A5 5 0 0 1 8 1zM1.5 15c0-2.485 2.91-4.5 6.5-4.5s6.5 2.015 6.5 4.5H1.5z"/></svg>
-            Western India, near major seaports
-          </span>
+<footer class="site-footer dark">
+  <div class="sf-inner">
+    <div class="sf-grid">
+      <div class="sf-brand">
+        <a href="/" class="sf-logo" aria-label="Skkytop home">
+          <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/skkytop.webp" alt="Skkytop" width="160" height="40" loading="lazy">
+        </a>
+        <p>Solar modules built for tomorrow's energy benchmarks. Made in India, made for the world.</p>
+        <!-- TODO: replace # with the real social profile URLs -->
+        <div class="sf-social">
+          <a href="#" aria-label="Skkytop on LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-linkedin"/></svg></a>
+          <a href="#" aria-label="Skkytop on Instagram"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-instagram"/></svg></a>
+          <a href="#" aria-label="Skkytop on YouTube"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-youtube"/></svg></a>
+          <a href="#" aria-label="Skkytop on X"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-x"/></svg></a>
         </div>
       </div>
-
-      <!-- Products col -->
-      <div>
-        <span class="footer-accent-rule" aria-hidden="true"></span>
-        <p class="footer-col-heading">Products</p>
-        <ul class="footer-col-links" role="list">
-          <li><a href="/products">All Products</a></li>
-          <li><a href="/products/ace-540-555">ACE 540&ndash;555 Wp</a></li>
-          <li><a href="/products/ace-580-600">ACE 580&ndash;600 Wp</a></li>
-          <li><a href="/products/ace-pro-580-605">ACE Pro 580&ndash;605 Wp</a></li>
-          <li><a href="/products/ace-max-610-625">ACE MAX 610&ndash;625 Wp</a></li>
-          <li><a href="/products/ace-max-615-650">ACE MAX 615&ndash;650 Wp</a></li>
+      <nav aria-labelledby="sfQuick">
+        <h2 id="sfQuick">Quick Links</h2>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/manufacturing">Manufacturing &amp; Quality</a></li>
           <li><a href="/epc-solutions">EPC Solutions</a></li>
-        </ul>
-      </div>
-
-      <!-- Sectors col -->
-      <div>
-        <span class="footer-accent-rule" aria-hidden="true"></span>
-        <p class="footer-col-heading">Sectors</p>
-        <ul class="footer-col-links" role="list">
-          <li><a href="/sectors-industries-msme">Industries &amp; MSME</a></li>
-          <li><a href="/sectors-epc-developers">EPC &amp; Developers</a></li>
-          <li><a href="/sectors-government">Government</a></li>
-          <li><a href="/sectors#export-markets">Export Markets</a></li>
-        </ul>
-      </div>
-
-      <!-- Company col -->
-      <div>
-        <span class="footer-accent-rule" aria-hidden="true"></span>
-        <p class="footer-col-heading">Company</p>
-        <ul class="footer-col-links" role="list">
-          <li><a href="/manufacturing">Manufacturing</a></li>
-          <li><a href="/about">About Us</a></li>
+          <li><a href="/sectors">Sectors</a></li>
           <li><a href="/insights">Insights</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="sfProducts">
+        <h2 id="sfProducts">ACE Series</h2>
+        <ul>
+          <!-- footer-products:start (generated by scripts/build.js from data/products.json) -->
+          <li><a href="/products/ace-540-555">ACE 540–555 Wp</a></li>
+          <li><a href="/products/ace-580-600">ACE 580–600 Wp</a></li>
+          <li><a href="/products/ace-pro-580-605">ACE Pro 580–605 Wp</a></li>
+          <li><a href="/products/ace-max-610-625">ACE MAX 610–625 Wp</a></li>
+          <li><a href="/products/ace-max-615-650">ACE MAX 615–650 Wp</a></li>
+          <!-- footer-products:end -->
+          <li><a href="/products#downloads">Download Datasheets</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Contact</h2>
+        <ul class="sf-contact">
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-pin"/></svg><span>Skkytop Rise Pvt. Ltd.<br>Western India, near major seaports</span></li>
+          <!-- TODO: replace placeholder phone number -->
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg><a href="tel:+910000000000">+91 00000 00000</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-mail"/></svg><a href="mailto:rahul@skkytop.com">rahul@skkytop.com</a></li>
         </ul>
       </div>
     </div>
-
-    <div class="footer-bottom">
-      <div class="footer-bottom-left">
-        <span>&copy; <span id="footerYear"></span> SKKYTOP. All rights reserved.</span>
-        <span style="color:rgba(255,255,255,0.18)">|</span>
-        <span>Imagery on this site may include AI-generated visuals for illustrative purposes.</span>
-      </div>
-      <span>Made in India</span>
+    <div class="sf-certs" aria-label="Certifications">
+      <span>IEC 61215</span><span>IEC 61730</span><span>IS 14286 / BIS</span><span>ALMM</span><span>ISO 9001:2015</span><span>ISO 14001:2015</span><span>ISO 45001:2018</span><span>NABL Lab</span>
+    </div>
+    <div class="sf-bottom">
+      <span>&copy; <span data-year>2026</span> Skkytop Rise Pvt. Ltd. All rights reserved.</span>
+      <span>Made in India. Made for the World.</span>
     </div>
   </div>
-
-  <script>
-    (function () {
-      try {
-        var el = document.getElementById('footerYear');
-        if (el) el.textContent = new Date().getFullYear();
-      } catch (e) {}
-    })();
-  </script>
 </footer>
+
+<dialog class="quote-modal" id="quoteModal" aria-labelledby="quoteTitle" aria-describedby="quoteDesc">
+  <div class="qm-scroll">
+    <div class="qm-head">
+      <div>
+        <span class="qm-eyebrow">Get a Quote</span>
+        <h2 id="quoteTitle">Tell us about your project</h2>
+        <p id="quoteDesc">We reply with a module recommendation, datasheets and pricing.</p>
+      </div>
+      <button class="qm-close" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-close"/></svg></button>
+    </div>
+    <form class="form-grid">
+      <div class="field"><label for="q-name">Name *</label><input id="q-name" name="name" required autocomplete="name"></div>
+      <div class="field"><label for="q-company">Company</label><input id="q-company" name="company" autocomplete="organization"></div>
+      <div class="field"><label for="q-email">Email *</label><input id="q-email" name="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="q-product">Product of interest</label>
+        <select id="q-product" name="product">
+          <!-- quote-products:start (generated by scripts/build.js from data/products.json) -->
+          <option value="ace-540-555">ACE 540–555 Wp</option>
+          <option value="ace-580-600">ACE 580–600 Wp</option>
+          <option value="ace-pro-580-605">ACE Pro 580–605 Wp</option>
+          <option value="ace-max-610-625">ACE MAX 610–625 Wp</option>
+          <option value="ace-max-615-650">ACE MAX 615–650 Wp</option>
+          <!-- quote-products:end -->
+          <option value="" selected>Not sure</option>
+        </select>
+      </div>
+      <div class="field"><label for="q-quantity">Quantity / project size</label><input id="q-quantity" name="quantity" placeholder="e.g. 5 MW or 2,000 modules"></div>
+      <div class="field full"><label for="q-location">Delivery location</label><input id="q-location" name="location" placeholder="City, state or country" autocomplete="country-name"></div>
+      <div class="field full"><label for="q-message">Message</label><textarea id="q-message" name="message" placeholder="Application, timeline and any certification requirements"></textarea></div>
+      <div class="form-actions full">
+        <button class="btn-primary" type="submit">Send Request</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<script src="/assets/js/main.js" defer></script>
 <!-- lpb-footer:end -->
 </body>
 </html>
