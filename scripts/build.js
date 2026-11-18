@@ -20,7 +20,14 @@ const indent = (s, n) => s.split('\n').map((l) => (l ? ' '.repeat(n) + l : l)).j
 
 const { common, products } = JSON.parse(read('data/products.json'));
 const downloads = JSON.parse(read('data/downloads.json')); // single source for every PDF link
-const PANEL = '/assets/Panel.webp'; // one module render shared by all five products
+const PANEL = '/assets/Panel.webp'; // default module render; a product's "image" overrides it
+const img = (p) => p.image || PANEL;
+// "2278 × 1134 × 30 mm" -> [2278, 1134, 30] (length, width, thickness) for the 3D viewer
+const dims = (p) => {
+  const n = (p.dimensions.match(/\d+(?:\.\d+)?/g) || []).map(Number);
+  if (n.length !== 3) throw new Error(`data/products.json: ${p.slug} dimensions must be "L × W × T mm"`);
+  return n;
+};
 const fullName = (p) => `${p.name} ${p.range}`;
 const url = (p) => `/products/${p.slug}`;
 const datasheetItem = (p) => {
@@ -48,7 +55,7 @@ const card = (p, i = 0) => {
   return `<article class="product-card card" data-reveal="${i % 4}">
   <div class="product-card__media">
     ${pill(p)}
-    <img src="${PANEL}" alt="${esc(fullName(p))} ${esc(p.technology)} solar module" width="870" height="1730" loading="lazy">
+    <img src="${esc(img(p))}" alt="${esc(fullName(p))} ${esc(p.technology)} solar module" width="870" height="1730" loading="lazy">
   </div>
   <div class="product-card__body">
     <h3 class="product-card__name"><a href="${url(p)}">${esc(p.name)}</a><span class="product-card__range">${esc(p.range)}</span></h3>
@@ -267,7 +274,7 @@ for (const p of products) {
     title: p.title,
     description: `${p.summary} ${common.productWarranty} and ${common.performanceWarranty}. Download the datasheet.`,
     canonical: url(p),
-    image: PANEL,
+    image: img(p),
     body: `  <section class="product-hero dark" aria-labelledby="pageTitle">
     <div class="container product-hero__grid">
       <div>
@@ -283,8 +290,9 @@ ${quick.map(([ic, label, value]) => `          <div class="quick-spec">${icon(ic
           <a class="btn-secondary" ${pdfAttrs(datasheetItem(p))}>Download Datasheet</a>
         </div>
       </div>
-      <div class="product-hero__media">
-        <img src="${PANEL}" alt="${esc(fullName(p))} ${esc(p.technology)} solar module" width="870" height="1730" fetchpriority="high">
+      <div class="product-hero__media" data-panel3d="${dims(p).join(',')}" data-image="${esc(img(p))}">
+        <img class="p3d-poster" src="${esc(img(p))}" alt="${esc(fullName(p))} ${esc(p.technology)} solar module" width="870" height="1730" fetchpriority="high">
+        <p class="p3d-hint" aria-hidden="true">${icon('rotate')}Drag to rotate 360°</p>
       </div>
     </div>
   </section>
@@ -367,7 +375,8 @@ ${p.features.map((f, i) => `        <div class="feature card" data-reveal="${i %
 ${indent(others.map(card).join('\n'), 8)}
       </div>
     </div>
-  </section>`,
+  </section>
+  <script type="module" src="/assets/js/panel-3d.js"></script>`,
   }));
 }
 
@@ -385,7 +394,7 @@ const stampFile = (file, blocks) => {
   write(file, html);
 };
 const linkList = products.map((p) => `<li><a href="${url(p)}">${esc(fullName(p))}</a></li>`).join('\n');
-const navList = products.map((p) => `<li><a href="${url(p)}"><img src="${PANEL}" alt="" width="26" height="52" loading="lazy"><span><strong>${esc(p.name)}</strong><small>${esc(p.range)}</small></span></a></li>`).join('\n');
+const navList = products.map((p) => `<li><a href="${url(p)}"><img src="${esc(img(p))}" alt="" width="26" height="52" loading="lazy"><span><strong>${esc(p.name)}</strong><small>${esc(p.range)}</small></span></a></li>`).join('\n');
 // Inline sprite: an external /assets/icons.svg#id <use> fails from file://, sub-folder hosting
 // and servers that send the wrong SVG content type. Inlined, every <use href="#i-…"> resolves.
 const sprite = read('assets/icons.svg')

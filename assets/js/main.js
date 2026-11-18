@@ -185,6 +185,28 @@
     });
   });
 
+  /* ---------- product cards: 3D tilt + shine follow the mouse (CSS reads --rx/--ry/--mx/--my) ---------- */
+  if (!reduceMotion) {
+    document.querySelectorAll('.product-card__media').forEach(function (media) {
+      var card = media.closest('.product-card');
+      card.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        var r = media.getBoundingClientRect();
+        var x = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1); // 0..1 across the image area
+        var y = Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1);
+        media.classList.add('is-tilting');
+        media.style.setProperty('--ry', ((x - 0.5) * 24).toFixed(2) + 'deg'); // max ±12°
+        media.style.setProperty('--rx', ((0.5 - y) * 24).toFixed(2) + 'deg');
+        media.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+        media.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      });
+      card.addEventListener('pointerleave', function () {
+        media.classList.remove('is-tilting'); // back to the slow transition for a smooth return
+        ['--rx', '--ry', '--mx', '--my'].forEach(function (p) { media.style.removeProperty(p); });
+      });
+    });
+  }
+
   /* ---------- slider arrows ---------- */
   document.querySelectorAll('[data-slider]').forEach(function (nav) {
     var track = document.getElementById(nav.getAttribute('data-slider'));
