@@ -19,15 +19,23 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const indent = (s, n) => s.split('\n').map((l) => (l ? ' '.repeat(n) + l : l)).join('\n');
 
 const { common, products } = JSON.parse(read('data/products.json'));
+const downloads = JSON.parse(read('data/downloads.json')); // single source for every PDF link
 const PANEL = '/assets/Panel.webp'; // one module render shared by all five products
 const fullName = (p) => `${p.name} ${p.range}`;
 const url = (p) => `/products/${p.slug}`;
-const datasheet = (p) => `/datasheets/${p.slug}.pdf`;
+const datasheetItem = (p) => {
+  const d = downloads.find((x) => x.product === p.slug);
+  if (!d) throw new Error(`data/downloads.json: no datasheet with "product": "${p.slug}"`);
+  return d;
+};
+// empty pdf -> href="#" + data-pdf="", which main.js turns into a "coming soon" toast
+const pdfAttrs = (d) => (d.pdf ? `href="${esc(d.pdf)}" download` : 'href="#" data-pdf=""');
 const maxWp = (p) => p.range.split('–').pop().replace(' Wp', '');
 const isPerc = (p) => /PERC/i.test(p.technology);
 const extra = (p, key) => (p.extraSpecs.find(([k]) => k === key) || [])[1];
 
-const icon = (name, cls = 'icon') => `<svg class="${cls}" aria-hidden="true"><use href="/assets/icons.svg#i-${name}"/></svg>`;
+// icons reference the sprite inlined into every page by the header partial (see icon-sprite below)
+const icon = (name, cls = 'icon') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const pill = (p) => `<span class="pill ${isPerc(p) ? 'pill--perc' : 'pill--topcon'}">${esc(p.technology)}</span>`;
 // third badge: efficiency, or bifaciality where no efficiency figure is published (ACE Pro)
 const effBadge = (p) => (p.efficiency
@@ -51,7 +59,7 @@ const card = (p, i = 0) => {
     </ul>
     <div class="product-card__actions">
       <a class="btn-link" href="${url(p)}">View Details<span class="sr-only">: ${esc(fullName(p))}</span></a>
-      <a class="icon-btn" href="${datasheet(p)}" download aria-label="Download ${esc(fullName(p))} datasheet (PDF)">${icon('download')}</a>
+      <a class="icon-btn" ${pdfAttrs(datasheetItem(p))} aria-label="Download ${esc(fullName(p))} datasheet (PDF)">${icon('download')}</a>
     </div>
   </div>
 </article>`;
@@ -109,14 +117,27 @@ ${body}
 `;
 const breadcrumb = (items) => `<nav class="breadcrumb" aria-label="Breadcrumb"><ol>${items.map(([label, href]) => (href ? `<li><a href="${href}">${esc(label)}</a></li>` : `<li aria-current="page">${esc(label)}</li>`)).join('')}</ol></nav>`;
 
-// ---------- datasheet download list (/products, /insights) ----------
-const downloadList = `<ul class="downloads">
-${products.map((p, i) => `  <li data-reveal="${i % 4}"><a class="download card" href="${datasheet(p)}" download>
-    <span class="download__icon">${icon('download')}</span>
-    <span class="download__text"><strong>${esc(fullName(p))}</strong><span>${esc(p.technology)} datasheet, PDF</span></span>
-    ${icon('arrow')}
-  </a></li>`).join('\n')}
-</ul>`;
+// ---------- download card (/downloads, /products, /insights) ----------
+const downloadCard = (d, i = 0) => `<article class="dl-card card" data-type="${esc(d.type)}" data-reveal="${i % 4}">
+  <div class="dl-card__thumb" aria-hidden="true">
+    ${d.thumbnail ? `<img src="${esc(d.thumbnail)}" alt="" loading="lazy">` : ''}
+    <span class="dl-card__pdf">${icon('file')}</span>
+    <span class="dl-card__name">${esc(d.title)}</span>
+  </div>
+  <div class="dl-card__body">
+    <h3 class="dl-card__title">${esc(d.title)}</h3>
+    <p class="dl-card__meta">${esc(d.type)} · PDF</p>
+    <div class="dl-card__actions">
+      <a class="btn-secondary" ${pdfAttrs(d)}>${icon('download')}Download<span class="sr-only">: ${esc(d.title)}</span></a>
+      ${d.pdf ? '' : '<span class="dl-card__soon">Coming soon</span>'}
+    </div>
+  </div>
+</article>`;
+const datasheets = downloads.filter((d) => d.type === 'Datasheet');
+const downloadList = `<div class="dl-grid">
+${indent(datasheets.map(downloadCard).join('\n'), 2)}
+</div>
+<div class="section-actions"><a class="btn-link" href="/downloads">View all downloads</a></div>`;
 
 // ---------- /products ----------
 const compareRows = [
@@ -189,6 +210,40 @@ ${indent(downloadList, 6)}
   </section>`,
 }));
 
+// ---------- /downloads ----------
+const TABS = [['all', 'All'], ['Datasheet', 'Datasheets'], ['Certificate', 'Certificates']];
+write('downloads.html', shell({
+  title: 'Downloads: Datasheets & Certificates | Skkytop Rise Pvt. Ltd.',
+  description: 'Download technical datasheets and certifications (BIS, IEC, ALMM, ISO) for the Skkytop ACE Series solar modules.',
+  canonical: '/downloads',
+  image: '/assets/mfg-flash-testing.jpg',
+  body: `  <section class="page-hero dark" aria-labelledby="pageTitle">
+    <div class="page-hero__media" aria-hidden="true"><img src="/assets/mfg-flash-testing.jpg" alt=""></div>
+    <div class="container">
+      ${breadcrumb([['Home', '/'], ['Downloads']])}
+      <span class="eyebrow">Download Center</span>
+      <h1 id="pageTitle">Datasheets &amp; Certificates</h1>
+      <p class="page-hero__intro">Technical datasheets and certifications for the Skkytop ACE Series.</p>
+    </div>
+  </section>
+
+  <nav class="tabbar" aria-label="Filter downloads">
+    <div class="container">
+      <ul>
+${TABS.map(([v, label], i) => `        <li><button type="button" data-filter="${v}" aria-pressed="${i === 0}">${label}</button></li>`).join('\n')}
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section section--soft" aria-label="Files">
+    <div class="container">
+      <div class="dl-grid" id="downloadGrid">
+${indent(downloads.map(downloadCard).join('\n'), 8)}
+      </div>
+    </div>
+  </section>`,
+}));
+
 // ---------- /products/<slug> ----------
 const SPEC_ICONS = {
   'Power Range': 'bolt', Technology: 'sun', 'Cell Count': 'cells', 'Max Module Efficiency': 'gauge',
@@ -225,7 +280,7 @@ ${quick.map(([ic, label, value]) => `          <div class="quick-spec">${icon(ic
         </div>
         <div class="hero-actions">
           <button class="btn-primary" type="button" data-quote="${p.slug}">Get a Quote</button>
-          <a class="btn-secondary" href="${datasheet(p)}" download>Download Datasheet</a>
+          <a class="btn-secondary" ${pdfAttrs(datasheetItem(p))}>Download Datasheet</a>
         </div>
       </div>
       <div class="product-hero__media">
@@ -330,7 +385,15 @@ const stampFile = (file, blocks) => {
   write(file, html);
 };
 const linkList = products.map((p) => `<li><a href="${url(p)}">${esc(fullName(p))}</a></li>`).join('\n');
-stampFile('partials/header.html', [['nav-products', linkList]]);
+const navList = products.map((p) => `<li><a href="${url(p)}"><img src="${PANEL}" alt="" width="26" height="52" loading="lazy"><span><strong>${esc(p.name)}</strong><small>${esc(p.range)}</small></span></a></li>`).join('\n');
+// Inline sprite: an external /assets/icons.svg#id <use> fails from file://, sub-folder hosting
+// and servers that send the wrong SVG content type. Inlined, every <use href="#i-…"> resolves.
+const sprite = read('assets/icons.svg')
+  .replace(/<!--[\s\S]*?-->\s*/g, '')
+  .replace('<svg xmlns="http://www.w3.org/2000/svg">', '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">')
+  .trim();
+if (!sprite.includes('aria-hidden')) throw new Error('assets/icons.svg: unexpected root <svg> tag');
+stampFile('partials/header.html', [['icon-sprite', sprite], ['nav-products', navList]]);
 stampFile('partials/footer.html', [
   ['footer-products', linkList],
   ['quote-products', products.map((p) => `<option value="${p.slug}">${esc(fullName(p))}</option>`).join('\n')],
@@ -386,7 +449,7 @@ for (const f of pages) {
     if (!exists(href)) broken.add(`${href}  (in ${f})`);
   }
 }
-console.log(`Built products.html + ${products.length} product pages; stamped ${stamped} pages.`);
+console.log(`Built products.html, downloads.html + ${products.length} product pages; stamped ${stamped} pages.`);
 if (broken.size) {
   console.error(`Broken internal links:\n  ${[...broken].join('\n  ')}`);
   process.exit(1);

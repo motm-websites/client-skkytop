@@ -1,4 +1,4 @@
-/* Skkytop site script: header, mobile menu, quote modal, scroll reveal, count-up, sliders.
+/* Skkytop site script: quote modal, downloads, scroll reveal, count-up, sliders (header: header.js).
    Loaded on every page from partials/footer.html. Kept in its own scope because
    older pages declare globals such as PROJECT_ID. */
 (function () {
@@ -7,42 +7,7 @@
   var PROJECT = 'skkytop';
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- header: scrolled state, mobile menu, submenu ---------- */
-  var header = document.getElementById('siteHeader');
-  if (header) {
-    var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 24); };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-
-    var toggle = header.querySelector('.sh-toggle');
-    var setMenu = function (open) {
-      header.classList.toggle('is-open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.querySelector('.sr-only').textContent = open ? 'Close menu' : 'Open menu';
-      document.documentElement.style.overflow = open ? 'hidden' : '';
-    };
-    toggle.addEventListener('click', function () { setMenu(!header.classList.contains('is-open')); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && header.classList.contains('is-open')) { setMenu(false); toggle.focus(); }
-    });
-    header.querySelectorAll('.sh-nav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
-
-    header.querySelectorAll('.sh-sub-toggle').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var li = btn.closest('.sh-has-sub');
-        var open = !li.classList.contains('is-open');
-        li.classList.toggle('is-open', open);
-        btn.setAttribute('aria-expanded', String(open));
-      });
-    });
-
-    // mark the current page in the menu
-    var path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
-    header.querySelectorAll('.sh-menu a[href]').forEach(function (a) {
-      var href = a.getAttribute('href').replace(/\/$/, '') || '/';
-      if (href === path) a.setAttribute('aria-current', 'page');
-    });
-  }
+  /* header behaviour lives in header.js */
 
   /* ---------- Get a Quote modal ---------- */
   var modal = document.getElementById('quoteModal');
@@ -55,8 +20,6 @@
       var trigger = e.target.closest('[data-quote]');
       if (!trigger) return;
       e.preventDefault();
-      if (header) header.classList.remove('is-open');
-      document.documentElement.style.overflow = '';
       var slug = trigger.getAttribute('data-quote');
       if (slug && productSelect.querySelector('option[value="' + slug + '"]')) productSelect.value = slug;
       status.textContent = '';
@@ -192,6 +155,35 @@
   }
 
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  /* ---------- downloads: PDFs not uploaded yet (data-pdf="") show a toast ---------- */
+  var toast, toastTimer;
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-pdf=""]')) return;
+    e.preventDefault();
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.setAttribute('role', 'status');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = 'This file will be available soon. Request it via Get a Quote.';
+    toast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('is-visible'); }, 4000);
+  });
+
+  /* ---------- downloads: All / Datasheets / Certificates tabs ---------- */
+  var filterBtns = document.querySelectorAll('[data-filter]');
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var type = btn.getAttribute('data-filter');
+      filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      document.querySelectorAll('#downloadGrid [data-type]').forEach(function (card) {
+        card.hidden = type !== 'all' && card.getAttribute('data-type') !== type;
+      });
+    });
+  });
 
   /* ---------- slider arrows ---------- */
   document.querySelectorAll('[data-slider]').forEach(function (nav) {

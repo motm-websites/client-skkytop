@@ -1,13 +1,14 @@
-# Datasheets
+# Datasheets & certificates
 
-Product pages link to `/datasheets/<slug>.pdf`. Add one PDF per product, named exactly:
+Every downloadable PDF (5 datasheets + 8 certificates) is listed once in `data/downloads.json`.
+The Downloads page, the datasheet teaser on /products and /insights, the product cards and each
+product page's "Download Datasheet" button all read their link from that file.
 
-| File | Product |
-|------|---------|
-| `ace-540-555.pdf` | ACE 540–555 Wp (Mono PERC) |
-| `ace-580-600.pdf` | ACE 580–600 Wp (Mono PERC) |
-| `ace-pro-580-605.pdf` | ACE Pro 580–605 Wp (N-Type TOPCon) |
-| `ace-max-610-625.pdf` | ACE MAX 610–625 Wp (N-Type TOPCon) |
-| `ace-max-615-650.pdf` | ACE MAX 615–650 Wp (N-Type TOPCon) |
+To publish a file:
 
-Slugs come from `data/products.json`. Until a PDF is added, its Download Datasheet button returns a 404.
+1. Put the PDF in this folder, e.g. `datasheets/ace-540-555.pdf`.
+2. Set its `pdf` field in `data/downloads.json`, e.g. `"pdf": "/datasheets/ace-540-555.pdf"`.
+3. Run `node scripts/build.js`.
+
+While `pdf` is empty, the link shows "Coming soon" and clicking it shows a
+"This file will be available soon" message instead of a broken download.
