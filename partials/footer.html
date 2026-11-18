@@ -1,0 +1,202 @@
+<footer id="footer">
+  <style>
+    #footer {
+      background: #0d1a36;
+      color: rgba(255,255,255,0.78);
+      font-family: var(--font-body, 'inter', system-ui, sans-serif);
+      padding: 4rem 2rem 1.5rem;
+      margin-top: 0;
+    }
+    #footer .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    #footer .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr repeat(3, 1fr);
+      gap: 3rem 2rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.10);
+    }
+    #footer .footer-brand-col {}
+    #footer .footer-logo-slot {
+      margin-bottom: 1rem;
+      display: block;
+    }
+    #footer .footer-tagline {
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.60);
+      max-width: 280px;
+      margin: 0 0 1.4rem;
+    }
+    #footer .footer-contact-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    #footer .footer-contact-item {
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.65);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    #footer .footer-contact-item a {
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    #footer .footer-contact-item a:hover {
+      color: var(--brand-accent-2, #ff7a00);
+    }
+    #footer .footer-contact-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      opacity: 0.55;
+      fill: currentColor;
+    }
+    #footer .footer-col-heading {
+      font-family: var(--font-display, 'sora', system-ui, sans-serif);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.40);
+      margin: 0 0 1.1rem;
+    }
+    #footer .footer-col-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    #footer .footer-col-links li a {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.68);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      line-height: 1.4;
+    }
+    #footer .footer-col-links li a:hover {
+      color: #fff;
+    }
+    #footer .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 1.5rem;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.35);
+    }
+    #footer .footer-bottom-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    #footer .footer-accent-rule {
+      display: block;
+      width: 32px;
+      height: 2px;
+      background: var(--brand-accent, #0a3fa8);
+      border-radius: 2px;
+      margin-bottom: 1.2rem;
+    }
+    @media (max-width: 900px) {
+      #footer .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem 1.5rem;
+      }
+    }
+    @media (max-width: 560px) {
+      #footer .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      #footer .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+
+  <div class="footer-inner">
+    <div class="footer-top">
+      <!-- Brand col -->
+      <div class="footer-brand-col">
+        <span class="footer-logo-slot"><img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/skkytop.webp" alt="Skkytop logo" style="max-height:32px;width:auto;object-fit:contain;display:block" loading="lazy"></span>
+        <p class="footer-tagline">Premium solar AC products engineered for Indian industry. Reliable, efficient, and built for the demands of EPC and commercial scale.</p>
+        <div class="footer-contact-block">
+          <span class="footer-contact-item">
+            <svg class="footer-contact-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm6 5.72L3.37 4h9.26L8 7.72zM3 6.41V12h10V6.41L8.55 9.8a1 1 0 0 1-1.1 0L3 6.41z"/></svg>
+            <a href="mailto:rahul@skkytop.com">rahul@skkytop.com</a>
+          </span>
+          <span class="footer-contact-item">
+            <svg class="footer-contact-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a5 5 0 1 1 0 10A5 5 0 0 1 8 1zM1.5 15c0-2.485 2.91-4.5 6.5-4.5s6.5 2.015 6.5 4.5H1.5z"/></svg>
+            Western India, near major seaports
+          </span>
+        </div>
+      </div>
+
+      <!-- Products col -->
+      <div>
+        <span class="footer-accent-rule" aria-hidden="true"></span>
+        <p class="footer-col-heading">Products</p>
+        <ul class="footer-col-links" role="list">
+          <li><a href="/products">All Products</a></li>
+          <li><a href="/products-ace-pro">ACE Pro</a></li>
+          <li><a href="/products-ace-max">ACE MAX</a></li>
+          <li><a href="/epc-solutions">EPC Solutions</a></li>
+        </ul>
+      </div>
+
+      <!-- Sectors col -->
+      <div>
+        <span class="footer-accent-rule" aria-hidden="true"></span>
+        <p class="footer-col-heading">Sectors</p>
+        <ul class="footer-col-links" role="list">
+          <li><a href="/sectors-industries-msme">Industries &amp; MSME</a></li>
+          <li><a href="/sectors-epc-developers">EPC &amp; Developers</a></li>
+          <li><a href="/sectors-government">Government</a></li>
+          <li><a href="/sectors-export">Export Markets</a></li>
+        </ul>
+      </div>
+
+      <!-- Company col -->
+      <div>
+        <span class="footer-accent-rule" aria-hidden="true"></span>
+        <p class="footer-col-heading">Company</p>
+        <ul class="footer-col-links" role="list">
+          <li><a href="/manufacturing">Manufacturing</a></li>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/insights">Insights</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">
+        <span>&copy; <span id="footerYear"></span> SKKYTOP. All rights reserved.</span>
+        <span style="color:rgba(255,255,255,0.18)">|</span>
+        <span>Imagery on this site may include AI-generated visuals for illustrative purposes.</span>
+      </div>
+      <span>Made in India</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var el = document.getElementById('footerYear');
+        if (el) el.textContent = new Date().getFullYear();
+      } catch (e) {}
+    })();
+  </script>
+</footer>

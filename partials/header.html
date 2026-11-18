@@ -1,0 +1,357 @@
+<nav id="nav">
+  <style>
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 9000;
+      background: var(--brand-bg, #ffffff);
+      border-bottom: 1px solid rgba(10, 63, 168, 0.10);
+      font-family: var(--font-body, 'inter', system-ui, sans-serif);
+      transition: box-shadow 0.3s ease, background 0.3s ease;
+    }
+    #nav.scrolled {
+      box-shadow: 0 2px 24px rgba(10, 63, 168, 0.10);
+      background: var(--brand-bg, #ffffff);
+    }
+    #nav .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    #nav .nav-logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+      margin-right: auto;
+    }
+    #nav .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 0;
+    }
+    #nav .nav-links > li {
+      position: relative;
+    }
+    #nav .nav-links > li > a,
+    #nav .nav-links > li > button {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0 1.05rem;
+      height: 68px;
+      font-family: var(--font-body, 'inter', system-ui, sans-serif);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+      letter-spacing: 0.01em;
+    }
+    #nav .nav-links > li > a:hover,
+    #nav .nav-links > li > button:hover {
+      color: var(--brand-accent, #0a3fa8);
+    }
+    #nav .nav-links > li > a.nav-active,
+    #nav .nav-links > li > button.nav-active {
+      color: var(--brand-accent, #0a3fa8);
+    }
+    #nav .nav-links > li > a.nav-active::after,
+    #nav .nav-links > li > button.nav-active::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 1.05rem; right: 1.05rem;
+      height: 2px;
+      background: var(--brand-accent, #0a3fa8);
+      border-radius: 2px 2px 0 0;
+    }
+    /* Chevron */
+    #nav .nav-chevron {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    #nav .nav-links > li.open > button .nav-chevron {
+      transform: rotate(-135deg) translateY(-2px);
+    }
+    /* Dropdown */
+    #nav .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 2px);
+      left: 0;
+      min-width: 200px;
+      background: var(--brand-bg, #ffffff);
+      border: 1px solid rgba(10, 63, 168, 0.10);
+      border-radius: 8px;
+      box-shadow: 0 8px 32px rgba(10, 63, 168, 0.10), 0 2px 8px rgba(0,0,0,0.06);
+      padding: 0.4rem 0;
+      list-style: none;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 9100;
+    }
+    #nav .nav-links > li.open > .nav-dropdown {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(0);
+    }
+    #nav .nav-dropdown li a {
+      display: block;
+      padding: 0.6rem 1.2rem;
+      font-family: var(--font-body, 'inter', system-ui, sans-serif);
+      font-size: 0.84rem;
+      font-weight: 450;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      transition: color 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+    #nav .nav-dropdown li a:hover {
+      color: var(--brand-accent, #0a3fa8);
+      background: rgba(10, 63, 168, 0.05);
+    }
+    #nav .nav-dropdown li a.nav-active {
+      color: var(--brand-accent, #0a3fa8);
+      font-weight: 600;
+    }
+    /* CTA */
+    #nav .nav-cta {
+      margin-left: 1.2rem;
+      padding: 0.55rem 1.3rem;
+      background: var(--brand-accent, #0a3fa8);
+      color: #fff !important;
+      font-family: var(--font-body, 'inter', system-ui, sans-serif);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-radius: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.15s ease;
+      letter-spacing: 0.02em;
+    }
+    #nav .nav-cta:hover {
+      background: var(--brand-accent-2, #ff7a00);
+      transform: translateY(-1px);
+    }
+    /* Mobile toggle */
+    #nav .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      margin-left: auto;
+      flex-direction: column;
+      gap: 5px;
+      align-items: center;
+      justify-content: center;
+    }
+    #nav .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--brand-fg, #111111);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+    #nav .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    #nav .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    #nav .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    /* Mobile drawer */
+    @media (max-width: 900px) {
+      #nav .nav-toggle { display: flex; }
+      #nav .nav-links {
+        display: none;
+        position: fixed;
+        top: 68px; left: 0; right: 0;
+        background: var(--brand-bg, #ffffff);
+        border-top: 1px solid rgba(10, 63, 168, 0.10);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.5rem 0 1.5rem;
+        gap: 0;
+        box-shadow: 0 8px 32px rgba(10,63,168,0.08);
+        max-height: calc(100vh - 68px);
+        overflow-y: auto;
+      }
+      #nav .nav-links.mobile-open { display: flex; }
+      #nav .nav-links > li > a,
+      #nav .nav-links > li > button {
+        height: auto;
+        padding: 0.85rem 1.5rem;
+        width: 100%;
+        justify-content: space-between;
+        font-size: 1rem;
+      }
+      #nav .nav-links > li > a.nav-active::after,
+      #nav .nav-links > li > button.nav-active::after { display: none; }
+      #nav .nav-dropdown {
+        position: static;
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        border-top: 1px solid rgba(10,63,168,0.07);
+        border-bottom: 1px solid rgba(10,63,168,0.07);
+        background: rgba(10, 63, 168, 0.03);
+        padding: 0;
+        transform: none;
+        opacity: 1;
+        pointer-events: none;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.25s ease;
+      }
+      #nav .nav-links > li.open > .nav-dropdown {
+        pointer-events: all;
+        max-height: 400px;
+      }
+      #nav .nav-dropdown li a {
+        padding: 0.7rem 2.2rem;
+        font-size: 0.93rem;
+      }
+      #nav .nav-cta {
+        margin: 1rem 1.5rem 0;
+        text-align: center;
+        padding: 0.75rem 1.3rem;
+        border-radius: 6px;
+      }
+    }
+  </style>
+
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" aria-label="SKKYTOP — home">
+      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/skkytop.webp" alt="Skkytop logo" style="max-height:40px;width:auto;object-fit:contain;display:block" loading="lazy">
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks" role="list">
+      <!-- Products dropdown -->
+      <li>
+        <button aria-haspopup="true" aria-expanded="false" data-dropdown>
+          Products <span class="nav-chevron" aria-hidden="true"></span>
+        </button>
+        <ul class="nav-dropdown" role="list">
+          <li><a href="/products">All Products</a></li>
+          <li><a href="/products-ace-pro">ACE Pro</a></li>
+          <li><a href="/products-ace-max">ACE MAX</a></li>
+        </ul>
+      </li>
+
+      <li><a href="/epc-solutions">EPC Solutions</a></li>
+
+      <!-- Sectors dropdown -->
+      <li>
+        <button aria-haspopup="true" aria-expanded="false" data-dropdown>
+          Sectors <span class="nav-chevron" aria-hidden="true"></span>
+        </button>
+        <ul class="nav-dropdown" role="list">
+          <li><a href="/sectors">All Sectors</a></li>
+          <li><a href="/sectors-industries-msme">Industries &amp; MSME</a></li>
+          <li><a href="/sectors-epc-developers">EPC &amp; Developers</a></li>
+          <li><a href="/sectors-government">Government</a></li>
+          <li><a href="/sectors-export">Export Markets</a></li>
+        </ul>
+      </li>
+
+      <li><a href="/manufacturing">Manufacturing</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/insights">Insights</a></li>
+
+      <li>
+        <a href="/contact" class="nav-cta">Get a Quote</a>
+      </li>
+    </ul>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        const nav = document.getElementById('nav');
+        const toggle = document.getElementById('navToggle');
+        const links = document.getElementById('navLinks');
+        const dropdownTriggers = nav ? nav.querySelectorAll('[data-dropdown]') : [];
+
+        // Scroll shadow
+        function onScroll() {
+          if (!nav) return;
+          if (window.scrollY > 10) nav.classList.add('scrolled');
+          else nav.classList.remove('scrolled');
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Mobile toggle
+        if (toggle && links) {
+          toggle.addEventListener('click', function () {
+            const open = links.classList.toggle('mobile-open');
+            toggle.classList.toggle('open', open);
+            toggle.setAttribute('aria-expanded', String(open));
+          });
+        }
+
+        // Dropdown logic
+        dropdownTriggers.forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const li = btn.closest('li');
+            const isOpen = li.classList.contains('open');
+            // Close all
+            dropdownTriggers.forEach(function (b) {
+              const p = b.closest('li');
+              p.classList.remove('open');
+              b.setAttribute('aria-expanded', 'false');
+            });
+            if (!isOpen) {
+              li.classList.add('open');
+              btn.setAttribute('aria-expanded', 'true');
+            }
+          });
+        });
+
+        // Close dropdowns on outside click
+        document.addEventListener('click', function () {
+          dropdownTriggers.forEach(function (b) {
+            b.closest('li').classList.remove('open');
+            b.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        // Active link detection
+        var path = window.location.pathname.replace(/\/$/, '') || '/';
+        nav && nav.querySelectorAll('a[href]').forEach(function (a) {
+          var href = a.getAttribute('href').replace(/\/$/, '') || '/';
+          if (href === path) a.classList.add('nav-active');
+        });
+        // Also mark parent button active if child is active
+        nav && nav.querySelectorAll('.nav-dropdown').forEach(function (dd) {
+          if (dd.querySelector('.nav-active')) {
+            var parentBtn = dd.closest('li') && dd.closest('li').querySelector('[data-dropdown]');
+            if (parentBtn) parentBtn.classList.add('nav-active');
+          }
+        });
+      } catch (e) {}
+    })();
+  </script>
+</nav>
