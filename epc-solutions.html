@@ -1,2476 +1,307 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<style id="hero-lock">
-@media (prefers-reduced-motion: reduce) {
-
-      .page-hero-bg { animation: none; }
-}
-
-@media (max-width: 600px) {
-
-      .page-hero-actions { flex-direction: column; align-items: flex-start; }
-}
-
-
-
-    /* ============================================================
-       HERO
-    ============================================================ */
-    .page-hero {
-      position: relative;
-      min-height: 100svh;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      padding-top: 90px; /* clear fixed header */
-    }
-
-
-    .page-hero-bg {
-      position: absolute; inset: 0;
-      background-image: url('assets/hero-bg.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      animation: heroScale 22s ease-in-out infinite alternate;
-    }
-
-
-    .page-hero-scrim {
-      position: absolute; inset: 0;
-      background:
-        linear-gradient(105deg, rgba(5,15,50,0.82) 0%, rgba(5,15,50,0.55) 55%, rgba(5,15,50,0.3) 100%),
-        linear-gradient(to top, rgba(5,15,50,0.65) 0%, transparent 50%);
-    }
-
-
-    .page-hero-content {
-      position: relative; z-index: 2;
-      width: 100%;
-      padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 5vw, 5rem);
-      display: flex;
-      align-items: center;
-    }
-
-
-    .page-hero-inner {
-      max-width: 740px;
-    }
-
-
-    .page-hero-inner h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.1rem, 5vw, 3.75rem);
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.025em;
-      color: #fff;
-      margin-bottom: 1.5rem;
-      text-shadow: 0 2px 24px rgba(5,15,50,0.5);
-    }
-
-
-    .page-hero-inner h1 .accent-word {
-      color: #6fa3ff;
-    }
-
-
-    .page-hero-kicker {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.72);
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.22);
-      padding: 0.32em 1em;
-      border-radius: 100px;
-      margin-bottom: 1.4rem;
-      backdrop-filter: blur(8px);
-    }
-
-
-    .page-hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      align-items: center;
-    }
-
-@keyframes heroScale {
-      0% { transform: scale(1); }
-      100% { transform: scale(1.05); }
-    }
-</style>
-
-<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
-
   <meta charset="UTF-8">
+<!-- lpb-head:start - edit partials/head.html, not this block -->
+<script>(function(d){var r=d.documentElement;r.classList.add('js','is-loading');try{if(sessionStorage.getItem('skkytop-visited'))r.classList.add('loader-short');sessionStorage.setItem('skkytop-visited','1')}catch(e){}setTimeout(function(){r.classList.remove('is-loading')},3000)})(document)</script>
+<link rel="icon" data-img="logo" href="/assets/logo/skkytop-logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/css/main.css">
+<!-- lpb-head:end -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>End-to-End EPC Solutions | Skkytop Rise Pvt. Ltd.</title>
-  <meta name="description" content="Skkytop Rise Pvt. Ltd. delivers full EPC capability from engineering and energy simulation through procurement and commissioning. ALMM-certified modules, in-house structural design, and complete ecosystem supply for rooftop, ground-mount, floating, hybrid, and off-grid projects.">
-  <meta name="theme-color" content="#0a3fa8">
-  <meta property="og:title" content="End-to-End EPC Solutions | Skkytop Rise Pvt. Ltd.">
-  <meta property="og:description" content="Full EPC capability from engineering and energy simulation through procurement and commissioning. ALMM-certified modules, in-house structural design, complete ecosystem supply.">
+  <title>EPC Solutions: Rooftop, Ground-Mount and Floating Solar | Skkytop Power Limited</title>
+  <meta name="description" content="End-to-end solar EPC from Skkytop: simulation, design, procurement and commissioning for rooftop, ground-mount, floating and hybrid projects.">
+  <meta name="theme-color" content="#0E2A47">
+  <meta property="og:title" content="EPC Solutions | Skkytop Power Limited">
+  <meta property="og:description" content="Engineering to energisation, with one accountable team.">
   <meta property="og:type" content="website">
-  <!-- DEPLOY STEP: replace content="" with absolute live URL -->
-  <meta property="og:url" content="">
-  <!-- DEPLOY STEP: replace content="" with absolute live URL to a share image -->
-  <meta property="og:image" content="">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=sora:wght@400;500;600;700&family=inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    /* =============================================
-       TOKENS & RESET
-    ============================================= */
-    :root {
-      --brand-bg: #ffffff;
-      --brand-fg: #111111;
-      --brand-accent: #0a3fa8;
-      --brand-accent-2: #ff7a00;
-      --brand-accent-hover: #0832842;
-      --canvas: #f7f8fc;
-      --panel: #ffffff;
-      --panel-alt: #f0f3fa;
-      --panel-dark: #0d1a3a;
-      --text-primary: #111111;
-      --text-secondary: #4a5568;
-      --text-muted: #718096;
-      --border: rgba(10, 63, 168, 0.12);
-      --border-strong: rgba(10, 63, 168, 0.25);
-      --shadow-sm: 0 1px 3px rgba(10,63,168,0.08), 0 1px 2px rgba(0,0,0,0.04);
-      --shadow-md: 0 4px 16px rgba(10,63,168,0.1), 0 2px 8px rgba(0,0,0,0.06);
-      --shadow-lg: 0 10px 40px rgba(10,63,168,0.14), 0 4px 16px rgba(0,0,0,0.08);
-      --radius-sm: 6px;
-      --radius-md: 12px;
-      --radius-lg: 20px;
-      --font-display: 'sora', system-ui, sans-serif;
-      --font-body: 'inter', system-ui, sans-serif;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-      --transition-fast: 0.18s var(--ease-out);
-      --transition-mid: 0.32s var(--ease-out);
-      --transition-slow: 0.6s var(--ease-out);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      overflow-x: clip;
-    }
-
-    body {
-      font-family: var(--font-body);
-      background: var(--brand-bg);
-      color: var(--brand-fg);
-      overflow-x: clip;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    img, svg, video {
-      max-width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    ul, ol {
-      list-style: none;
-    }
-
-    /* =============================================
-       SKIP LINK
-    ============================================= */
-    .skip-link {
-      position: absolute;
-      top: -100%;
-      left: 1rem;
-      z-index: 10000;
-      background: var(--brand-accent);
-      color: #fff;
-      padding: 0.5rem 1rem;
-      border-radius: var(--radius-sm);
-      font-family: var(--font-body);
-      font-size: 0.875rem;
-      font-weight: 600;
-      transition: top var(--transition-fast);
-    }
-    .skip-link:focus {
-      top: 1rem;
-    }
-
-    /* =============================================
-       PAGE WRAPPER — leaves room for shared nav
-    ============================================= */
-    main {
-      display: block;
-    }
-
-    /* =============================================
-       BUTTONS
-    ============================================= */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      font-weight: 600;
-      line-height: 1;
-      padding: 0.8125rem 1.75rem;
-      border-radius: var(--radius-sm);
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .btn:focus-visible {
-      outline: 2px solid var(--brand-accent);
-      outline-offset: 3px;
-    }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
-    .btn-primary {
-      background: var(--brand-accent);
-      color: #ffffff;
-      border-color: var(--brand-accent);
-      box-shadow: 0 2px 8px rgba(10,63,168,0.28);
-    }
-
-    .btn-primary:hover {
-      background: #0832842;
-      border-color: #083284;
-      background: #083284;
-      box-shadow: 0 4px 16px rgba(10,63,168,0.38);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--brand-accent);
-      border-color: var(--brand-accent);
-    }
-
-    .btn-ghost:hover {
-      background: rgba(10,63,168,0.07);
-    }
-
-    .btn-white {
-      background: #ffffff;
-      color: var(--brand-accent);
-      border-color: #ffffff;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-    }
-
-    .btn-white:hover {
-      background: #f0f3fa;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
-    }
-
-    @media (pointer: coarse) {
-      .btn {
-        min-height: 44px;
-      }
-    }
-
-    /* =============================================
-       SECTION SHARED STYLES
-    ============================================= */
-    .section-kicker {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--brand-accent);
-      background: rgba(10,63,168,0.07);
-      padding: 0.3rem 0.875rem;
-      border-radius: 100px;
-      margin-bottom: 1rem;
-    }
-
-    .section-heading {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3.5vw, 2.75rem);
-      font-weight: 700;
-      line-height: 1.18;
-      color: var(--brand-fg);
-      letter-spacing: -0.02em;
-    }
-
-    .section-body {
-      font-family: var(--font-body);
-      font-size: 1.0625rem;
-      line-height: 1.72;
-      color: var(--text-secondary);
-      max-width: 68ch;
-    }
-
-    .accent-word {
-      color: var(--brand-accent);
-    }
-
-    .section-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* =============================================
-       HERO
-    ============================================= */
-    .page-hero {
-      position: relative;
-      min-height: 92vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding-top: 100px;
-      overflow: hidden;
-    }
-
-    .page-hero-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('assets/epc-hero-bg.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      will-change: transform;
-    }
-
-    .page-hero-scrim {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(to bottom, rgba(5,15,40,0.55) 0%, rgba(5,15,40,0.35) 40%, rgba(5,15,40,0.72) 80%, rgba(5,15,40,0.9) 100%),
-        radial-gradient(ellipse 100% 80% at 50% 100%, rgba(5,15,40,0.6) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .page-hero-content {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: flex-end;
-      padding-bottom: 5rem;
-    }
-
-    .page-hero-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      width: 100%;
-    }
-
-    .page-hero-kicker {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.72);
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.18);
-      backdrop-filter: blur(8px);
-      padding: 0.375rem 1rem;
-      border-radius: 100px;
-      margin-bottom: 1.25rem;
-    }
-
-    .page-hero-inner h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.25rem, 5.5vw, 4.25rem);
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.025em;
-      color: #ffffff;
-      max-width: 18ch;
-      margin-bottom: 1.5rem;
-      text-shadow: 0 2px 20px rgba(5,15,40,0.5);
-    }
-
-    .page-hero-inner h1 .accent-word {
-      color: #5b9aff;
-    }
-
-    .hero-body-epc {
-      font-family: var(--font-body);
-      font-size: 1.0625rem;
-      line-height: 1.72;
-      color: rgba(255,255,255,0.82);
-      max-width: 62ch;
-      margin-bottom: 2.25rem;
-      text-shadow: 0 1px 8px rgba(5,15,40,0.4);
-    }
-
-    .page-hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.875rem;
-      align-items: center;
-    }
-
-    .hero-scroll-cue {
-      position: absolute;
-      bottom: 2rem;
-      right: 2rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      color: rgba(255,255,255,0.5);
-      font-family: var(--font-body);
-      font-size: 0.6875rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      z-index: 3;
-    }
-
-    .hero-scroll-arrow {
-      width: 1px;
-      height: 36px;
-      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
-      animation: scrollArrowFade 2s ease-in-out infinite;
-    }
-
-    @keyframes scrollArrowFade {
-      0%, 100% { opacity: 0.4; transform: scaleY(1); }
-      50% { opacity: 1; transform: scaleY(1.15); }
-    }
-
-    @media (max-width: 600px) {
-      .page-hero {
-        min-height: 100svh;
-        padding-top: 80px;
-      }
-      .page-hero-content {
-        padding-bottom: 3rem;
-      }
-      .hero-scroll-cue {
-        display: none;
-      }
-      .page-hero-inner h1 {
-        max-width: 100%;
-      }
-    }
-
-    /* =============================================
-       MARQUEE STRIP
-    ============================================= */
-    .marquee-strip {
-      background: var(--panel-dark);
-      border-top: 1px solid rgba(255,255,255,0.06);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      overflow: hidden;
-      padding: 0.875rem 0;
-      position: relative;
-    }
-
-    .marquee-track {
-      display: flex;
-      gap: 0;
-      width: max-content;
-      animation: marqueeScroll 32s linear infinite;
-    }
-
-    .marquee-item {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-      padding: 0 2rem;
-      white-space: nowrap;
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.65);
-    }
-
-    .marquee-dot {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--brand-accent);
-      flex-shrink: 0;
-      opacity: 0.7;
-    }
-
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .marquee-track {
-        animation: none;
-      }
-    }
-
-    /* =============================================
-       PROCESS STEPS
-    ============================================= */
-    .process-section {
-      padding: 6rem 0;
-      background: var(--canvas);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .process-section::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: linear-gradient(to right, transparent, var(--border-strong), transparent);
-    }
-
-    .process-header {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: start;
-      margin-bottom: 4rem;
-    }
-
-    .process-header-text {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .process-header-body {
-      font-family: var(--font-body);
-      font-size: 1.0625rem;
-      line-height: 1.72;
-      color: var(--text-secondary);
-      max-width: 56ch;
-      margin-top: 1.25rem;
-    }
-
-    .process-steps-grid {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-    }
-
-    .process-step {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 2.25rem;
-      position: relative;
-      overflow: hidden;
-      transition: box-shadow var(--transition-mid), transform var(--transition-mid), border-color var(--transition-mid);
-    }
-
-    .process-step::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(135deg, rgba(10,63,168,0.04) 0%, transparent 60%);
-      pointer-events: none;
-    }
-
-    .process-step:hover {
-      box-shadow: var(--shadow-lg);
-      transform: translateY(-3px);
-      border-color: var(--border-strong);
-    }
-
-    .process-step-number {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--brand-accent);
-      color: #ffffff;
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 1.25rem;
-      flex-shrink: 0;
-    }
-
-    .process-step-title {
-      font-family: var(--font-display);
-      font-size: 1.1875rem;
-      font-weight: 700;
-      color: var(--brand-fg);
-      line-height: 1.3;
-      margin-bottom: 0.875rem;
-      letter-spacing: -0.015em;
-    }
-
-    .process-step-text {
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      line-height: 1.72;
-      color: var(--text-secondary);
-    }
-
-    .process-image-block {
-      grid-column: 1 / -1;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      height: 340px;
-      position: relative;
-    }
-
-    .process-image-block img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      transition: transform 0.8s var(--ease-out);
-    }
-
-    .process-image-block:hover img {
-      transform: scale(1.03);
-    }
-
-    .process-image-caption {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 1.5rem 2rem;
-      background: linear-gradient(to top, rgba(5,15,40,0.85), transparent);
-      font-family: var(--font-body);
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: rgba(255,255,255,0.85);
-      letter-spacing: 0.03em;
-    }
-
-    @media (max-width: 768px) {
-      .process-header {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-      }
-      .process-steps-grid {
-        grid-template-columns: 1fr;
-      }
-      .process-image-block {
-        height: 220px;
-      }
-    }
-
-    /* =============================================
-       SOLUTIONS GRID
-    ============================================= */
-    .solutions-section {
-      padding: 6rem 0;
-      background: var(--brand-bg);
-      position: relative;
-    }
-
-    .solutions-section-header {
-      max-width: 1200px;
-      margin: 0 auto 3.5rem;
-      padding: 0 1.5rem;
-    }
-
-    .solutions-section-header .section-body {
-      margin-top: 1rem;
-    }
-
-    .solutions-dual-image {
-      max-width: 1200px;
-      margin: 0 auto 3.5rem;
-      padding: 0 1.5rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-    }
-
-    .solution-image-card {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      position: relative;
-      aspect-ratio: 16/9;
-    }
-
-    .solution-image-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.8s var(--ease-out);
-    }
-
-    .solution-image-card:hover img {
-      transform: scale(1.04);
-    }
-
-    .solution-image-label {
-      position: absolute;
-      bottom: 1rem;
-      left: 1rem;
-      background: rgba(5,15,40,0.78);
-      backdrop-filter: blur(8px);
-      color: rgba(255,255,255,0.9);
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      padding: 0.375rem 0.875rem;
-      border-radius: 100px;
-    }
-
-    .solutions-grid {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-    }
-
-    .solution-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
-      transition: box-shadow var(--transition-mid), transform var(--transition-mid), border-color var(--transition-mid);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .solution-card::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: var(--brand-accent);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform var(--transition-mid);
-    }
-
-    .solution-card:hover {
-      box-shadow: var(--shadow-md);
-      transform: translateY(-2px);
-      border-color: var(--border-strong);
-    }
-
-    .solution-card:hover::after {
-      transform: scaleX(1);
-    }
-
-    .solution-card-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: var(--radius-sm);
-      background: rgba(10,63,168,0.09);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1.125rem;
-      flex-shrink: 0;
-    }
-
-    .solution-card-icon svg {
-      width: 22px;
-      height: 22px;
-      stroke: var(--brand-accent);
-      fill: none;
-      stroke-width: 1.75;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .solution-card-title {
-      font-family: var(--font-display);
-      font-size: 1.0625rem;
-      font-weight: 700;
-      color: var(--brand-fg);
-      line-height: 1.3;
-      margin-bottom: 0.75rem;
-      letter-spacing: -0.01em;
-    }
-
-    .solution-card-text {
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      line-height: 1.68;
-      color: var(--text-secondary);
-    }
-
-    @media (max-width: 900px) {
-      .solutions-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-      .solutions-dual-image {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .solutions-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* =============================================
-       ECOSYSTEM SUPPLY
-    ============================================= */
-    .ecosystem-section {
-      padding: 6rem 0;
-      background: var(--canvas);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .ecosystem-section::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(to right, transparent, var(--border-strong), transparent);
-    }
-
-    .ecosystem-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    .ecosystem-header {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: start;
-      margin-bottom: 3.5rem;
-    }
-
-    .ecosystem-header-body {
-      font-family: var(--font-body);
-      font-size: 1.0625rem;
-      line-height: 1.72;
-      color: var(--text-secondary);
-      margin-top: 1rem;
-    }
-
-    .split-band {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: stretch;
-    }
-
-    .split-image-col {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      min-height: 400px;
-    }
-
-    .split-image-col img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    .split-content-col {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .ecosystem-item {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1.5rem 1.75rem;
-      transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
-    }
-
-    .ecosystem-item:hover {
-      box-shadow: var(--shadow-sm);
-      border-color: var(--border-strong);
-    }
-
-    .ecosystem-item-title {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--brand-fg);
-      margin-bottom: 0.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.625rem;
-    }
-
-    .ecosystem-item-title::before {
-      content: '';
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--brand-accent);
-      flex-shrink: 0;
-    }
-
-    .ecosystem-item-text {
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      line-height: 1.68;
-      color: var(--text-secondary);
-      padding-left: 1.0625rem;
-    }
-
-    @media (max-width: 900px) {
-      .ecosystem-header {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-      }
-      .split-band {
-        grid-template-columns: 1fr;
-      }
-      .split-image-col {
-        min-height: 260px;
-        max-height: 320px;
-      }
-    }
-
-    /* =============================================
-       WHY SKKYTOP DIFFERENTIATORS
-    ============================================= */
-    .why-section {
-      padding: 6rem 0;
-      background: var(--brand-bg);
-      position: relative;
-    }
-
-    .why-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    .why-header {
-      max-width: 760px;
-      margin-bottom: 3.5rem;
-    }
-
-    .why-header .section-body {
-      margin-top: 1rem;
-    }
-
-    .why-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.75rem;
-    }
-
-    .why-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 2.25rem 2rem;
-      position: relative;
-      overflow: hidden;
-      transition: box-shadow var(--transition-mid), transform var(--transition-mid), border-color var(--transition-mid);
-    }
-
-    .why-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 4px;
-      height: 100%;
-      background: var(--brand-accent);
-      transform: scaleY(0);
-      transform-origin: top;
-      transition: transform var(--transition-mid);
-    }
-
-    .why-card:hover {
-      box-shadow: var(--shadow-lg);
-      transform: translateY(-3px);
-      border-color: var(--border-strong);
-    }
-
-    .why-card:hover::before {
-      transform: scaleY(1);
-    }
-
-    .why-card-number {
-      font-family: var(--font-display);
-      font-size: 2.75rem;
-      font-weight: 700;
-      color: rgba(10,63,168,0.1);
-      line-height: 1;
-      margin-bottom: 1rem;
-      letter-spacing: -0.04em;
-    }
-
-    .why-card-title {
-      font-family: var(--font-display);
-      font-size: 1.0625rem;
-      font-weight: 700;
-      color: var(--brand-fg);
-      line-height: 1.35;
-      margin-bottom: 0.875rem;
-      letter-spacing: -0.01em;
-    }
-
-    .why-card-text {
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      line-height: 1.72;
-      color: var(--text-secondary);
-    }
-
-    .why-commission-image {
-      grid-column: 1 / -1;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      height: 300px;
-      margin-top: 0.5rem;
-    }
-
-    .why-commission-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 30%;
-    }
-
-    @media (max-width: 900px) {
-      .why-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .why-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* =============================================
-       CTA BAND
-    ============================================= */
-    .cta-band {
-      padding: 5.5rem 0;
-      background: var(--panel-dark);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .cta-band::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(10,63,168,0.25) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .cta-band-inner {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      text-align: center;
-      position: relative;
-    }
-
-    .cta-band-heading {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      color: #ffffff;
-      margin-bottom: 1.25rem;
-    }
-
-    .cta-band-heading .accent-word {
-      color: #5b9aff;
-    }
-
-    .cta-band-body {
-      font-family: var(--font-body);
-      font-size: 1.0625rem;
-      line-height: 1.68;
-      color: rgba(255,255,255,0.72);
-      max-width: 58ch;
-      margin: 0 auto 2.25rem;
-    }
-
-    .cta-band-actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.875rem;
-    }
-
-    /* =============================================
-       CONTACT SECTION
-    ============================================= */
-    #contact-section {
-      padding: 6rem 0;
-      background: var(--canvas);
-      position: relative;
-    }
-
-    #contact-section::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(to right, transparent, var(--border-strong), transparent);
-    }
-
-    .contact-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      display: grid;
-      grid-template-columns: 1fr 1.3fr;
-      gap: 4rem;
-      align-items: start;
-    }
-
-    .contact-info {
-      position: sticky;
-      top: 100px;
-    }
-
-    .contact-info .section-body {
-      margin-top: 1rem;
-      margin-bottom: 2rem;
-    }
-
-    .contact-detail-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.875rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .contact-detail-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: var(--radius-sm);
-      background: rgba(10,63,168,0.09);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .contact-detail-icon svg {
-      width: 16px;
-      height: 16px;
-      stroke: var(--brand-accent);
-      fill: none;
-      stroke-width: 1.75;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .contact-detail-label {
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 0.2rem;
-    }
-
-    .contact-detail-value {
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      color: var(--brand-fg);
-      font-weight: 500;
-    }
-
-    .contact-form-wrap {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 2.5rem;
-      box-shadow: var(--shadow-md);
-    }
-
-    .contact-form-title {
-      font-family: var(--font-display);
-      font-size: 1.375rem;
-      font-weight: 700;
-      color: var(--brand-fg);
-      margin-bottom: 1.75rem;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      margin-bottom: 1rem;
-    }
-
-    .form-row .form-group {
-      margin-bottom: 0;
-    }
-
-    .form-label {
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      letter-spacing: 0.01em;
-    }
-
-    .form-control {
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      color: var(--brand-fg);
-      background: var(--canvas);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 0.6875rem 0.9375rem;
-      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-      outline: none;
-      width: 100%;
-    }
-
-    .form-control::placeholder {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    .form-control:focus {
-      border-color: var(--brand-accent);
-      box-shadow: 0 0 0 3px rgba(10,63,168,0.1);
-    }
-
-    textarea.form-control {
-      resize: vertical;
-      min-height: 130px;
-    }
-
-    .form-submit-btn {
-      width: 100%;
-      padding: 0.9375rem 2rem;
-      font-size: 1rem;
-      margin-top: 0.5rem;
-    }
-
-    .form-message {
-      display: none;
-      padding: 0.875rem 1.125rem;
-      border-radius: var(--radius-sm);
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      font-weight: 500;
-      margin-top: 1rem;
-    }
-
-    .form-message.success {
-      display: block;
-      background: rgba(10,63,168,0.07);
-      color: #0a3fa8;
-      border: 1px solid rgba(10,63,168,0.2);
-    }
-
-    .form-message.error {
-      display: block;
-      background: rgba(220, 38, 38, 0.06);
-      color: #b91c1c;
-      border: 1px solid rgba(220, 38, 38, 0.2);
-    }
-
-    @media (max-width: 900px) {
-      .contact-inner {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
-      }
-      .contact-info {
-        position: static;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .form-row {
-        grid-template-columns: 1fr;
-      }
-      .contact-form-wrap {
-        padding: 1.75rem;
-      }
-    }
-
-    /* =============================================
-       SCROLL-REVEAL ANIMATIONS
-    ============================================= */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
-    }
-
-    .reveal.in {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .reveal-delay-1 { transition-delay: 0.08s; }
-    .reveal-delay-2 { transition-delay: 0.16s; }
-    .reveal-delay-3 { transition-delay: 0.24s; }
-    .reveal-delay-4 { transition-delay: 0.32s; }
-    .reveal-delay-5 { transition-delay: 0.40s; }
-
-    .reveal.in.reveal-delay-1 { transition-delay: 0.08s; }
-    .reveal.in.reveal-delay-2 { transition-delay: 0.16s; }
-    .reveal.in.reveal-delay-3 { transition-delay: 0.24s; }
-    .reveal.in.reveal-delay-4 { transition-delay: 0.32s; }
-    .reveal.in.reveal-delay-5 { transition-delay: 0.40s; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-    }
-
-    /* =============================================
-       SECTION SEPARATORS
-    ============================================= */
-    .section-sep {
-      height: 1px;
-      background: linear-gradient(to right, transparent, var(--border), transparent);
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    /* =============================================
-       RESPONSIVE TYPOGRAPHY
-    ============================================= */
-    @media (max-width: 600px) {
-      .process-section,
-      .solutions-section,
-      .ecosystem-section,
-      .why-section,
-      .cta-band,
-      #contact-section {
-        padding: 4rem 0;
-      }
-    }
-  </style>
-<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+  <!-- DEPLOY STEP: replace the two placeholders below with the absolute live URL -->
+  <meta property="og:url" content="https://YOUR_LIVE_DOMAIN/epc-solutions">
+  <meta property="og:image" content="https://YOUR_LIVE_DOMAIN/assets/images/solar-farm-hills.webp">
 </head>
 <body>
-<!-- lpb-header:start — edit partials/header.html, not this block -->
-<nav id="nav">
-  <style>
-    #nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 9000;
-      background: var(--brand-bg, #ffffff);
-      border-bottom: 1px solid rgba(10, 63, 168, 0.10);
-      font-family: var(--font-body, 'inter', system-ui, sans-serif);
-      transition: box-shadow 0.3s ease, background 0.3s ease;
-    }
-    #nav.scrolled {
-      box-shadow: 0 2px 24px rgba(10, 63, 168, 0.10);
-      background: var(--brand-bg, #ffffff);
-    }
-    #nav .nav-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 2rem;
-      height: 68px;
-      display: flex;
-      align-items: center;
-      gap: 0;
-    }
-    #nav .nav-logo {
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-      text-decoration: none;
-      margin-right: auto;
-    }
-    #nav .nav-links {
-      display: flex;
-      align-items: center;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      gap: 0;
-    }
-    #nav .nav-links > li {
-      position: relative;
-    }
-    #nav .nav-links > li > a,
-    #nav .nav-links > li > button {
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0 1.05rem;
-      height: 68px;
-      font-family: var(--font-body, 'inter', system-ui, sans-serif);
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: color 0.2s ease;
-      letter-spacing: 0.01em;
-    }
-    #nav .nav-links > li > a:hover,
-    #nav .nav-links > li > button:hover {
-      color: var(--brand-accent, #0a3fa8);
-    }
-    #nav .nav-links > li > a.nav-active,
-    #nav .nav-links > li > button.nav-active {
-      color: var(--brand-accent, #0a3fa8);
-    }
-    #nav .nav-links > li > a.nav-active::after,
-    #nav .nav-links > li > button.nav-active::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 1.05rem; right: 1.05rem;
-      height: 2px;
-      background: var(--brand-accent, #0a3fa8);
-      border-radius: 2px 2px 0 0;
-    }
-    /* Chevron */
-    #nav .nav-chevron {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-right: 1.5px solid currentColor;
-      border-bottom: 1.5px solid currentColor;
-      transform: rotate(45deg) translateY(-2px);
-      transition: transform 0.2s ease;
-      flex-shrink: 0;
-    }
-    #nav .nav-links > li.open > button .nav-chevron {
-      transform: rotate(-135deg) translateY(-2px);
-    }
-    /* Dropdown */
-    #nav .nav-dropdown {
-      position: absolute;
-      top: calc(100% + 2px);
-      left: 0;
-      min-width: 200px;
-      background: var(--brand-bg, #ffffff);
-      border: 1px solid rgba(10, 63, 168, 0.10);
-      border-radius: 8px;
-      box-shadow: 0 8px 32px rgba(10, 63, 168, 0.10), 0 2px 8px rgba(0,0,0,0.06);
-      padding: 0.4rem 0;
-      list-style: none;
-      margin: 0;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(6px);
-      transition: opacity 0.18s ease, transform 0.18s ease;
-      z-index: 9100;
-    }
-    #nav .nav-links > li.open > .nav-dropdown {
-      opacity: 1;
-      pointer-events: all;
-      transform: translateY(0);
-    }
-    #nav .nav-dropdown li a {
-      display: block;
-      padding: 0.6rem 1.2rem;
-      font-family: var(--font-body, 'inter', system-ui, sans-serif);
-      font-size: 0.84rem;
-      font-weight: 450;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      transition: color 0.15s ease, background 0.15s ease;
-      white-space: nowrap;
-    }
-    #nav .nav-dropdown li a:hover {
-      color: var(--brand-accent, #0a3fa8);
-      background: rgba(10, 63, 168, 0.05);
-    }
-    #nav .nav-dropdown li a.nav-active {
-      color: var(--brand-accent, #0a3fa8);
-      font-weight: 600;
-    }
-    /* CTA */
-    #nav .nav-cta {
-      margin-left: 1.2rem;
-      padding: 0.55rem 1.3rem;
-      background: var(--brand-accent, #0a3fa8);
-      color: #fff !important;
-      font-family: var(--font-body, 'inter', system-ui, sans-serif);
-      font-size: 0.84rem;
-      font-weight: 600;
-      border-radius: 6px;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background 0.2s ease, transform 0.15s ease;
-      letter-spacing: 0.02em;
-    }
-    #nav .nav-cta:hover {
-      background: var(--brand-accent-2, #ff7a00);
-      transform: translateY(-1px);
-    }
-    /* Mobile toggle */
-    #nav .nav-toggle {
-      display: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0.5rem;
-      margin-left: auto;
-      flex-direction: column;
-      gap: 5px;
-      align-items: center;
-      justify-content: center;
-    }
-    #nav .nav-toggle span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: var(--brand-fg, #111111);
-      border-radius: 2px;
-      transition: transform 0.25s ease, opacity 0.2s ease;
-    }
-    #nav .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    #nav .nav-toggle.open span:nth-child(2) { opacity: 0; }
-    #nav .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-    /* Mobile drawer */
-    @media (max-width: 900px) {
-      #nav .nav-toggle { display: flex; }
-      #nav .nav-links {
-        display: none;
-        position: fixed;
-        top: 68px; left: 0; right: 0;
-        background: var(--brand-bg, #ffffff);
-        border-top: 1px solid rgba(10, 63, 168, 0.10);
-        flex-direction: column;
-        align-items: stretch;
-        padding: 0.5rem 0 1.5rem;
-        gap: 0;
-        box-shadow: 0 8px 32px rgba(10,63,168,0.08);
-        max-height: calc(100vh - 68px);
-        overflow-y: auto;
-      }
-      #nav .nav-links.mobile-open { display: flex; }
-      #nav .nav-links > li > a,
-      #nav .nav-links > li > button {
-        height: auto;
-        padding: 0.85rem 1.5rem;
-        width: 100%;
-        justify-content: space-between;
-        font-size: 1rem;
-      }
-      #nav .nav-links > li > a.nav-active::after,
-      #nav .nav-links > li > button.nav-active::after { display: none; }
-      #nav .nav-dropdown {
-        position: static;
-        box-shadow: none;
-        border: none;
-        border-radius: 0;
-        border-top: 1px solid rgba(10,63,168,0.07);
-        border-bottom: 1px solid rgba(10,63,168,0.07);
-        background: rgba(10, 63, 168, 0.03);
-        padding: 0;
-        transform: none;
-        opacity: 1;
-        pointer-events: none;
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.25s ease;
-      }
-      #nav .nav-links > li.open > .nav-dropdown {
-        pointer-events: all;
-        max-height: 400px;
-      }
-      #nav .nav-dropdown li a {
-        padding: 0.7rem 2.2rem;
-        font-size: 0.93rem;
-      }
-      #nav .nav-cta {
-        margin: 1rem 1.5rem 0;
-        text-align: center;
-        padding: 0.75rem 1.3rem;
-        border-radius: 6px;
-      }
-    }
-  </style>
-
-  <div class="nav-inner">
-    <a href="/" class="nav-logo" aria-label="SKKYTOP — home">
-      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/skkytop.webp" alt="Skkytop logo" style="max-height:40px;width:auto;object-fit:contain;display:block" loading="lazy">
-    </a>
-
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span><span></span>
-    </button>
-
-    <ul class="nav-links" id="navLinks" role="list">
-      <!-- Products dropdown -->
-      <li>
-        <button aria-haspopup="true" aria-expanded="false" data-dropdown>
-          Products <span class="nav-chevron" aria-hidden="true"></span>
-        </button>
-        <ul class="nav-dropdown" role="list">
-          <li><a href="/products">All Products</a></li>
-          <li><a href="/products-ace-pro">ACE Pro</a></li>
-          <li><a href="/products-ace-max">ACE MAX</a></li>
-        </ul>
-      </li>
-
-      <li><a href="/epc-solutions">EPC Solutions</a></li>
-
-      <!-- Sectors dropdown -->
-      <li>
-        <button aria-haspopup="true" aria-expanded="false" data-dropdown>
-          Sectors <span class="nav-chevron" aria-hidden="true"></span>
-        </button>
-        <ul class="nav-dropdown" role="list">
-          <li><a href="/sectors">All Sectors</a></li>
-          <li><a href="/sectors-industries-msme">Industries &amp; MSME</a></li>
-          <li><a href="/sectors-epc-developers">EPC &amp; Developers</a></li>
-          <li><a href="/sectors-government">Government</a></li>
-          <li><a href="/sectors-export">Export Markets</a></li>
-        </ul>
-      </li>
-
-      <li><a href="/manufacturing">Manufacturing</a></li>
-      <li><a href="/about">About</a></li>
-      <li><a href="/insights">Insights</a></li>
-
-      <li>
-        <a href="/contact" class="nav-cta">Get a Quote</a>
-      </li>
-    </ul>
+<a href="#main" class="skip-link">Skip to main content</a>
+<!-- lpb-header:start - edit partials/header.html, not this block -->
+<div class="loader" id="siteLoader" aria-hidden="true">
+  <div class="loader__inner">
+    <img class="loader__logo" data-img="logo" src="/assets/logo/skkytop-logo.png" alt="" width="1829" height="530" srcset="/assets/logo/skkytop-logo-800.webp 800w, /assets/logo/skkytop-logo.png 1829w" sizes="200px">
+    <span class="loader__bar"><i></i></span>
+    <span class="loader__word"><span style="--i:0">S</span><span style="--i:1">K</span><span style="--i:2">K</span><span style="--i:3">Y</span><span style="--i:4">T</span><span style="--i:5">O</span><span style="--i:6">P</span></span>
   </div>
-
-  <script>
-    (function () {
-      try {
-        const nav = document.getElementById('nav');
-        const toggle = document.getElementById('navToggle');
-        const links = document.getElementById('navLinks');
-        const dropdownTriggers = nav ? nav.querySelectorAll('[data-dropdown]') : [];
-
-        // Scroll shadow
-        function onScroll() {
-          if (!nav) return;
-          if (window.scrollY > 10) nav.classList.add('scrolled');
-          else nav.classList.remove('scrolled');
-        }
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
-
-        // Mobile toggle
-        if (toggle && links) {
-          toggle.addEventListener('click', function () {
-            const open = links.classList.toggle('mobile-open');
-            toggle.classList.toggle('open', open);
-            toggle.setAttribute('aria-expanded', String(open));
-          });
-        }
-
-        // Dropdown logic
-        dropdownTriggers.forEach(function (btn) {
-          btn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            const li = btn.closest('li');
-            const isOpen = li.classList.contains('open');
-            // Close all
-            dropdownTriggers.forEach(function (b) {
-              const p = b.closest('li');
-              p.classList.remove('open');
-              b.setAttribute('aria-expanded', 'false');
-            });
-            if (!isOpen) {
-              li.classList.add('open');
-              btn.setAttribute('aria-expanded', 'true');
-            }
-          });
-        });
-
-        // Close dropdowns on outside click
-        document.addEventListener('click', function () {
-          dropdownTriggers.forEach(function (b) {
-            b.closest('li').classList.remove('open');
-            b.setAttribute('aria-expanded', 'false');
-          });
-        });
-
-        // Active link detection
-        var path = window.location.pathname.replace(/\/$/, '') || '/';
-        nav && nav.querySelectorAll('a[href]').forEach(function (a) {
-          var href = a.getAttribute('href').replace(/\/$/, '') || '/';
-          if (href === path) a.classList.add('nav-active');
-        });
-        // Also mark parent button active if child is active
-        nav && nav.querySelectorAll('.nav-dropdown').forEach(function (dd) {
-          if (dd.querySelector('.nav-active')) {
-            var parentBtn = dd.closest('li') && dd.closest('li').querySelector('[data-dropdown]');
-            if (parentBtn) parentBtn.classList.add('nav-active');
-          }
-        });
-      } catch (e) {}
-    })();
-  </script>
-</nav>
+</div>
+<header class="site-header" id="siteHeader">
+  <div class="sh-inner">
+    <a href="/" class="sh-logo" aria-label="Skkytop Power Limited, home">
+      <img data-img="logo" src="/assets/logo/skkytop-logo.png" alt="Skkytop" width="1829" height="530" srcset="/assets/logo/skkytop-logo-800.webp 800w, /assets/logo/skkytop-logo.png 1829w" sizes="200px">
+    </a>
+    <nav class="sh-nav" id="shNav" aria-label="Main">
+      <ul class="sh-menu">
+        <li class="sh-item" data-panel>
+          <button class="sh-link" type="button" aria-expanded="false" aria-controls="panelCompany">Company<svg class="icon" data-icon="chevron-down" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="sh-panel sh-panel--compact" id="panelCompany">
+            <a class="compact__link" href="/company#about"><span class="compact__ico"><svg class="icon" data-icon="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><span><strong>About Skkytop</strong><span>Who we are and what drives us.</span></span></a>
+            <a class="compact__link" href="/company#manufacturing"><span class="compact__ico"><svg class="icon" data-icon="factory" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg></span><span><strong>Manufacturing</strong><span>One integrated facility in western India.</span></span></a>
+            <a class="compact__link" href="/company#quality"><span class="compact__ico"><svg class="icon" data-icon="scan-line" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></span><span><strong>Quality</strong><span>EL and flash tested, every module.</span></span></a>
+            <a class="compact__link" href="/company#sustainability"><span class="compact__ico"><svg class="icon" data-icon="leaf" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><span><strong>Sustainability</strong><span>Solar-powered, recyclable, long-life.</span></span></a>
+          </div>
+        </li>
+        <li class="sh-item sh-item--mega" data-panel>
+          <button class="sh-link" type="button" aria-expanded="false" aria-controls="panelProducts">Products<svg class="icon" data-icon="chevron-down" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="sh-panel sh-panel--mega" id="panelProducts">
+            <div class="mega">
+              <div class="mega__intro">
+                <span class="eyebrow">Products</span>
+                <h3>The ACE Series</h3>
+                <p>Five modules from 540 to 650 Wp, in Mono PERC and N-Type TOPCon.</p>
+                <a class="btn-link" href="/products">View all products</a>
+              </div>
+              <!-- mega-products:start (generated by scripts/build.js from data/products.json) -->
+              <ul class="mega__list">
+                <li><a class="mega__row" href="/products/ace-540-555"><span class="mega__thumb"><img src="/assets/Panel.webp" alt="" width="869" height="1764" loading="lazy"></span><span><span class="mega__name">ACE</span><span class="mega__tech">Mono PERC, 144 half-cut cells</span></span><span class="pill">540–555 Wp</span><svg class="icon" data-icon="arrow-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                <li><a class="mega__row" href="/products/ace-580-600"><span class="mega__thumb"><img src="/assets/Panel.webp" alt="" width="869" height="1764" loading="lazy"></span><span><span class="mega__name">ACE</span><span class="mega__tech">Mono PERC, 156 half-cut cells</span></span><span class="pill">580–600 Wp</span><svg class="icon" data-icon="arrow-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                <li><a class="mega__row" href="/products/ace-pro-580-605"><span class="mega__thumb"><img src="/assets/Panel.webp" alt="" width="869" height="1764" loading="lazy"></span><span><span class="mega__name">ACE Pro</span><span class="mega__tech">N-Type TOPCon, bifacial</span></span><span class="pill">580–605 Wp</span><svg class="icon" data-icon="arrow-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                <li><a class="mega__row" href="/products/ace-max-610-625"><span class="mega__thumb"><img src="/assets/Panel.webp" alt="" width="869" height="1764" loading="lazy"></span><span><span class="mega__name">ACE MAX</span><span class="mega__tech">N-Type TOPCon, bifacial glass-glass</span></span><span class="pill">610–625 Wp</span><svg class="icon" data-icon="arrow-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                <li><a class="mega__row" href="/products/ace-max-615-650"><span class="mega__thumb"><img src="/assets/Panel.webp" alt="" width="869" height="1764" loading="lazy"></span><span><span class="mega__name">ACE MAX</span><span class="mega__tech">N-Type TOPCon, bifacial glass-glass</span></span><span class="pill">615–650 Wp</span><svg class="icon" data-icon="arrow-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+              </ul>
+              <div class="mega__feature">
+                <span class="pill pill--topcon">Top output</span>
+                <h4>ACE MAX 615–650 Wp</h4>
+                <p>Up to 24.06% efficiency.</p>
+                <a class="btn-link" href="/downloads#datasheets">Download datasheets</a>
+                <img src="/assets/Panel.webp" alt="" width="869" height="1764" loading="lazy">
+              </div>
+              <!-- mega-products:end -->
+            </div>
+          </div>
+        </li>
+        <li class="sh-item"><a class="sh-link" href="/epc-solutions">EPC Solutions</a></li>
+        <li class="sh-item"><a class="sh-link" href="/sectors">Sectors</a></li>
+        <li class="sh-item"><a class="sh-link" href="/downloads">Downloads</a></li>
+        <li class="sh-item"><a class="sh-link" href="/contact">Contact</a></li>
+      </ul>
+      <div class="sh-mobile-extra">
+        <!-- TODO: replace placeholder phone number -->
+        <a class="sh-phone" href="tel:+910000000000"><svg class="icon" data-icon="phone" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 00000 00000</a>
+        <button class="btn-primary" type="button" data-quote>Get a Quote</button>
+      </div>
+    </nav>
+    <div class="sh-actions">
+      <!-- TODO: replace placeholder phone number -->
+      <a class="sh-call" href="tel:+910000000000" aria-label="Call Skkytop"><svg class="icon" data-icon="phone" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+      <button class="btn-primary btn-sm" type="button" data-quote>Get a Quote</button>
+    </div>
+    <button class="sh-toggle" type="button" aria-expanded="false" aria-controls="shNav">
+      <svg class="icon sh-ico sh-ico--menu" data-icon="menu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg><svg class="icon sh-ico sh-ico--close" data-icon="x" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="sr-only">Open menu</span>
+    </button>
+  </div>
+  <span class="sh-progress" aria-hidden="true"></span>
+</header>
 <!-- lpb-header:end -->
 
+<main id="main" tabindex="-1">
+  <section class="page-hero on-photo" aria-labelledby="pageTitle">
+    <div class="page-hero__media media" aria-hidden="true"><img data-img="epcHero" src="/assets/images/solar-farm-hills.webp" alt="" sizes="100vw" fetchpriority="high" width="2400" height="1443" srcset="/assets/images/solar-farm-hills-1200.webp 1200w, /assets/images/solar-farm-hills.webp 2400w"></div>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">EPC Solutions</li></ol></nav>
+      <span class="eyebrow">EPC Solutions</span>
+      <h1 id="pageTitle">Engineering to <span class="grad">Energisation</span></h1>
+      <p>From feasibility to commissioning, with one accountable team.</p>
+    </div>
+  </section>
 
-  <a href="#main" class="skip-link">Skip to main content</a>
-
-  <main id="main" tabindex="-1">
-
-    <!-- =============================================
-         HERO
-    ============================================= -->
-    <section class="page-hero" id="epc-hero" aria-label="EPC Solutions hero">
-      <div class="page-hero-bg" aria-hidden="true"></div>
-      <div class="page-hero-scrim" aria-hidden="true"></div>
-      <div class="page-hero-content">
-        <div class="page-hero-inner">
-          <p class="page-hero-kicker">End-to-End EPC Capability</p>
-          <h1>Engineering to <span class="accent-word">Energisation:</span> EPC Without the Gaps</h1>
-          <p class="hero-body-epc">
-            Most EPC engagements are stitched together from multiple vendors, each with their own tolerances, timelines, and accountability gaps. Skkytop is built differently. As a vertically integrated manufacturer with an in-house engineering team, we carry the project from feasibility modelling through structural design, procurement, construction, and commissioning under one roof.
-          </p>
-          <div class="page-hero-actions">
-            <a href="#contact-section" class="btn btn-primary">Request an EPC Consultation</a>
-            <a href="/manufacturing" class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,0.45);">Our Manufacturing</a>
-          </div>
-        </div>
+  <section class="section" id="process" aria-labelledby="processTitle">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Our Process</span>
+        <h2 id="processTitle">Four Stages, <span class="grad">No Gaps</span></h2>
+        <p>Each stage is closed out before the next begins.</p>
       </div>
-      <div class="hero-scroll-cue" aria-hidden="true">
-        <span>Scroll</span>
-        <div class="hero-scroll-arrow"></div>
-      </div>
-    </section>
-
-    <!-- =============================================
-         MARQUEE STRIP
-    ============================================= -->
-    <div class="marquee-strip" aria-hidden="true">
-      <div class="marquee-track">
-        <span class="marquee-item"><span class="marquee-dot"></span>Rooftop EPC</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Ground-Mount Utility-Scale</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Floating Solar</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Hybrid Systems</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Off-Grid &amp; Microgrid</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>ALMM-Certified Modules</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>In-House Engineering</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>30-Year Linear Warranty</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Single-Source Procurement</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>PM-KUSUM Compliant</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Smart Monitoring</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Battery Storage Integration</span>
-        <!-- duplicate for seamless loop -->
-        <span class="marquee-item"><span class="marquee-dot"></span>Rooftop EPC</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Ground-Mount Utility-Scale</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Floating Solar</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Hybrid Systems</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Off-Grid &amp; Microgrid</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>ALMM-Certified Modules</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>In-House Engineering</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>30-Year Linear Warranty</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Single-Source Procurement</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>PM-KUSUM Compliant</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Smart Monitoring</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Battery Storage Integration</span>
+      <div class="steps">
+        <div class="step glass" data-reveal="0"><span class="step__num">01</span><h3>Engineering &amp; Simulation</h3><p>Site, shading and yield modelling.</p></div>
+        <div class="step glass" data-reveal="1"><span class="step__num">02</span><h3>Layout &amp; Structural Design</h3><p>Site-specific layouts and drawings.</p></div>
+        <div class="step glass" data-reveal="2"><span class="step__num">03</span><h3>Procurement</h3><p>EL and flash reports checked per batch.</p></div>
+        <div class="step glass" data-reveal="3"><span class="step__num">04</span><h3>Construction &amp; Commissioning</h3><p>Built and energised to grid guidelines.</p></div>
       </div>
     </div>
+  </section>
 
-    <!-- =============================================
-         EPC PROCESS STEPS
-    ============================================= -->
-    <section id="epc-process" aria-labelledby="process-heading">
-      <div class="process-section">
-        <div class="process-header">
-          <div class="process-header-text">
-            <span class="section-kicker">Our Process</span>
-            <h2 class="section-heading reveal" id="process-heading">How We Build Your Project</h2>
-          </div>
-          <p class="process-header-body reveal reveal-delay-1">Every Skkytop EPC engagement follows a disciplined sequence designed to eliminate ambiguity at each stage before it becomes a cost or schedule problem downstream.</p>
+  <section class="section section--soft" id="projects" aria-labelledby="projectsTitle">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Project Types</span>
+        <h2 id="projectsTitle">Every Kind of <span class="grad">Solar Project</span></h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="tile media" data-reveal="0"><img data-img="epcRooftop" src="/assets/ind-hero-industrial-solar.jpg" alt="Rooftop solar on an industrial building" loading="lazy" width="1376" height="768"><h3>Rooftop</h3><p>Commercial, industrial and institutional roofs.</p></div>
+        <div class="tile media" data-reveal="1"><img data-img="epcGround" src="/assets/epc-ground-mount.jpg" alt="Utility-scale ground-mount solar farm" loading="lazy" width="1280" height="720"><h3>Ground-Mount</h3><p>Utility-scale farms and state tenders.</p></div>
+        <div class="tile media" data-reveal="2"><img data-img="epcFloating" src="/assets/epc-floating-solar.jpg" alt="Floating solar array on a reservoir" loading="lazy" width="1280" height="720"><h3>Floating Solar</h3><p>Pontoon, mooring and cabling per water body.</p></div>
+      </div>
+      <div class="grid grid-3" style="margin-top:24px">
+        <div class="icard glass" data-reveal="0"><svg class="icon icon-lg" data-icon="battery-charging" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 7h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"/><path d="M6 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h1"/><path d="m11 7-3 5h4l-3 5"/><line x1="22" x2="22" y1="11" y2="13"/></svg><h3>Hybrid Systems</h3><p>Solar, storage and monitoring in one scope.</p></div>
+        <div class="icard glass" data-reveal="1"><svg class="icon icon-lg" data-icon="house" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><h3>Off-Grid &amp; Microgrid</h3><p>Sized to real daily and seasonal loads.</p></div>
+        <div class="icard glass" data-reveal="2"><svg class="icon icon-lg" data-icon="building-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg><h3>Government Schemes</h3><p>ALMM modules with audit-ready documents.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ecosystem" aria-labelledby="ecoTitle">
+    <div class="container split">
+      <div class="frame media" data-reveal><img data-img="epcEcosystem" src="/assets/hero-epc-supply.jpg" alt="Solar project under construction with modules and structures" loading="lazy" width="1376" height="768"></div>
+      <div data-reveal="2">
+        <span class="eyebrow">Ecosystem Supply</span>
+        <h2 id="ecoTitle">Everything Around <span class="grad">the Module</span></h2>
+        <ul class="bullets">
+          <li><span class="ico"><svg class="icon" data-icon="plug" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg></span><div><strong>Inverters</strong><span>Matched to ACE module parameters.</span></div></li>
+          <li><span class="ico"><svg class="icon" data-icon="battery-charging" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 7h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"/><path d="M6 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h1"/><path d="m11 7-3 5h4l-3 5"/><line x1="22" x2="22" y1="11" y2="13"/></svg></span><div><strong>Battery storage</strong><span>Sized to your real load profile.</span></div></li>
+          <li><span class="ico"><svg class="icon" data-icon="solar-panel" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 2h2"/><path d="m14.28 14-4.56 8"/><path d="m21 22-1.558-4H4.558"/><path d="M3 10v2"/><path d="M6.245 15.04A2 2 0 0 1 8 14h12a1 1 0 0 1 .864 1.505l-3.11 5.457A2 2 0 0 1 16 22H4a1 1 0 0 1-.863-1.506z"/><path d="M7 2a4 4 0 0 1-4 4"/><path d="m8.66 7.66 1.41 1.41"/></svg></span><div><strong>Mounting and cabling</strong><span>Designed for each site.</span></div></li>
+          <li><span class="ico"><svg class="icon" data-icon="monitor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span><div><strong>Smart monitoring</strong><span>Generation tracked from day one.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="why-epc" aria-labelledby="whyEpcTitle">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Why Skkytop</span>
+        <h2 id="whyEpcTitle">One Point of <span class="grad">Accountability</span></h2>
+      </div>
+      <div class="grid grid-4">
+        <div class="icard glass" data-reveal="0"><svg class="icon icon-lg" data-icon="factory" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg><h3>Own-Factory Modules</h3><p>ALMM-listed supply from our own line.</p></div>
+        <div class="icard glass" data-reveal="1"><svg class="icon icon-lg" data-icon="compass" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/></svg><h3>One Design Team</h3><p>The same drawings run procurement and build.</p></div>
+        <div class="icard glass" data-reveal="2"><svg class="icon icon-lg" data-icon="users" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><h3>Certified Installers</h3><p>The built system matches the simulated one.</p></div>
+        <div class="icard glass" data-reveal="3"><svg class="icon icon-lg" data-icon="shield-check" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><h3>Under 0.07% Claims</h3><p>Backed by EL and flash testing.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- cta-band:start (generated by scripts/build.js from partials/cta-band.html) -->
+  <section class="cta-band" aria-labelledby="ctaBandTitle">
+    <div class="container">
+      <div class="cta-panel" data-reveal>
+        <div>
+          <span class="eyebrow">Start Your Project</span>
+          <h2 id="ctaBandTitle">Let's Build the Solar Standard. <span class="grad">Together.</span></h2>
+          <p>Share your capacity and location. We reply with the right module and a quote.</p>
         </div>
-
-        <div class="process-steps-grid">
-          <div class="process-step reveal reveal-delay-1">
-            <div class="process-step-number" aria-hidden="true">1</div>
-            <h3 class="process-step-title">Engineering and Energy Simulation</h3>
-            <p class="process-step-text">We begin with a full site assessment and energy yield simulation calibrated to your location, load profile, and generation targets. Shading analysis, irradiance modelling, and degradation projections are built into the simulation before a single procurement decision is made. The output is a bankable energy model, not an optimistic estimate.</p>
-          </div>
-
-          <div class="process-step reveal reveal-delay-2">
-            <div class="process-step-number" aria-hidden="true">2</div>
-            <h3 class="process-step-title">Site-Specific Layout and Structural Design</h3>
-            <p class="process-step-text">Our in-house engineering team produces site-specific layout plans and structural drawings tailored to your ground conditions, rooftop loading limits, or water body characteristics. ACE Series modules are rated for snow loads up to 5400 Pa and wind loads up to 2400 Pa, and our structural specifications are designed to match those ratings in the field, not just on paper.</p>
-          </div>
-
-          <div class="process-step reveal reveal-delay-3">
-            <div class="process-step-number" aria-hidden="true">3</div>
-            <h3 class="process-step-title">Procurement of Modules and Ecosystem Components</h3>
-            <p class="process-step-text">Skkytop's vertically integrated manufacturing means ACE Series modules move from our facility to your site without the lead-time volatility that comes from third-party sourcing. Ecosystem components — inverters, battery storage, mounting structures, cabling, and smart monitoring units — are procured through a coordinated supply chain we manage directly.</p>
-          </div>
-
-          <div class="process-step reveal reveal-delay-4">
-            <div class="process-step-number" aria-hidden="true">4</div>
-            <h3 class="process-step-title">Construction and Commissioning</h3>
-            <p class="process-step-text">Installation is executed against the engineering drawings produced at stage two, so the system built in the field matches the system modelled at the outset. Commissioning includes system verification, performance benchmarking, and handover documentation. Our 30-year linear performance warranty on ACE Series modules gives owners and lenders a clear long-term performance baseline from day one.</p>
-          </div>
-
-          <div class="process-image-block reveal">
-            <img src="assets/epc-process-engineering.jpg" alt="Engineer performing energy simulation and site assessment on a computer workstation" loading="lazy" width="1140" height="340">
-            <p class="process-image-caption">In-house energy simulation: bankable yield models before procurement begins</p>
-          </div>
+        <div class="actions">
+          <button class="btn-primary" type="button" data-quote>Get a Quote</button>
+          <a class="btn-secondary" href="/contact">Contact Us</a>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
+  <!-- cta-band:end -->
+</main>
 
-    <div class="section-sep"></div>
-
-    <!-- =============================================
-         SOLUTION TYPES
-    ============================================= -->
-    <section id="epc-solution-types" aria-labelledby="solutions-heading">
-      <div class="solutions-section">
-        <div class="solutions-section-header">
-          <span class="section-kicker">Solution Types</span>
-          <h2 class="section-heading reveal" id="solutions-heading">EPC Capability Across Every Project Type</h2>
-          <p class="section-body reveal reveal-delay-1">Skkytop engineers and delivers projects across the full range of solar deployment formats, serving industries, institutions, MSMEs, utility-scale developers, government schemes, and off-grid communities.</p>
-        </div>
-
-        <div class="solutions-dual-image">
-          <div class="solution-image-card reveal reveal-delay-1">
-            <img src="assets/epc-ground-mount.jpg" alt="Rows of utility-scale ground-mount solar panels stretching to the horizon" loading="lazy" width="600" height="338">
-            <span class="solution-image-label">Ground-Mount Utility-Scale</span>
-          </div>
-          <div class="solution-image-card reveal reveal-delay-2">
-            <img src="assets/epc-floating-solar.jpg" alt="Floating solar panels installed on a calm reservoir at sunrise" loading="lazy" width="600" height="338">
-            <span class="solution-image-label">Floating Solar</span>
-          </div>
-        </div>
-
-        <div class="solutions-grid">
-          <!-- Rooftop -->
-          <div class="solution-card reveal reveal-delay-1">
-            <div class="solution-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            </div>
-            <h3 class="solution-card-title">Rooftop (Commercial, Industrial, and Institutional)</h3>
-            <p class="solution-card-text">Rooftop projects for factories, warehouses, office campuses, and institutions require precise structural load analysis and module configurations sized to available roof area and actual consumption patterns. We design to the roof, not to a standard template, with ACE Series modules available in flexible wattage configurations to fit irregular and constrained rooftop layouts.</p>
-          </div>
-
-          <!-- Ground-Mount -->
-          <div class="solution-card reveal reveal-delay-2">
-            <div class="solution-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </div>
-            <h3 class="solution-card-title">Ground-Mount Utility-Scale</h3>
-            <p class="solution-card-text">For utility-scale solar farm developers and government scheme operators, we deliver ground-mount EPC with energy yield simulations, optimised string design, and ALMM-certified ACE Series modules that meet PM-KUSUM and other central and state government procurement compliance requirements. Our planned 1.8 GW capacity by 2026 supports large-volume pipelines without supply interruption.</p>
-          </div>
-
-          <!-- Floating Solar -->
-          <div class="solution-card reveal reveal-delay-3">
-            <div class="solution-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20c2-2 4-3 6-3s4 1 6 3 4 3 6 3"/><path d="M2 14c2-2 4-3 6-3s4 1 6 3 4 3 6 3"/><path d="M12 3v8"/><circle cx="12" cy="3" r="1.5"/></svg>
-            </div>
-            <h3 class="solution-card-title">Floating Solar</h3>
-            <p class="solution-card-text">Floating installations place specific demands on structural integrity, module corrosion resistance, and cabling ingress protection. ACE Series modules carry IEC 61701 salt mist and IEC 62716 ammonia resistance certification. Our in-house engineering team designs the pontoon layout, mooring, and cable management to the specific surface area, depth, and wave characteristics of each water body.</p>
-          </div>
-
-          <!-- Hybrid -->
-          <div class="solution-card reveal reveal-delay-4">
-            <div class="solution-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            </div>
-            <h3 class="solution-card-title">Hybrid Systems</h3>
-            <p class="solution-card-text">Hybrid projects combine solar generation with battery storage to deliver reliable power across variable irradiance periods. Skkytop manages the full hybrid architecture as a single-source EPC engagement: generation array design, battery system integration, inverter selection, and smart monitoring configuration. This avoids coordination failures that occur when generation and storage are specified and installed by separate parties.</p>
-          </div>
-
-          <!-- Off-Grid -->
-          <div class="solution-card reveal reveal-delay-5">
-            <div class="solution-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h4M18 12h4M12 2v4M12 18v4"/><path d="M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M6.3 17.7l2.8-2.8M14.9 9.1l2.8-2.8"/></svg>
-            </div>
-            <h3 class="solution-card-title">Off-Grid and Microgrid</h3>
-            <p class="solution-card-text">For communities, rural infrastructure, and industrial facilities beyond the grid, Skkytop designs and builds off-grid and microgrid systems sized to real load profiles. Our in-house energy simulation establishes accurate daily and seasonal demand curves, so generation array and storage capacity are matched to actual consumption. ACE MAX modules with zero LID maintain output stability over multi-year off-grid deployment cycles.</p>
-          </div>
+<!-- lpb-footer:start - edit partials/footer.html, not this block -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="sf-grid">
+      <div class="sf-brand">
+        <a href="/" aria-label="Skkytop Power Limited, home"><img data-img="logo" src="/assets/logo/skkytop-logo.png" alt="Skkytop" width="1829" height="530" loading="lazy" srcset="/assets/logo/skkytop-logo-800.webp 800w, /assets/logo/skkytop-logo.png 1829w" sizes="200px"></a>
+        <p>High-efficiency solar modules, made in India for the world.</p>
+        <!-- TODO: replace # with the real social profile URLs -->
+        <div class="sf-social">
+          <a href="#" aria-label="Skkytop on LinkedIn"><svg class="icon" data-icon="linkedin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="#" aria-label="Skkytop on Instagram"><svg class="icon" data-icon="instagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+          <a href="#" aria-label="Skkytop on Facebook"><svg class="icon" data-icon="facebook" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" aria-label="Skkytop on YouTube"><svg class="icon" data-icon="youtube" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a>
+          <a href="#" aria-label="Skkytop on X"><svg class="icon" data-icon="brand-x" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h4.5L20 20h-4.5z"/><path d="M4 20l6.8-6.8"/><path d="M13.2 10.8L20 4"/></svg></a>
         </div>
       </div>
-    </section>
-
-    <div class="section-sep"></div>
-
-    <!-- =============================================
-         ECOSYSTEM SUPPLY
-    ============================================= -->
-    <section id="epc-ecosystem-supply" aria-labelledby="ecosystem-heading">
-      <div class="ecosystem-section">
-        <div class="ecosystem-inner">
-          <div class="ecosystem-header">
-            <div>
-              <span class="section-kicker">Ecosystem Supply</span>
-              <h2 class="section-heading reveal" id="ecosystem-heading">Single-Source Ecosystem Supply</h2>
-            </div>
-            <p class="ecosystem-header-body reveal reveal-delay-1">One of the most common failure points in EPC delivery is fragmented procurement: modules from one supplier, inverters from another, mounting from a third, with each vendor optimising for their own component rather than the system. Skkytop supplies the complete solar ecosystem under one procurement relationship, so every component is specified to work together and every delivery timeline is managed by the same team responsible for your engineering design.</p>
-          </div>
-
-          <div class="split-band">
-            <div class="split-image-col reveal">
-              <img src="assets/epc-ecosystem-components.jpg" alt="Solar ecosystem components including inverter, cables, battery storage, mounting rails, and monitoring unit arranged for display" loading="lazy" width="560" height="420">
-            </div>
-
-            <div class="split-content-col">
-              <div class="ecosystem-item reveal reveal-delay-1">
-                <h3 class="ecosystem-item-title">Inverters</h3>
-                <p class="ecosystem-item-text">Inverter specification is integrated into our energy simulation process at stage one. Inverter sizing, MPPT configuration, and string architecture are optimised against the actual module parameters of the ACE Series — including its positive power tolerance and current binning characteristics — rather than estimated against a generic datasheet.</p>
-              </div>
-
-              <div class="ecosystem-item reveal reveal-delay-2">
-                <h3 class="ecosystem-item-title">Battery Storage</h3>
-                <p class="ecosystem-item-text">Battery storage is sized against the energy simulation output and actual consumption profile established during the engineering phase. For hybrid and off-grid projects, storage capacity, charge-discharge cycling parameters, and thermal management requirements are specified as part of the same design process that produces the generation array layout.</p>
-              </div>
-
-              <div class="ecosystem-item reveal reveal-delay-3">
-                <h3 class="ecosystem-item-title">Mounting Structures</h3>
-                <p class="ecosystem-item-text">Mounting structures are designed and specified by our in-house structural engineering team to the same wind and snow load ratings that govern our module certifications: up to 2400 Pa wind and 5400 Pa snow. Ground-mount, rooftop, and floating pontoon configurations are all within scope, with structural drawings produced site-specifically.</p>
-              </div>
-
-              <div class="ecosystem-item reveal reveal-delay-4">
-                <h3 class="ecosystem-item-title">Cabling</h3>
-                <p class="ecosystem-item-text">DC and AC cabling specifications are produced as part of the system design, with cable sizing, routing, and ingress protection ratings matched to the installation environment. For floating and coastal projects, we specify to the corrosion and moisture exposure standards required by those conditions, consistent with the IEC 61701 and IEC 62716 certifications our modules carry.</p>
-              </div>
-
-              <div class="ecosystem-item reveal reveal-delay-5">
-                <h3 class="ecosystem-item-title">Smart Monitoring and Control Units</h3>
-                <p class="ecosystem-item-text">Smart monitoring and control units are integrated at the design stage, not added as an afterthought, so owners and operators have accurate generation data, fault detection, and performance benchmarking from the first day of operation. This supports both long-term performance tracking against our 30-year warranty baseline and ongoing O&amp;M decision-making.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-sep"></div>
-
-    <!-- =============================================
-         WHY SKKYTOP
-    ============================================= -->
-    <section id="epc-why-skkytop" aria-labelledby="why-heading">
-      <div class="why-section">
-        <div class="why-inner">
-          <div class="why-header">
-            <span class="section-kicker">Why Skkytop</span>
-            <h2 class="section-heading reveal" id="why-heading">Why EPC Companies and Developers Choose Skkytop</h2>
-            <p class="section-body reveal reveal-delay-1">The right EPC partner is not simply the one with the lowest module price. It is the one that removes risk from your project schedule, your performance commitments, and your compliance obligations.</p>
-          </div>
-
-          <div class="why-grid">
-            <div class="why-card reveal reveal-delay-1">
-              <div class="why-card-number" aria-hidden="true">01</div>
-              <h3 class="why-card-title">Vertically Integrated Manufacturing Reduces Supply-Chain Risk</h3>
-              <p class="why-card-text">Long lead times and unpredictable component availability have derailed more EPC project schedules than almost any other factor. Because Skkytop manufactures ACE Series modules at its own facility — with planned capacity scaling to 1.8 GW by 2026 — module supply is not subject to the allocation volatility and minimum-order fragmentation that affects third-party procurement.</p>
-            </div>
-
-            <div class="why-card reveal reveal-delay-2">
-              <div class="why-card-number" aria-hidden="true">02</div>
-              <h3 class="why-card-title">In-House Engineering Team</h3>
-              <p class="why-card-text">Our engineering work is not subcontracted to a design firm engaged per project. Skkytop's in-house team handles energy simulation, structural design, layout planning, and system architecture as an integrated capability. The engineers who model your project are the same team whose specifications govern procurement and construction.</p>
-            </div>
-
-            <div class="why-card reveal reveal-delay-3">
-              <div class="why-card-number" aria-hidden="true">03</div>
-              <h3 class="why-card-title">ALMM-Certified Modules for Government Scheme Eligibility</h3>
-              <p class="why-card-text">Projects under PM-KUSUM and other government procurement programmes require ALMM-certified modules. Skkytop's ACE Series carries ALMM certification alongside BIS and ISO compliance, so projects procuring through Skkytop are not at risk of disqualification on certification grounds during tender evaluation or post-award inspection.</p>
-            </div>
-
-            <div class="why-card reveal reveal-delay-4">
-              <div class="why-card-number" aria-hidden="true">04</div>
-              <h3 class="why-card-title">Founded on Decades of Power Generation and EPC Experience</h3>
-              <p class="why-card-text">Skkytop's founding team brings decades of experience across power generation and EPC project delivery. The engineering discipline built into our manufacturing process, our testing protocols, and our project delivery methodology reflects that background. EPC competence is part of how the company was originally conceived.</p>
-            </div>
-
-            <div class="why-card reveal reveal-delay-5">
-              <div class="why-card-number" aria-hidden="true">05</div>
-              <h3 class="why-card-title">Module Quality That Holds Up in the Field</h3>
-              <p class="why-card-text">A 30-year linear performance warranty means nothing if the modules fail in ways warranty claims cannot recover. Skkytop's warranty claim rate is under 0.07%, supported by an on-site NABL-accredited testing lab, pre and post EL testing for crack detection, and flash testing to verify power output before dispatch.</p>
-            </div>
-
-            <div class="why-commission-image reveal">
-              <img src="assets/epc-commissioning.jpg" alt="Engineers reviewing commissioning documentation at a completed solar installation site at dusk" loading="lazy" width="1140" height="300">
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =============================================
-         CTA BAND
-    ============================================= -->
-    <section id="epc-cta" aria-label="EPC project consultation call to action">
-      <div class="cta-band">
-        <div class="cta-band-inner">
-          <h2 class="cta-band-heading">Discuss Your <span class="accent-word">EPC Project</span></h2>
-          <p class="cta-band-body">Whether you are at feasibility stage or ready to move to detailed design, Skkytop's engineering team can begin with the specifics of your site, your load requirements, and your project timeline. Contact us to start the conversation.</p>
-          <div class="cta-band-actions">
-            <a href="#contact-section" class="btn btn-white">Discuss Your EPC Project</a>
-            <a href="/products" class="btn btn-ghost" style="color:rgba(255,255,255,0.75);border-color:rgba(255,255,255,0.3);">View ACE Series Modules</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =============================================
-         CONTACT SECTION
-    ============================================= -->
-    <section id="contact-section" aria-labelledby="contact-heading">
-      <div class="contact-inner">
-        <div class="contact-info">
-          <span class="section-kicker">Get in Touch</span>
-          <h2 class="section-heading reveal" id="contact-heading">Start the Conversation</h2>
-          <p class="section-body reveal reveal-delay-1">Share your project requirements and our EPC engineering team will respond with a detailed assessment. No generic estimates — we work from your site data.</p>
-
-          <div class="contact-detail-item reveal reveal-delay-2">
-            <div class="contact-detail-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            </div>
-            <div>
-              <p class="contact-detail-label">Email</p>
-              <a href="mailto:rahul@skkytop.com" class="contact-detail-value" style="color:var(--brand-accent);">rahul@skkytop.com</a>
-            </div>
-          </div>
-
-          <div class="contact-detail-item reveal reveal-delay-3">
-            <div class="contact-detail-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            </div>
-            <div>
-              <p class="contact-detail-label">Location</p>
-              <p class="contact-detail-value">Western India, near major seaports</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="contact-form-wrap reveal reveal-delay-1">
-          <h3 class="contact-form-title">Request an EPC Consultation</h3>
-          <form id="epc-contact-form" novalidate aria-label="EPC project consultation form">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="epc-name" class="form-label">Name <span aria-hidden="true">*</span></label>
-                <input type="text" id="epc-name" name="name" class="form-control" placeholder="Your name" required autocomplete="name">
-              </div>
-              <div class="form-group">
-                <label for="epc-email" class="form-label">Email <span aria-hidden="true">*</span></label>
-                <input type="email" id="epc-email" name="email" class="form-control" placeholder="you@company.com" required autocomplete="email">
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="epc-phone" class="form-label">Phone</label>
-                <input type="tel" id="epc-phone" name="phone" class="form-control" placeholder="+91 ..." autocomplete="tel">
-              </div>
-              <div class="form-group">
-                <label for="epc-company" class="form-label">Company</label>
-                <input type="text" id="epc-company" name="company" class="form-control" placeholder="Your organisation" autocomplete="organization">
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="epc-message" class="form-label">Project Details <span aria-hidden="true">*</span></label>
-              <textarea id="epc-message" name="message" class="form-control" placeholder="Describe your project: type (rooftop, ground-mount, etc.), approximate capacity, location, and timeline." required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary form-submit-btn">Send Project Enquiry</button>
-            <div class="form-message" id="epc-form-message" role="alert" aria-live="polite"></div>
-          </form>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Main page script -->
-  <script>
-    (function () {
-      'use strict';
-
-      // ---- Scroll-reveal via IntersectionObserver ----
-      try {
-        var revealEls = document.querySelectorAll('.reveal');
-        if (revealEls.length && 'IntersectionObserver' in window) {
-          var observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('in');
-                observer.unobserve(entry.target);
-              }
-            });
-          }, { threshold: 0.1, rootMargin: '0px 0px -48px 0px' });
-          revealEls.forEach(function (el) { observer.observe(el); });
-        } else {
-          revealEls.forEach(function (el) { el.classList.add('in'); });
-        }
-      } catch (e) {}
-
-      // ---- Hero parallax (subtle) ----
-      try {
-        var heroBg = document.querySelector('.page-hero-bg');
-        if (heroBg && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-          var ticking = false;
-          window.addEventListener('scroll', function () {
-            if (!ticking) {
-              requestAnimationFrame(function () {
-                var scrollY = window.scrollY;
-                var heroEl = document.getElementById('epc-hero');
-                if (heroEl && scrollY < heroEl.offsetHeight) {
-                  heroBg.style.transform = 'translateY(' + (scrollY * 0.28) + 'px)';
-                }
-                ticking = false;
-              });
-              ticking = true;
-            }
-          }, { passive: true });
-        }
-      } catch (e) {}
-
-      // ---- Pause animations on hidden tab ----
-      try {
-        document.addEventListener('visibilitychange', function () {
-          if (document.hidden) {
-            document.body.classList.add('tab-hidden');
-          } else {
-            document.body.classList.remove('tab-hidden');
-          }
-        });
-      } catch (e) {}
-
-    })();
-  </script>
-
-  <!-- Contact form script — isolated per OPERATING MODE -->
-  <script>
-    (function () {
-      'use strict';
-      var PROJECT_ID = "skkytop";
-
-      var form = document.getElementById('epc-contact-form');
-      var msgBox = document.getElementById('epc-form-message');
-
-      if (!form || !msgBox) return;
-
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-
-        var name = (document.getElementById('epc-name') || {}).value || '';
-        var email = (document.getElementById('epc-email') || {}).value || '';
-        var phone = (document.getElementById('epc-phone') || {}).value || '';
-        var company = (document.getElementById('epc-company') || {}).value || '';
-        var message = (document.getElementById('epc-message') || {}).value || '';
-
-        if (!name.trim() || !email.trim() || !message.trim()) {
-          msgBox.className = 'form-message error';
-          msgBox.textContent = 'Please fill in your name, email, and project details before submitting.';
-          return;
-        }
-
-        var submitBtn = form.querySelector('button[type="submit"]');
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = 'Sending…';
-        }
-
-        msgBox.className = 'form-message';
-        msgBox.textContent = '';
-
-        fetch('https://studio.b2botix.ai/api/leads', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            projectId: PROJECT_ID,
-            name: name,
-            email: email,
-            phone: phone,
-            company: company,
-            message: message
-          })
-        })
-        .then(function (res) {
-          return res.json().then(function (data) {
-            return { ok: res.ok, status: res.status, data: data };
-          });
-        })
-        .then(function (result) {
-          if (result.ok) {
-            msgBox.className = 'form-message success';
-            msgBox.textContent = "Thank you. Your enquiry has been received and our EPC engineering team will be in touch shortly.";
-            form.reset();
-          } else {
-            var errMsg = (result.data && result.data.error) ? result.data.error : 'Something went wrong. Please try again or email us directly at rahul@skkytop.com.';
-            msgBox.className = 'form-message error';
-            msgBox.textContent = errMsg;
-          }
-        })
-        .catch(function () {
-          msgBox.className = 'form-message error';
-          msgBox.textContent = 'Unable to send your message right now. Please email us directly at rahul@skkytop.com.';
-        })
-        .finally(function () {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Send Project Enquiry';
-          }
-        });
-      });
-    })();
-  </script>
-
-<!-- lpb-footer:start — edit partials/footer.html, not this block -->
-<footer id="footer">
-  <style>
-    #footer {
-      background: #0d1a36;
-      color: rgba(255,255,255,0.78);
-      font-family: var(--font-body, 'inter', system-ui, sans-serif);
-      padding: 4rem 2rem 1.5rem;
-      margin-top: 0;
-    }
-    #footer .footer-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-    }
-    #footer .footer-top {
-      display: grid;
-      grid-template-columns: 1.6fr repeat(3, 1fr);
-      gap: 3rem 2rem;
-      padding-bottom: 3rem;
-      border-bottom: 1px solid rgba(255,255,255,0.10);
-    }
-    #footer .footer-brand-col {}
-    #footer .footer-logo-slot {
-      margin-bottom: 1rem;
-      display: block;
-    }
-    #footer .footer-tagline {
-      font-size: 0.875rem;
-      line-height: 1.65;
-      color: rgba(255,255,255,0.60);
-      max-width: 280px;
-      margin: 0 0 1.4rem;
-    }
-    #footer .footer-contact-block {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-    #footer .footer-contact-item {
-      font-size: 0.84rem;
-      color: rgba(255,255,255,0.65);
-      display: flex;
-      align-items: flex-start;
-      gap: 0.5rem;
-    }
-    #footer .footer-contact-item a {
-      color: rgba(255,255,255,0.65);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-    #footer .footer-contact-item a:hover {
-      color: var(--brand-accent-2, #ff7a00);
-    }
-    #footer .footer-contact-icon {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-      margin-top: 2px;
-      opacity: 0.55;
-      fill: currentColor;
-    }
-    #footer .footer-col-heading {
-      font-family: var(--font-display, 'sora', system-ui, sans-serif);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.40);
-      margin: 0 0 1.1rem;
-    }
-    #footer .footer-col-links {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-    #footer .footer-col-links li a {
-      font-size: 0.875rem;
-      color: rgba(255,255,255,0.68);
-      text-decoration: none;
-      transition: color 0.2s ease;
-      line-height: 1.4;
-    }
-    #footer .footer-col-links li a:hover {
-      color: #fff;
-    }
-    #footer .footer-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      padding-top: 1.5rem;
-      font-size: 0.78rem;
-      color: rgba(255,255,255,0.35);
-    }
-    #footer .footer-bottom-left {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    #footer .footer-accent-rule {
-      display: block;
-      width: 32px;
-      height: 2px;
-      background: var(--brand-accent, #0a3fa8);
-      border-radius: 2px;
-      margin-bottom: 1.2rem;
-    }
-    @media (max-width: 900px) {
-      #footer .footer-top {
-        grid-template-columns: 1fr 1fr;
-        gap: 2.5rem 1.5rem;
-      }
-    }
-    @media (max-width: 560px) {
-      #footer .footer-top {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-      #footer .footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-  </style>
-
-  <div class="footer-inner">
-    <div class="footer-top">
-      <!-- Brand col -->
-      <div class="footer-brand-col">
-        <span class="footer-logo-slot"><img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/skkytop.webp" alt="Skkytop logo" style="max-height:32px;width:auto;object-fit:contain;display:block" loading="lazy"></span>
-        <p class="footer-tagline">Premium solar AC products engineered for Indian industry. Reliable, efficient, and built for the demands of EPC and commercial scale.</p>
-        <div class="footer-contact-block">
-          <span class="footer-contact-item">
-            <svg class="footer-contact-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm6 5.72L3.37 4h9.26L8 7.72zM3 6.41V12h10V6.41L8.55 9.8a1 1 0 0 1-1.1 0L3 6.41z"/></svg>
-            <a href="mailto:rahul@skkytop.com">rahul@skkytop.com</a>
-          </span>
-          <span class="footer-contact-item">
-            <svg class="footer-contact-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a5 5 0 1 1 0 10A5 5 0 0 1 8 1zM1.5 15c0-2.485 2.91-4.5 6.5-4.5s6.5 2.015 6.5 4.5H1.5z"/></svg>
-            Western India, near major seaports
-          </span>
-        </div>
-      </div>
-
-      <!-- Products col -->
-      <div>
-        <span class="footer-accent-rule" aria-hidden="true"></span>
-        <p class="footer-col-heading">Products</p>
-        <ul class="footer-col-links" role="list">
-          <li><a href="/products">All Products</a></li>
-          <li><a href="/products-ace-pro">ACE Pro</a></li>
-          <li><a href="/products-ace-max">ACE MAX</a></li>
+      <nav aria-labelledby="sfCompany">
+        <h2 id="sfCompany">Company</h2>
+        <ul>
+          <li><a href="/company#about">About Skkytop</a></li>
+          <li><a href="/company#manufacturing">Manufacturing</a></li>
+          <li><a href="/company#quality">Quality</a></li>
+          <li><a href="/company#sustainability">Sustainability</a></li>
           <li><a href="/epc-solutions">EPC Solutions</a></li>
+          <li><a href="/sectors">Sectors</a></li>
         </ul>
-      </div>
-
-      <!-- Sectors col -->
-      <div>
-        <span class="footer-accent-rule" aria-hidden="true"></span>
-        <p class="footer-col-heading">Sectors</p>
-        <ul class="footer-col-links" role="list">
-          <li><a href="/sectors-industries-msme">Industries &amp; MSME</a></li>
-          <li><a href="/sectors-epc-developers">EPC &amp; Developers</a></li>
-          <li><a href="/sectors-government">Government</a></li>
-          <li><a href="/sectors-export">Export Markets</a></li>
+      </nav>
+      <nav aria-labelledby="sfProducts">
+        <h2 id="sfProducts">Products</h2>
+        <ul>
+          <!-- footer-products:start (generated by scripts/build.js from data/products.json) -->
+          <li><a href="/products/ace-540-555">ACE 540–555 Wp</a></li>
+          <li><a href="/products/ace-580-600">ACE 580–600 Wp</a></li>
+          <li><a href="/products/ace-pro-580-605">ACE Pro 580–605 Wp</a></li>
+          <li><a href="/products/ace-max-610-625">ACE MAX 610–625 Wp</a></li>
+          <li><a href="/products/ace-max-615-650">ACE MAX 615–650 Wp</a></li>
+          <!-- footer-products:end -->
         </ul>
-      </div>
-
-      <!-- Company col -->
-      <div>
-        <span class="footer-accent-rule" aria-hidden="true"></span>
-        <p class="footer-col-heading">Company</p>
-        <ul class="footer-col-links" role="list">
-          <li><a href="/manufacturing">Manufacturing</a></li>
-          <li><a href="/about">About Us</a></li>
+      </nav>
+      <nav aria-labelledby="sfResources">
+        <h2 id="sfResources">Resources</h2>
+        <ul>
+          <li><a href="/downloads">Downloads</a></li>
+          <li><a href="/downloads#datasheets">Datasheets</a></li>
+          <li><a href="/downloads#certificates">Certificates</a></li>
+          <li><a href="/products#compare">Compare modules</a></li>
           <li><a href="/insights">Insights</a></li>
         </ul>
+      </nav>
+      <div>
+        <h2>Contact</h2>
+        <ul class="sf-contact">
+          <li><svg class="icon" data-icon="map-pin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span><strong>Skkytop Power Limited</strong>Western India, near major seaports</span></li>
+          <!-- TODO: replace placeholder phone number -->
+          <li><svg class="icon" data-icon="phone" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+910000000000">+91 00000 00000</a></li>
+          <li><svg class="icon" data-icon="mail" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><a href="mailto:rahul@skkytop.com">rahul@skkytop.com</a></li>
+        </ul>
       </div>
     </div>
-
-    <div class="footer-bottom">
-      <div class="footer-bottom-left">
-        <span>&copy; <span id="footerYear"></span> SKKYTOP. All rights reserved.</span>
-        <span style="color:rgba(255,255,255,0.18)">|</span>
-        <span>Imagery on this site may include AI-generated visuals for illustrative purposes.</span>
-      </div>
-      <span>Made in India</span>
+    <div class="sf-bottom">
+      <span>&copy; <span data-year>2026</span> Skkytop Power Limited. All rights reserved.</span>
+      <span>Made in India. Made for the World.</span>
     </div>
   </div>
-
-  <script>
-    (function () {
-      try {
-        var el = document.getElementById('footerYear');
-        if (el) el.textContent = new Date().getFullYear();
-      } catch (e) {}
-    })();
-  </script>
 </footer>
+
+<dialog class="quote-modal" id="quoteModal" aria-labelledby="quoteTitle" aria-describedby="quoteDesc">
+  <div class="qm-scroll">
+    <div class="qm-head">
+      <div>
+        <img data-img="logo" src="/assets/logo/skkytop-logo.png" alt="" width="1829" height="530" loading="lazy" srcset="/assets/logo/skkytop-logo-800.webp 800w, /assets/logo/skkytop-logo.png 1829w" sizes="200px">
+        <span class="eyebrow">Get a Quote</span>
+        <h2 id="quoteTitle">Tell us about your project</h2>
+        <p id="quoteDesc">We reply with the right module, datasheets and pricing.</p>
+      </div>
+      <button class="icon-btn qm-close" type="button" aria-label="Close"><svg class="icon" data-icon="x" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <form class="form-grid" id="quoteForm">
+      <div class="field"><label for="q-name">Name *</label><input id="q-name" name="name" required autocomplete="name"></div>
+      <div class="field"><label for="q-company">Company</label><input id="q-company" name="company" autocomplete="organization"></div>
+      <div class="field"><label for="q-email">Email *</label><input id="q-email" name="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="q-product">Product</label>
+        <select id="q-product" name="product">
+          <!-- quote-products:start (generated by scripts/build.js from data/products.json) -->
+          <option value="ace-540-555">ACE 540–555 Wp</option>
+          <option value="ace-580-600">ACE 580–600 Wp</option>
+          <option value="ace-pro-580-605">ACE Pro 580–605 Wp</option>
+          <option value="ace-max-610-625">ACE MAX 610–625 Wp</option>
+          <option value="ace-max-615-650">ACE MAX 615–650 Wp</option>
+          <!-- quote-products:end -->
+          <option value="" selected>Not sure yet</option>
+        </select>
+      </div>
+      <div class="field"><label for="q-quantity">Project size</label><input id="q-quantity" name="quantity" placeholder="e.g. 5 MW or 2,000 modules"></div>
+      <div class="field full"><label for="q-location">Delivery location</label><input id="q-location" name="location" placeholder="City, state or country" autocomplete="country-name"></div>
+      <div class="field full"><label for="q-message">Message</label><textarea id="q-message" name="message" placeholder="Application, timeline, certifications needed"></textarea></div>
+      <div class="form-actions full">
+        <button class="btn-primary" type="submit">Send Request</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<script src="/assets/js/main.js" defer></script>
 <!-- lpb-footer:end -->
 </body>
 </html>

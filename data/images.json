@@ -1,0 +1,37 @@
+{
+  "_readme": "Single source for every image on the site. To swap a photo, change its src (and width/height, and srcset if you have a smaller copy), then run: node scripts/build.js. Elements use data-img=\"slotName\" and the build stamps src, srcset, width and height into every page and partial. source: existing = was already in /assets, stock = free Unsplash photo (see assets/images/IMAGE-CREDITS.md), placeholder = no image yet (CSS gradient shows). The logo also works as an .svg file.",
+
+  "logo": { "src": "/assets/logo/skkytop-logo.png", "srcset": [["/assets/logo/skkytop-logo-800.webp", 800], ["/assets/logo/skkytop-logo.png", 1829]], "sizes": "200px", "width": 1829, "height": 530, "source": "existing", "recommended": "SVG (preferred), or transparent PNG at least 1200 px wide. For an SVG, set src to the .svg, set width/height to its viewBox size and remove srcset/sizes." },
+
+  "heroSlide1": { "src": "/assets/images/hero-solar-field-sky.webp", "srcset": [["/assets/images/hero-solar-field-sky-1200.webp", 1200], ["/assets/images/hero-solar-field-sky.webp", 2400]], "width": 2400, "height": 1597, "source": "stock", "recommended": "2400 x 1350 landscape, bright sky on the right" },
+  "heroSlide2": { "src": "/assets/images/solar-panels-closeup.webp", "srcset": [["/assets/images/solar-panels-closeup-1200.webp", 1200], ["/assets/images/solar-panels-closeup.webp", 2400]], "width": 2400, "height": 1507, "source": "stock", "recommended": "2400 x 1350 landscape, module close-up" },
+  "heroSlide3": { "src": "/assets/images/port-containers-aerial.webp", "srcset": [["/assets/images/port-containers-aerial-1200.webp", 1200], ["/assets/images/port-containers-aerial.webp", 2400]], "width": 2400, "height": 1350, "source": "stock", "recommended": "2400 x 1350 landscape, port or dispatch" },
+
+  "aboutPhoto": { "src": "/assets/mfg-vertical-integration.jpg", "width": 1200, "height": 896, "source": "existing", "recommended": "1600 x 1200, factory floor or installation" },
+  "whyBg": { "src": "/assets/images/rooftop-solar-sunset.webp", "srcset": [["/assets/images/rooftop-solar-sunset-1200.webp", 1200], ["/assets/images/rooftop-solar-sunset.webp", 2400]], "width": 2400, "height": 1624, "source": "stock", "recommended": "2400 x 1350 landscape, calm and not too busy" },
+  "mfgManufacturing": { "src": "/assets/manufacturing-lab.jpg", "width": 1376, "height": 768, "source": "existing", "recommended": "1200 x 1600 portrait, production line" },
+  "mfgQuality": { "src": "/assets/mfg-el-testing.jpg", "width": 1200, "height": 896, "source": "existing", "recommended": "1200 x 1600 portrait, EL or flash testing" },
+  "mfgLogistics": { "src": "/assets/global-export.jpg", "width": 1376, "height": 768, "source": "existing", "recommended": "1200 x 1600 portrait, port or warehouse" },
+
+  "companyHero": { "src": "/assets/images/factory-rooftop-solar.webp", "srcset": [["/assets/images/factory-rooftop-solar-1200.webp", 1200], ["/assets/images/factory-rooftop-solar.webp", 2400]], "width": 2400, "height": 1597, "source": "stock", "recommended": "2400 x 1200, Skkytop facility exterior" },
+  "companyManufacturing": { "src": "/assets/supply-reliability.jpg", "width": 1200, "height": 800, "source": "existing", "recommended": "1600 x 1200, Skkytop production line" },
+  "companyLogistics": { "src": "/assets/global-export.jpg", "width": 1376, "height": 768, "source": "existing", "recommended": "1600 x 1200, warehouse or container loading" },
+  "companySustainability": { "src": "/assets/mfg-sustainability.jpg", "width": 1200, "height": 896, "source": "existing", "recommended": "1600 x 1200, solar-powered facility roof" },
+
+  "productsHero": { "src": "/assets/images/rooftop-solar-array.webp", "srcset": [["/assets/images/rooftop-solar-array-1200.webp", 1200], ["/assets/images/rooftop-solar-array.webp", 2400]], "width": 2400, "height": 1350, "source": "stock", "recommended": "2400 x 1200, ACE modules installed" },
+  "epcHero": { "src": "/assets/images/solar-farm-hills.webp", "srcset": [["/assets/images/solar-farm-hills-1200.webp", 1200], ["/assets/images/solar-farm-hills.webp", 2400]], "width": 2400, "height": 1443, "source": "stock", "recommended": "2400 x 1200, a Skkytop EPC project" },
+  "epcRooftop": { "src": "/assets/ind-hero-industrial-solar.jpg", "width": 1376, "height": 768, "source": "existing", "recommended": "1200 x 900, rooftop project" },
+  "epcGround": { "src": "/assets/epc-ground-mount.jpg", "width": 1280, "height": 720, "source": "existing", "recommended": "1200 x 900, ground-mount project" },
+  "epcFloating": { "src": "/assets/epc-floating-solar.jpg", "width": 1280, "height": 720, "source": "existing", "recommended": "1200 x 900, floating solar project" },
+  "epcEcosystem": { "src": "/assets/hero-epc-supply.jpg", "width": 1376, "height": 768, "source": "existing", "recommended": "1600 x 1200, inverters, storage and structures" },
+  "sectorsHero": { "src": "/assets/images/solar-farm-aerial.webp", "srcset": [["/assets/images/solar-farm-aerial-1200.webp", 1200], ["/assets/images/solar-farm-aerial.webp", 2400]], "width": 2400, "height": 1350, "source": "stock", "recommended": "2400 x 1200, utility-scale farm" },
+  "sectorUtility": { "src": "/assets/epc-ground-mount.jpg", "width": 1280, "height": 720, "source": "existing", "recommended": "1600 x 1200, utility-scale farm" },
+  "sectorIndustry": { "src": "/assets/ind-hero-industrial-solar.jpg", "width": 1376, "height": 768, "source": "existing", "recommended": "1600 x 1200, industrial rooftop" },
+  "sectorGovernment": { "src": "/assets/gov-hero-rural-solar.jpg", "width": 1376, "height": 768, "source": "existing", "recommended": "1600 x 1200, PM-KUSUM or rural project" },
+  "sectorExport": { "src": "/assets/global-export.jpg", "width": 1376, "height": 768, "source": "existing", "recommended": "1600 x 1200, export dispatch" },
+  "downloadsHero": { "src": "/assets/images/solar-panels-closeup.webp", "srcset": [["/assets/images/solar-panels-closeup-1200.webp", 1200], ["/assets/images/solar-panels-closeup.webp", 2400]], "width": 2400, "height": 1507, "source": "stock", "recommended": "2400 x 1200, module detail" },
+  "insightsHero": { "src": "/assets/images/rooftop-solar-sunset.webp", "srcset": [["/assets/images/rooftop-solar-sunset-1200.webp", 1200], ["/assets/images/rooftop-solar-sunset.webp", 2400]], "width": 2400, "height": 1624, "source": "stock", "recommended": "2400 x 1200, any calm solar scene" },
+  "contactHero": { "src": "/assets/images/port-containers-aerial.webp", "srcset": [["/assets/images/port-containers-aerial-1200.webp", 1200], ["/assets/images/port-containers-aerial.webp", 2400]], "width": 2400, "height": 1350, "source": "stock", "recommended": "2400 x 1200, facility or team" },
+
+  "product": { "src": "/assets/Panel.webp", "width": 869, "height": 1764, "source": "existing", "recommended": "Each product can have its own image: set \"image\" per product in data/products.json (1000 x 2000, front view)" }
+}

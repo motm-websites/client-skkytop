@@ -1,0 +1,347 @@
+{
+  "common": {
+    "productWarranty": "12-year product warranty",
+    "performanceWarranty": "30-year linear performance warranty",
+    "productCertifications": [
+      "IS 14286",
+      "IEC 61215",
+      "IEC 61730",
+      "IEC 62804",
+      "IEC 61853",
+      "IEC 61701",
+      "IEC 62716"
+    ],
+    "managementCertifications": [
+      "ISO 9001:2015",
+      "ISO 14001:2015",
+      "ISO 45001:2018"
+    ],
+    "compliance": [
+      "ALMM",
+      "BIS",
+      "PID"
+    ]
+  },
+  "products": [
+    {
+      "slug": "ace-540-555",
+      "name": "ACE",
+      "range": "540–555 Wp",
+      "technology": "Mono PERC",
+      "techLine": "Mono PERC, 144 half-cut cells",
+      "cells": "144 half-cut cells",
+      "efficiency": "Up to 21.56%",
+      "dimensions": "2278 × 1134 × 30 mm",
+      "weight": "31.5 kg",
+      "image": "/assets/Panel.webp",
+      "title": "ACE 540–555 Wp | Mono PERC Half-Cut Module | Skkytop",
+      "summary": "A compact 144 half-cut cell Mono PERC module with up to 21.56% efficiency.",
+      "extraSpecs": [],
+      "features": [
+        [
+          "grid-3x3",
+          "144 half-cut Mono PERC cells",
+          "Lower resistive loss and better shade tolerance."
+        ],
+        [
+          "zap",
+          "Positive power tolerance",
+          "Current-binned to cut string mismatch."
+        ],
+        [
+          "shield-check",
+          "PID tested to IEC 62804",
+          "Output holds in long high-voltage strings."
+        ],
+        [
+          "scan-line",
+          "EL and flash tested",
+          "Imaged before and after lamination."
+        ],
+        [
+          "droplet",
+          "Salt mist and ammonia tested",
+          "IEC 61701 and IEC 62716 for harsh sites."
+        ],
+        [
+          "badge-check",
+          "ALMM listed, BIS compliant",
+          "Ready for government tenders."
+        ]
+      ]
+    },
+    {
+      "slug": "ace-580-600",
+      "name": "ACE",
+      "range": "580–600 Wp",
+      "technology": "Mono PERC",
+      "techLine": "Mono PERC, 156 half-cut cells",
+      "cells": "156 half-cut cells",
+      "efficiency": "Up to 21.48%",
+      "dimensions": "2463 × 1134 × 30 mm",
+      "weight": "32.5 kg",
+      "image": "/assets/Panel.webp",
+      "title": "ACE 580–600 Wp | Mono PERC Half-Cut Module | Skkytop",
+      "summary": "A 156 half-cut cell Mono PERC module with up to 600 Wp per panel.",
+      "extraSpecs": [],
+      "features": [
+        [
+          "grid-3x3",
+          "156 half-cut Mono PERC cells",
+          "More power from a single, proven format."
+        ],
+        [
+          "zap",
+          "Positive power tolerance",
+          "Current-binned to cut string mismatch."
+        ],
+        [
+          "shield-check",
+          "PID tested to IEC 62804",
+          "Output holds in long high-voltage strings."
+        ],
+        [
+          "scan-line",
+          "EL and flash tested",
+          "Imaged before and after lamination."
+        ],
+        [
+          "droplet",
+          "Salt mist and ammonia tested",
+          "IEC 61701 and IEC 62716 for harsh sites."
+        ],
+        [
+          "badge-check",
+          "ALMM listed, BIS compliant",
+          "Ready for government tenders."
+        ]
+      ]
+    },
+    {
+      "slug": "ace-pro-580-605",
+      "name": "ACE Pro",
+      "range": "580–605 Wp",
+      "technology": "N-Type TOPCon",
+      "techLine": "N-Type TOPCon, bifacial",
+      "cells": "144 half-cut cells",
+      "efficiency": null,
+      "dimensions": "2278 × 1134 × 30 mm",
+      "weight": "32.5 kg",
+      "image": "/assets/Panel.webp",
+      "title": "ACE Pro 580–605 Wp | N-Type TOPCon Module | Skkytop",
+      "summary": "N-Type TOPCon up to 605 Wp, with 80 ± 5% bifaciality and a 1500 VDC rating.",
+      "extraSpecs": [
+        [
+          "Bifaciality",
+          "80 ± 5%"
+        ],
+        [
+          "Temperature Coefficient of Pmax",
+          "-0.29%/°C"
+        ],
+        [
+          "Maximum System Voltage",
+          "1500 VDC"
+        ]
+      ],
+      "features": [
+        [
+          "layers",
+          "80 ± 5% bifaciality",
+          "Extra yield from the rear face."
+        ],
+        [
+          "thermometer",
+          "-0.29%/°C temperature coefficient",
+          "Holds output on hot days."
+        ],
+        [
+          "zap",
+          "1500 VDC system voltage",
+          "Longer strings, lower BOS cost."
+        ],
+        [
+          "scan-line",
+          "EL and flash tested",
+          "Imaged before and after lamination."
+        ],
+        [
+          "droplet",
+          "Salt mist and ammonia tested",
+          "IEC 61701 and IEC 62716 for harsh sites."
+        ],
+        [
+          "badge-check",
+          "ALMM listed, BIS compliant",
+          "Ready for government tenders."
+        ]
+      ]
+    },
+    {
+      "slug": "ace-max-610-625",
+      "name": "ACE MAX",
+      "range": "610–625 Wp",
+      "technology": "N-Type TOPCon",
+      "techLine": "N-Type TOPCon, bifacial glass-glass",
+      "cells": "132 half-cut cells",
+      "efficiency": "Up to 23.14%",
+      "dimensions": "2382 × 1133 × 30 mm",
+      "weight": "33 kg",
+      "image": "/assets/Panel.webp",
+      "title": "ACE MAX 610–625 Wp | Bifacial TOPCon Module | Skkytop",
+      "summary": "Bifacial N-Type TOPCon with up to 23.14% efficiency and zero LID.",
+      "extraSpecs": [
+        [
+          "Light Induced Degradation",
+          "Zero LID"
+        ],
+        [
+          "First-Year Degradation",
+          "1.00%"
+        ],
+        [
+          "Annual Degradation (Year 2 onwards)",
+          "0.40%"
+        ]
+      ],
+      "features": [
+        [
+          "layers",
+          "Bifacial N-Type TOPCon",
+          "132 half-cut cells, glass-to-glass."
+        ],
+        [
+          "sun",
+          "Zero LID",
+          "No early light-induced power loss."
+        ],
+        [
+          "chart-column",
+          "0.40% annual degradation",
+          "1.00% in year one, then 0.40% a year."
+        ],
+        [
+          "zap",
+          "Positive power tolerance",
+          "Current-binned to cut string mismatch."
+        ],
+        [
+          "scan-line",
+          "EL and flash tested",
+          "Imaged before and after lamination."
+        ],
+        [
+          "badge-check",
+          "ALMM listed, BIS compliant",
+          "Ready for government tenders."
+        ]
+      ]
+    },
+    {
+      "slug": "ace-max-615-650",
+      "name": "ACE MAX",
+      "range": "615–650 Wp",
+      "technology": "N-Type TOPCon",
+      "techLine": "N-Type TOPCon, bifacial glass-glass",
+      "cells": "132 half-cut cells",
+      "efficiency": "Up to 24.06%",
+      "dimensions": "2382 × 1133 × 30 mm",
+      "weight": "33 kg",
+      "image": "/assets/Panel.webp",
+      "title": "ACE MAX 615–650 Wp | High-Power Bifacial TOPCon Module | Skkytop",
+      "summary": "Our highest-output module: up to 650 Wp and 24.06% efficiency.",
+      "extraSpecs": [
+        [
+          "Bifacial Gain",
+          "Up to 27.67% effective efficiency"
+        ],
+        [
+          "Light Induced Degradation",
+          "Zero LID"
+        ],
+        [
+          "First-Year Degradation",
+          "1.00%"
+        ],
+        [
+          "Annual Degradation (Year 2 onwards)",
+          "0.40%"
+        ]
+      ],
+      "features": [
+        [
+          "layers",
+          "Up to 27.67% with bifacial gain",
+          "Effective efficiency with rear-side light."
+        ],
+        [
+          "sun",
+          "Zero LID",
+          "No early light-induced power loss."
+        ],
+        [
+          "chart-column",
+          "0.40% annual degradation",
+          "1.00% in year one, then 0.40% a year."
+        ],
+        [
+          "zap",
+          "Positive power tolerance",
+          "Current-binned to cut string mismatch."
+        ],
+        [
+          "scan-line",
+          "EL and flash tested",
+          "Imaged before and after lamination."
+        ],
+        [
+          "badge-check",
+          "ALMM listed, BIS compliant",
+          "Ready for government tenders."
+        ]
+      ]
+    }
+  ],
+  "certificates": [
+    {
+      "slug": "iec-61215",
+      "name": "IEC 61215",
+      "desc": "Design qualification and type approval"
+    },
+    {
+      "slug": "iec-61730",
+      "name": "IEC 61730",
+      "desc": "Module safety qualification"
+    },
+    {
+      "slug": "iec-62804",
+      "name": "IEC 62804",
+      "desc": "PID resistance"
+    },
+    {
+      "slug": "is-14286-bis",
+      "name": "IS 14286 / BIS",
+      "desc": "Indian standard for PV modules"
+    },
+    {
+      "slug": "almm",
+      "name": "ALMM listing",
+      "desc": "Approved List of Models and Manufacturers"
+    },
+    {
+      "slug": "iso-9001",
+      "name": "ISO 9001:2015",
+      "desc": "Quality management"
+    },
+    {
+      "slug": "iso-14001",
+      "name": "ISO 14001:2015",
+      "desc": "Environmental management"
+    },
+    {
+      "slug": "iso-45001",
+      "name": "ISO 45001:2018",
+      "desc": "Occupational health and safety"
+    }
+  ]
+}

@@ -6,5 +6,5 @@
    node .lpb/preview.js
    ```
 3. Open http://localhost:5500 (or whatever port it prints, if 5500 is busy).
-4. Edit `partials/head.html`, `partials/header.html`, or `partials/footer.html`, then refresh the browser — your change shows up immediately, stamped into every page, exactly as it will look once deployed.
+4. Edit `partials/head.html`, `partials/header.html`, or `partials/footer.html`, then refresh the browser. Your change shows up immediately, stamped into every page, exactly as it will look once deployed.
 5. Push to `main` when you're happy with it. The real deploy stamps the same way; nothing here ever writes to disk or needs a build step.

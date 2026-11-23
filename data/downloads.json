@@ -1,0 +1,15 @@
+[
+  { "title": "ACE 540–555 Wp Datasheet", "type": "Datasheet", "product": "ace-540-555", "thumbnail": "/assets/Panel.webp", "pdf": "" },
+  { "title": "ACE 580–600 Wp Datasheet", "type": "Datasheet", "product": "ace-580-600", "thumbnail": "/assets/Panel.webp", "pdf": "" },
+  { "title": "ACE Pro 580–605 Wp Datasheet", "type": "Datasheet", "product": "ace-pro-580-605", "thumbnail": "/assets/Panel.webp", "pdf": "" },
+  { "title": "ACE MAX 610–625 Wp Datasheet", "type": "Datasheet", "product": "ace-max-610-625", "thumbnail": "/assets/Panel.webp", "pdf": "" },
+  { "title": "ACE MAX 615–650 Wp Datasheet", "type": "Datasheet", "product": "ace-max-615-650", "thumbnail": "/assets/Panel.webp", "pdf": "" },
+  { "title": "IS 14286 (BIS)", "type": "Certificate", "thumbnail": "", "pdf": "" },
+  { "title": "IEC 61215 & IEC 61730", "type": "Certificate", "thumbnail": "", "pdf": "" },
+  { "title": "IEC 62804 (PID)", "type": "Certificate", "thumbnail": "", "pdf": "" },
+  { "title": "IEC 61853, 61701 & 62716", "type": "Certificate", "thumbnail": "", "pdf": "" },
+  { "title": "ALMM Listing", "type": "Certificate", "thumbnail": "", "pdf": "" },
+  { "title": "ISO 9001:2015", "type": "Certificate", "thumbnail": "", "pdf": "" },
+  { "title": "ISO 14001:2015", "type": "Certificate", "thumbnail": "", "pdf": "" },
+  { "title": "ISO 45001:2018", "type": "Certificate", "thumbnail": "", "pdf": "" }
+]
