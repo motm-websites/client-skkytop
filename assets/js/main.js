@@ -3,7 +3,7 @@
    home hero carousel, technology hotspots, product 3D viewer, downloads filter. */
 (function () {
   'use strict';
-  var LEAD_ENDPOINT = 'https://studio.b2botix.ai/api/leads';
+  var LEAD_ENDPOINT = 'https://studio.forgegrowth.agency/api/leads';
   var PROJECT = 'skkytop';
   var root = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
