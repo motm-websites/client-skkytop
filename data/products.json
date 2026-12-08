@@ -34,6 +34,7 @@
       "dimensions": "2278 × 1134 × 30 mm",
       "weight": "31.5 kg",
       "image": "/assets/Panel.webp",
+      "pdf": "/datasheets/skkytop-ace-540-555-datasheet.pdf",
       "title": "ACE 540–555 Wp | Mono PERC Half-Cut Module | Skkytop",
       "summary": "A compact 144 half-cut cell Mono PERC module with up to 21.56% efficiency.",
       "extraSpecs": [],
@@ -81,6 +82,7 @@
       "dimensions": "2463 × 1134 × 30 mm",
       "weight": "32.5 kg",
       "image": "/assets/Panel.webp",
+      "pdf": "/datasheets/skkytop-ace-580-600-datasheet.pdf",
       "title": "ACE 580–600 Wp | Mono PERC Half-Cut Module | Skkytop",
       "summary": "A 156 half-cut cell Mono PERC module with up to 600 Wp per panel.",
       "extraSpecs": [],
@@ -128,6 +130,7 @@
       "dimensions": "2278 × 1134 × 30 mm",
       "weight": "32.5 kg",
       "image": "/assets/Panel.webp",
+      "pdf": "/datasheets/skkytop-ace-pro-580-605-datasheet.pdf",
       "title": "ACE Pro 580–605 Wp | N-Type TOPCon Module | Skkytop",
       "summary": "N-Type TOPCon up to 605 Wp, with 80 ± 5% bifaciality and a 1500 VDC rating.",
       "extraSpecs": [
@@ -188,6 +191,7 @@
       "dimensions": "2382 × 1133 × 30 mm",
       "weight": "33 kg",
       "image": "/assets/Panel.webp",
+      "pdf": "/datasheets/skkytop-ace-max-610-625-datasheet.pdf",
       "title": "ACE MAX 610–625 Wp | Bifacial TOPCon Module | Skkytop",
       "summary": "Bifacial N-Type TOPCon with up to 23.14% efficiency and zero LID.",
       "extraSpecs": [
@@ -248,6 +252,7 @@
       "dimensions": "2382 × 1133 × 30 mm",
       "weight": "33 kg",
       "image": "/assets/Panel.webp",
+      "pdf": "/datasheets/skkytop-ace-max-615-650-datasheet.pdf",
       "title": "ACE MAX 615–650 Wp | High-Power Bifacial TOPCon Module | Skkytop",
       "summary": "Our highest-output module: up to 650 Wp and 24.06% efficiency.",
       "extraSpecs": [
@@ -306,42 +311,50 @@
     {
       "slug": "iec-61215",
       "name": "IEC 61215",
-      "desc": "Design qualification and type approval"
+      "desc": "Design qualification and type approval",
+      "pdf": ""
     },
     {
       "slug": "iec-61730",
       "name": "IEC 61730",
-      "desc": "Module safety qualification"
+      "desc": "Module safety qualification",
+      "pdf": ""
     },
     {
       "slug": "iec-62804",
       "name": "IEC 62804",
-      "desc": "PID resistance"
+      "desc": "PID resistance",
+      "pdf": ""
     },
     {
       "slug": "is-14286-bis",
       "name": "IS 14286 / BIS",
-      "desc": "Indian standard for PV modules"
+      "desc": "Indian standard for PV modules",
+      "pdf": ""
     },
     {
       "slug": "almm",
       "name": "ALMM listing",
-      "desc": "Approved List of Models and Manufacturers"
+      "desc": "Approved List of Models and Manufacturers",
+      "pdf": ""
     },
     {
       "slug": "iso-9001",
       "name": "ISO 9001:2015",
-      "desc": "Quality management"
+      "desc": "Quality management",
+      "pdf": ""
     },
     {
       "slug": "iso-14001",
       "name": "ISO 14001:2015",
-      "desc": "Environmental management"
+      "desc": "Environmental management",
+      "pdf": ""
     },
     {
       "slug": "iso-45001",
       "name": "ISO 45001:2018",
-      "desc": "Occupational health and safety"
+      "desc": "Occupational health and safety",
+      "pdf": ""
     }
   ]
 }

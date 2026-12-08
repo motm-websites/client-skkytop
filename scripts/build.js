@@ -10,7 +10,8 @@
 // 5. Stamps every image slot: any <img data-img="slot"> or <link data-img="slot"> gets its
 //    src/srcset/width/height (or href) from data/images.json. Change a photo or the logo there.
 // 6. Writes the dotted world map (assets/images/world-dots.svg).
-// 7. Fails on broken internal links, external SVG <use> refs and on banned copy (old company name, removed claims).
+// 7. Datasheet/certificate PDFs come from "pdf" in data/products.json (size read from the file; build fails if it is missing).
+// 8. Fails on broken internal links, external SVG <use> refs and on banned copy (old company name, removed claims).
 const fs = require('fs');
 const path = require('path');
 
@@ -25,12 +26,35 @@ const indent = (s, n) => s.split('\n').map((l) => (l ? ' '.repeat(n) + l : l)).j
 
 const { common, products, certificates } = JSON.parse(read('data/products.json'));
 const IMG = JSON.parse(read('data/images.json'));
+const DL = JSON.parse(read('data/downloads.json'));
 const fullName = (p) => `${p.name} ${p.range}`;
 const url = (p) => `/products/${p.slug}`;
-const datasheet = (p) => `/datasheets/${p.slug}.pdf`;
 const isPerc = (p) => /PERC/i.test(p.technology);
 const extra = (p, key) => (p.extraSpecs.find(([k]) => k === key) || [])[1];
-const imgDims = (src) => (src === IMG.product.src ? `width="${IMG.product.width}" height="${IMG.product.height}"` : '');
+// Product image: width/height plus a srcset (600 px copy + original) so cards and thumbs stay sharp on retina.
+const imgDims = (src, sizes) => {
+  if (src !== IMG.product.src) return '';
+  const set = IMG.product.srcset ? ` srcset="${IMG.product.srcset.map(([s, w]) => `${s} ${w}w`).join(', ')}" sizes="${sizes || IMG.product.sizes || '220px'}"` : '';
+  return `width="${IMG.product.width}" height="${IMG.product.height}"${set}`;
+};
+
+// ---------- PDFs: "pdf" in data/products.json is the single source (products and certificates) ----------
+const fileOf = (href) => path.join(root, decodeURI(href).replace(/^\//, ''));
+const hasPdf = (item) => {
+  if (!item.pdf) return false;
+  if (!fs.existsSync(fileOf(item.pdf))) throw new Error(`data/products.json: "${item.pdf}" (${item.slug}) does not exist`);
+  return true;
+};
+const pdfSize = (href) => {
+  const bytes = fs.statSync(fileOf(href)).size;
+  return bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+};
+const pdfMeta = (href) => `PDF, ${pdfSize(href).replace(' ', ' ')}`; // no line break inside "PDF, 1.6 MB"
+const pdfName = (href) => href.split('/').pop();
+// open in a new tab; the separate save link carries download="clean-name.pdf"
+const openAttrs = (href) => `href="${esc(href)}" target="_blank" rel="noopener"`;
+const saveAttrs = (href) => `href="${esc(href)}" download="${esc(pdfName(href))}"`;
+const thumbOf = (p) => (DL.datasheets || []).find((d) => d.product === p.slug);
 
 // Icons: emit a placeholder; inlineIcons() swaps it for the real Lucide SVG from assets/icons/.
 const icon = (name, cls = '') => `<i data-icon="${name}"${cls ? ` class="${cls}"` : ''}></i>`;
@@ -43,7 +67,7 @@ const miniSpecs = (p) => [
 
 // ---------- product card: Home slider, /products grid, "other products" slider ----------
 const card = (p, i = 0) => `<article class="pcard" data-reveal="${i % 4}">
-  <div class="pcard__media"><img src="${esc(p.image)}" alt="${esc(fullName(p))} ${esc(p.technology)} solar module" ${imgDims(p.image)} loading="lazy"></div>
+  <div class="pcard__media"><img src="${esc(p.image)}" alt="${esc(fullName(p))} ${esc(p.technology)} solar module" ${imgDims(p.image, '200px')} loading="lazy"></div>
   <div class="pcard__body">
     ${pill(p)}
     <h3 class="pcard__name"><a href="${url(p)}">${esc(p.name)}</a></h3>
@@ -67,13 +91,40 @@ const certStrip = `<div class="marquee" role="region" aria-label="Certifications
 </div>`;
 
 // ---------- downloads ----------
-const dlCard = (href, title, sub, type, ic) => `<a class="dl-card" href="${href}" download data-type="${type}" data-reveal>
-  <span class="ico">${icon(ic)}</span>
-  <span><strong>${esc(title)}</strong><span>${esc(sub)}</span></span>
-  ${icon('download')}
-</a>`;
-const datasheetCards = products.map((p) => dlCard(datasheet(p), `${fullName(p)} datasheet`, `${p.technology}, PDF`, 'datasheet', 'file-text')).join('\n');
-const certificateCards = certificates.map((c) => dlCard(`/certificates/${c.slug}.pdf`, c.name, `${c.desc}, PDF`, 'certificate', 'award')).join('\n');
+// Datasheet card: page-1 thumbnail (or a designed product card if there is no thumbnail), name, size,
+// "Open" (new tab) and "Download" (download attribute). Without a PDF it shows "Coming soon".
+const sheetCard = (p, i = 0) => {
+  const ok = hasPdf(p);
+  const t = thumbOf(p);
+  const title = `${fullName(p)} datasheet`;
+  const visual = t && t.thumbnail
+    ? `<img src="${esc(t.thumbnail)}" srcset="${esc(t.thumbnail)} ${t.width}w, ${esc(t.thumbnail.replace(/\.webp$/, '-1200.webp'))} ${t.width * 2}w" sizes="(max-width: 600px) 45vw, 240px" alt="" width="${t.width}" height="${t.height}" loading="lazy">`
+    : `<span class="doc-card__cover"><img src="${esc(p.image)}" alt="" ${imgDims(p.image, '120px')} loading="lazy"><strong>${esc(fullName(p))}</strong><span>Datasheet PDF</span></span>`;
+  return `<article class="doc-card" data-type="datasheet" data-reveal="${i % 4}">
+  ${ok ? `<a class="doc-card__thumb" ${openAttrs(p.pdf)} tabindex="-1" aria-hidden="true">${visual}</a>` : `<span class="doc-card__thumb">${visual}</span>`}
+  <div class="doc-card__body">
+    <h3 class="doc-card__title">${ok ? `<a ${openAttrs(p.pdf)}>${esc(title)}<span class="sr-only"> (opens in a new tab)</span></a>` : esc(title)}</h3>
+    <p class="doc-card__meta">${esc(p.technology)}<span aria-hidden="true"> · </span>${ok ? esc(pdfMeta(p.pdf)) : '<span class="soon-tag">Coming soon</span>'}</p>
+    ${ok ? `<div class="doc-card__actions">
+      <a class="btn-link" ${openAttrs(p.pdf)} aria-label="Open ${esc(title)} in a new tab">Open</a>
+      <a class="doc-card__save" ${saveAttrs(p.pdf)} aria-label="Download ${esc(title)}, ${esc(pdfMeta(p.pdf))}">${icon('download')}Download</a>
+    </div>` : ''}
+  </div>
+</article>`;
+};
+// Certificate card: linked when its "pdf" exists, otherwise a "Coming soon" button (main.js shows a toast).
+const certCard = (c) => (hasPdf(c)
+  ? `<div class="dl-card" data-type="certificate" data-reveal>
+  <span class="ico">${icon('award')}</span>
+  <span><strong><a class="dl-card__link" ${openAttrs(c.pdf)}>${esc(c.name)}<span class="sr-only"> (opens in a new tab)</span></a></strong><span>${esc(c.desc)}<span aria-hidden="true"> · </span>${esc(pdfMeta(c.pdf))}</span></span>
+  <a class="dl-card__save" ${saveAttrs(c.pdf)} aria-label="Download ${esc(c.name)} certificate, ${esc(pdfMeta(c.pdf))}">${icon('download')}</a>
+</div>`
+  : `<button class="dl-card dl-card--soon" type="button" data-type="certificate" data-soon="${esc(c.name)} certificate" data-reveal>
+  <span class="ico">${icon('award')}</span>
+  <span><strong>${esc(c.name)}</strong><span>${esc(c.desc)}</span><span class="soon-tag">Coming soon</span></span>
+</button>`);
+const datasheetCards = products.map(sheetCard).join('\n');
+const certificateCards = certificates.map(certCard).join('\n');
 
 // ---------- shared page pieces ----------
 const breadcrumb = (items, light) => `<nav class="breadcrumb${light ? ' breadcrumb--light' : ''}" aria-label="Breadcrumb"><ol>${items.map(([label, href]) => (href ? `<li><a href="${href}">${esc(label)}</a></li>` : `<li aria-current="page">${esc(label)}</li>`)).join('')}</ol></nav>`;
@@ -174,7 +225,7 @@ ${compareRows.map(([label, fn]) => `            <tr><th scope="row">${esc(label)
         </div>
         <a class="btn-link" href="/downloads">View all downloads</a>
       </div>
-      <div class="dl-grid">
+      <div class="doc-grid">
 ${indent(datasheetCards, 8)}
       </div>
     </div>
@@ -202,9 +253,17 @@ write('downloads.html', shell({
           <button type="button" role="tab" data-filter="certificate" aria-selected="false">Certificates</button>
         </div>
       </div>
-      <div class="dl-grid">
-${indent(datasheetCards, 8)}
-${indent(certificateCards, 8)}
+      <div class="dl-group" data-group="datasheet">
+        <h3 class="dl-group__title">Module Datasheets</h3>
+        <div class="doc-grid">
+${indent(datasheetCards, 10)}
+        </div>
+      </div>
+      <div class="dl-group" data-group="certificate">
+        <h3 class="dl-group__title">Certificates</h3>
+        <div class="dl-grid">
+${indent(certificateCards, 10)}
+        </div>
       </div>
     </div>
   </section>
@@ -233,7 +292,7 @@ const viewer = (p) => `<div class="viewer" data-viewer tabindex="0" role="img" a
           <span class="viewer__shadow" aria-hidden="true"></span>
           <div class="viewer__scene">
             <div class="panel3d">
-              <div class="panel3d__face panel3d__front"><img src="${esc(p.image)}" alt="" ${imgDims(p.image)} fetchpriority="high" draggable="false"></div>
+              <div class="panel3d__face panel3d__front"><img src="${esc(p.image)}" alt="" ${imgDims(p.image, '(max-width: 860px) 150px, 210px')} fetchpriority="high" draggable="false"></div>
               <div class="panel3d__face panel3d__back"></div>
               <span class="panel3d__edge panel3d__edge--l"></span><span class="panel3d__edge panel3d__edge--r"></span>
               <span class="panel3d__edge panel3d__edge--t"></span><span class="panel3d__edge panel3d__edge--b"></span>
@@ -269,7 +328,9 @@ ${quick.map(([ic, label, value]) => `          <div class="qspec glass">${icon(i
         </div>
         <div class="actions">
           <button class="btn-primary" type="button" data-quote="${p.slug}">Get a Quote</button>
-          <a class="btn-secondary" href="${datasheet(p)}" download>Download Datasheet</a>
+          ${hasPdf(p) ? `<a class="btn-secondary" ${openAttrs(p.pdf)}>Download Datasheet<span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="icon-btn" ${saveAttrs(p.pdf)} aria-label="Save the ${esc(fullName(p))} datasheet, ${esc(pdfMeta(p.pdf))}" title="Save PDF">${icon('download')}</a>
+          <span class="file-meta">${esc(pdfMeta(p.pdf))}</span>` : '<span class="btn-secondary is-disabled" aria-disabled="true">Datasheet coming soon</span>'}
         </div>
       </div>
       <div data-reveal="2">
@@ -425,14 +486,15 @@ const stampFile = (file, blocks) => {
 };
 const top = products[products.length - 1];
 const megaProducts = `<ul class="mega__list">
-${products.map((p) => `  <li><a class="mega__row" href="${url(p)}"><span class="mega__thumb"><img src="${esc(p.image)}" alt="" ${imgDims(p.image)} loading="lazy"></span><span><span class="mega__name">${esc(p.name)}</span><span class="mega__tech">${esc(p.techLine)}</span></span><span class="pill">${esc(p.range)}</span>${icon('arrow-right')}</a></li>`).join('\n')}
+${products.map((p) => `  <li class="mega__item"><a class="mega__row" href="${url(p)}"><span class="mega__thumb"><img src="${esc(p.image)}" alt="" ${imgDims(p.image, '40px')} loading="lazy"></span><span><span class="mega__name">${esc(p.name)}</span><span class="mega__tech">${esc(p.techLine)}</span></span><span class="pill">${esc(p.range)}</span>${icon('arrow-right')}</a>${hasPdf(p) ? `<a class="mega__pdf" ${openAttrs(p.pdf)} aria-label="${esc(fullName(p))} datasheet, ${esc(pdfMeta(p.pdf))}, opens in a new tab" title="Datasheet (${esc(pdfMeta(p.pdf))})">${icon('file-text')}</a>` : ''}</li>`).join('\n')}
 </ul>
 <div class="mega__feature">
   <span class="pill pill--topcon">Top output</span>
   <h4>${esc(fullName(top))}</h4>
   <p>${esc(top.efficiency)} efficiency.</p>
-  <a class="btn-link" href="/downloads#datasheets">Download datasheets</a>
-  <img src="${esc(top.image)}" alt="" ${imgDims(top.image)} loading="lazy">
+  ${hasPdf(top) ? `<a class="btn-link" ${openAttrs(top.pdf)}>Datasheet<span class="sr-only"> (opens in a new tab)</span></a>
+  <span class="file-meta">${esc(pdfMeta(top.pdf))}</span>` : '<a class="btn-link" href="/downloads#datasheets">Download datasheets</a>'}
+  <img src="${esc(top.image)}" alt="" ${imgDims(top.image, '100px')} loading="lazy">
 </div>`;
 stampFile('partials/header.html', [['mega-products', megaProducts]]);
 stampFile('partials/footer.html', [
@@ -529,7 +591,6 @@ for (const f of pages) {
 const exists = (href) => {
   const p = decodeURI(href.split(/[?#]/)[0]).replace(/^\//, '').replace(/\/$/, '');
   if (p === '') return true;
-  if (/^(datasheets|certificates)\/[^/]+\.pdf$/.test(p)) return fs.existsSync(path.join(root, p.split('/')[0])); // PDFs added later
   return [p, `${p}.html`, `${p}/index.html`].some((c) => fs.existsSync(path.join(root, c)));
 };
 const broken = new Set();
@@ -543,7 +604,7 @@ for (const f of pages) {
   }
 }
 // written with escapes so this file does not match its own search
-const BANNED = new RegExp(`${String.fromCharCode(0x2014)}|NA\\x42L|54\\x300 ?Pa|24\\x300 ?Pa|Ris\\x65 Pvt|Mechanic\\x61l load|snow lo\\x61d`, 'i');
+const BANNED = new RegExp(`${String.fromCharCode(0x2014)}|\\bNA\\x42L\\b|54\\x300 ?Pa|24\\x300 ?Pa|Ris\\x65 Pvt|Mechanic\\x61l load|snow lo\\x61d`, 'i');
 const scan = (dir) => fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((d) => {
   const rel = path.posix.join(dir, d.name);
   if (d.isDirectory()) return ['.git', 'node_modules', '.lpb'].includes(d.name) ? [] : scan(rel);

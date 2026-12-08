@@ -400,14 +400,34 @@
     })();
   });
 
+  /* ---------- "Coming soon" documents (certificates without a PDF yet): small toast ---------- */
+  var toastEl, toastTimer;
+  function toast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'toast';
+      toastEl.setAttribute('role', 'status');
+      toastEl.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 4000);
+  }
+  document.addEventListener('click', function (e) {
+    var soon = e.target.closest('[data-soon]');
+    if (soon) toast(soon.getAttribute('data-soon') + ': coming soon. Use Request Documents below and we will email it to you.');
+  });
+
   /* ---------- downloads filter ---------- */
   var dlTabs = $('[data-dl-tabs]');
   if (dlTabs) {
     var buttons = $$('button', dlTabs);
-    var cards = $$('[data-type]');
+    var groups = $$('[data-group]');
     function filter(f) {
       buttons.forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-filter') === f)); });
-      cards.forEach(function (c) { c.hidden = f !== 'all' && c.getAttribute('data-type') !== f; });
+      groups.forEach(function (g) { g.hidden = f !== 'all' && g.getAttribute('data-group') !== f; });
     }
     buttons.forEach(function (b) { b.addEventListener('click', function () { filter(b.getAttribute('data-filter')); }); });
     var fromHash = { '#datasheets': 'datasheet', '#certificates': 'certificate' }[location.hash];
