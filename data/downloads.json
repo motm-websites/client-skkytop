@@ -1,15 +1,10 @@
-[
-  { "title": "ACE 540–555 Wp Datasheet", "type": "Datasheet", "product": "ace-540-555", "thumbnail": "/assets/Panel.webp", "pdf": "" },
-  { "title": "ACE 580–600 Wp Datasheet", "type": "Datasheet", "product": "ace-580-600", "thumbnail": "/assets/Panel.webp", "pdf": "" },
-  { "title": "ACE Pro 580–605 Wp Datasheet", "type": "Datasheet", "product": "ace-pro-580-605", "thumbnail": "/assets/Panel.webp", "pdf": "" },
-  { "title": "ACE MAX 610–625 Wp Datasheet", "type": "Datasheet", "product": "ace-max-610-625", "thumbnail": "/assets/Panel.webp", "pdf": "" },
-  { "title": "ACE MAX 615–650 Wp Datasheet", "type": "Datasheet", "product": "ace-max-615-650", "thumbnail": "/assets/Panel.webp", "pdf": "" },
-  { "title": "IS 14286 (BIS)", "type": "Certificate", "thumbnail": "", "pdf": "" },
-  { "title": "IEC 61215 & IEC 61730", "type": "Certificate", "thumbnail": "", "pdf": "" },
-  { "title": "IEC 62804 (PID)", "type": "Certificate", "thumbnail": "", "pdf": "" },
-  { "title": "IEC 61853, 61701 & 62716", "type": "Certificate", "thumbnail": "", "pdf": "" },
-  { "title": "ALMM Listing", "type": "Certificate", "thumbnail": "", "pdf": "" },
-  { "title": "ISO 9001:2015", "type": "Certificate", "thumbnail": "", "pdf": "" },
-  { "title": "ISO 14001:2015", "type": "Certificate", "thumbnail": "", "pdf": "" },
-  { "title": "ISO 45001:2018", "type": "Certificate", "thumbnail": "", "pdf": "" }
-]
+{
+  "_readme": "Downloads page extras. Datasheet PDF paths live in data/products.json (\"pdf\" on each product), the single source for the product page button, the /products teaser, the /downloads cards and the mega menu. Certificate PDFs: set \"pdf\" on each entry in the certificates list of data/products.json; until then the card shows Coming soon. thumbnail = page 1 of the PDF (WebP 600 px wide, plus a -1200 copy for retina). Run node scripts/build.js after editing.",
+  "datasheets": [
+    { "product": "ace-540-555", "thumbnail": "/assets/images/datasheets/ace-540-555-page1.webp", "width": 600, "height": 849 },
+    { "product": "ace-580-600", "thumbnail": "/assets/images/datasheets/ace-580-600-page1.webp", "width": 600, "height": 849 },
+    { "product": "ace-pro-580-605", "thumbnail": "/assets/images/datasheets/ace-pro-580-605-page1.webp", "width": 600, "height": 849 },
+    { "product": "ace-max-610-625", "thumbnail": "/assets/images/datasheets/ace-max-610-625-page1.webp", "width": 600, "height": 849 },
+    { "product": "ace-max-615-650", "thumbnail": "/assets/images/datasheets/ace-max-615-650-page1.webp", "width": 600, "height": 849 }
+  ]
+}
